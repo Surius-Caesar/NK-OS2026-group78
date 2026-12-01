@@ -22,7 +22,8 @@ makeopts="--quiet --no-print-directory -j"
 make_print() {
     echo `$make $makeopts print-$1`
 }
-echo `$make`
+# Enable the grading timer on the initial build, including trap.c.
+$make $makeopts 'DEFS+=-DDEBUG_GRADE' > $out 2> $err || exit 1
 
 ## command tools
 awk='awk'
@@ -135,7 +136,7 @@ run_qemu() {
     t0=$(get_time)
     (
         ulimit -t $timeout
-        exec $qemu -nographic $qemuopts -serial file:$qemu_out -monitor null -no-reboot $qemuextra
+        exec timeout "$timeout" $qemu -nographic $qemuopts -serial file:$qemu_out -monitor null -no-reboot $qemuextra
     ) > $out 2> $err &
     pid=$!
 
@@ -157,6 +158,9 @@ run_qemu() {
 
         kill $pid > /dev/null 2>&1
     fi
+    # Reap QEMU before inspecting its serial output. The grading timer shuts
+    # down this RISC-V kernel; timeout bounds hangs by elapsed wall time.
+    wait "$pid"
 }
 
 build_run() {
@@ -314,8 +318,8 @@ swapimg=$(make_print swapimg)
 ## set default qemu-options
 qemuopts="-machine virt -nographic -bios default -device loader,file=bin/ucore.img,addr=0x80200000"
 
-## set break-function, default is readline
-brkfun=readline
+## RISC-V panic uses SBI shutdown; no kernel-monitor breakpoint is needed.
+brkfun=
 
 default_check() {
     pts=7

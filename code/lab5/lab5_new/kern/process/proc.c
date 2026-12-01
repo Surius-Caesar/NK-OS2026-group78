@@ -492,7 +492,7 @@ bad_fork_cleanup_proc:
 }
 
 
-//lab5 function4 YOUR CODE
+//lab5 function4 YOUR CODE:2413993
 // do_exit - 结束当前进程：释放用户地址空间，转为僵尸态并通知父进程。
 int do_exit(int error_code)
 {
@@ -521,13 +521,13 @@ int do_exit(int error_code)
         current->mm = NULL;
     }
     current->pgdir = boot_pgdir_pa;
-    current->state = PROC_ZOMBIE;
-    current->exit_code = error_code;
-
     bool intr_flag;
     struct proc_struct *proc;
     local_intr_save(intr_flag);
     {
+        // 退出状态与父子关系一起发布，避免等待者观察到未完成的退出。
+        current->exit_code = error_code;
+        current->state = PROC_ZOMBIE;
         // 唤醒正在等待子进程的父进程。
         proc = current->parent;
         if (proc->wait_state == WT_CHILD)
@@ -539,6 +539,10 @@ int do_exit(int error_code)
         {
             proc = current->cptr;
             current->cptr = proc->optr;
+            if (current->cptr != NULL)
+            {
+                current->cptr->yptr = NULL;
+            }
 
             proc->yptr = NULL;
             if ((proc->optr = initproc->cptr) != NULL)
@@ -572,21 +576,26 @@ int do_yield(void)
 // do_kill - 向目标进程发送退出意图。
 int do_kill(int pid)
 {
-    struct proc_struct *proc;
-    if ((proc = find_proc(pid)) != NULL)
+    int ret = -E_INVAL;
+    bool intr_flag;
+    local_intr_save(intr_flag);
+    struct proc_struct *proc = find_proc(pid);
+    if (proc != NULL)
     {
+        ret = -E_KILLED;
         if (!(proc->flags & PF_EXITING))
         {
             proc->flags |= PF_EXITING;
-            if (proc->wait_state & WT_INTERRUPTED)
+            if (proc->state == PROC_SLEEPING &&
+                (proc->wait_state & WT_INTERRUPTED))
             {
                 wakeup_proc(proc);
             }
-            return 0;
+            ret = 0;
         }
-        return -E_KILLED;
     }
-    return -E_INVAL;
+    local_intr_restore(intr_flag);
+    return ret;
 }
 
 

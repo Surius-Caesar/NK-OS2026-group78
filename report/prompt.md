@@ -356,3 +356,71 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
 **Case 3**：`share == true` 时复用源物理页并建立目标映射，不复制页面内容。
 **Case 4**：目标页表或物理页分配、映射失败时返回 `-E_NO_MEM`，释放当前尚未接入页表的新页；已接入的映射由上层失败清理路径回收。
 **Requirements**：从源 PTE 保留实际用户访问权限；遍历只覆盖 `[start, end)`，跳过缺失页表时不越过尚需检查的页；通过 `page_insert()` 维护映射和引用计数，不引入 COW。
+
+## 功能模块四：其余系统调用功能
+
+### [PROMPT]
+
+**任务**：修改 Lab5 工程 `code/lab5/lab5_new` 中的 `kern/process/proc.c`，完成进程退出、主动让出 CPU 和终止指定进程这组相互关联的进程控制功能。
+
+**操作要求**：必须修改项目中的实际文件。仅处理 `do_exit()`、`do_yield()`、`do_kill()` 及完成这些功能所必需的代码；保留已有函数签名和其他模块的实现，不要顺带重构无关代码。先对照工程现有定义和 Lab5 要求确认接口与状态语义，不要凭函数名猜测。
+
+**输出要求**：直接修改文件，并简要说明每个函数实现的行为、关键状态变化和失败情况。列出建议检查的运行行为；只有实际执行过的编译或测试才能报告为通过。
+
+### [RELY]
+
+- `kern/process/proc.h`：`proc_struct` 包含 `state`、`pid`、`need_resched`、`parent`、`mm`、`flags`、`exit_code`、`wait_state`、`cptr`、`yptr`、`optr` 等字段。进程状态包括 `PROC_RUNNABLE`、`PROC_SLEEPING`、`PROC_ZOMBIE`；`PF_EXITING` 表示进程收到退出请求，`WT_CHILD` 和 `WT_INTERRUPTED` 表示等待状态。
+- `kern/process/proc.c`：`current`、`idleproc`、`initproc` 分别表示当前进程、空闲进程和 init 进程；`find_proc(pid)` 按 PID 查找进程。`do_wait()` 等待子进程成为僵尸并回收它；子进程退出时需要与该等待和回收流程配合。
+- 可用接口：`schedule()` 请求调度切换，`wakeup_proc(proc)` 唤醒睡眠进程；`mm_count_dec()`、`exit_mmap()`、`put_pgdir()`、`mm_destroy()` 用于按现有地址空间引用计数语义回收用户内存；`local_intr_save()` / `local_intr_restore()` 用于保护进程关系和状态更新。
+- `do_kill(pid)` 设置目标进程的退出标志；等待可中断的目标进程需要按现有等待机制唤醒，之后由目标进程自己的退出路径完成清理。
+
+### [GUARANTEE]
+
+必须实现或修改以下接口，保持签名和返回类型不变：
+
+```c
+int do_exit(int error_code);
+int do_yield(void);
+int do_kill(int pid);
+```
+
+- 退出流程与 `do_wait()`、父子进程关系和调度器保持一致；不得让 `idleproc` 或 `initproc` 通过正常路径退出。
+- `do_yield()` 成功时请求重新调度并返回成功。
+- `do_kill()` 找到目标时设置退出意图；目标正在可中断等待时将其唤醒。不存在的 PID 返回 `-E_INVAL`，已处于退出流程的目标按现有接口语义返回相应错误。
+- 不新增公开接口，不改变进程结构体布局，不实现本模块之外的系统调用或 Challenge 功能。
+
+### [SPECIFICATION]
+
+#### do_exit
+
+**Pre-Condition**：当前正在运行的进程有效，`error_code` 是该进程的退出码；当前进程不是 `idleproc` 或 `initproc`。
+
+**Post-Condition**：当前进程不再继续执行；其用户地址空间按引用计数规则释放或解除关联，进程状态变为 `PROC_ZOMBIE`，退出码被保存，父进程能够通过等待流程回收它，调度器获得控制权。
+
+**Case 1（当前进程有用户地址空间）**：退出时按现有页表和 `mm` 引用计数约定解除当前进程的地址空间；仅在最后一个引用释放时销毁该地址空间。进程转为僵尸态后，通知正在等待子进程的父进程。
+
+**Case 2（当前进程没有用户地址空间）**：不尝试释放不存在的用户 `mm`，仍正确记录退出状态和退出码，并完成父子关系处理及调度切换。
+
+**Case 3（当前进程有子进程）**：将未回收的子进程交由 `initproc` 管理；若过继的子进程已经是僵尸态，保证等待它们的 `initproc` 能被唤醒。
+
+**Requirements**：进程状态、父子关系及唤醒操作必须与 `do_wait()` 的逻辑一致；切换页表或释放用户地址空间时遵守现有地址空间管理约定。此函数正常情况下不会返回。
+
+#### do_yield
+
+**Pre-Condition**：`current` 指向当前有效进程。
+
+**Post-Condition**：当前进程被标记为需要重新调度；函数返回 0，后续调度由现有调度路径完成。
+
+#### do_kill
+
+**Pre-Condition**：`pid` 是待查找的进程标识；进程表及查找接口已初始化。
+
+**Post-Condition**：成功时目标进程带有退出标志，并在需要时从可中断等待中唤醒；目标进程随后沿自己的退出路径清理资源。失败时返回错误，不修改其他进程状态。
+
+**Case 1（PID 不存在）**：返回 `-E_INVAL`，不修改任何进程状态。
+
+**Case 2（目标尚未进入退出流程）**：设置退出标志；如果目标正在可中断等待，则唤醒目标。退出资源由目标进程自己的退出路径处理。
+
+**Case 3（目标已带退出标志）**：按工程已有错误码约定返回，不重复执行状态转换。
+
+**Requirements**：对目标状态和等待状态的检查、更新及唤醒应遵守现有进程管理约定，避免与 `do_wait()` 或调度器观察到不一致的状态。

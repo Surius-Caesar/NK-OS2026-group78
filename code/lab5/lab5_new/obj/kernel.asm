@@ -71,9 +71,9 @@ int kern_init(void)
     extern char edata[], end[];
     memset(edata, 0, end - edata);
 ffffffffc020004a:	000a6517          	auipc	a0,0xa6
-ffffffffc020004e:	36e50513          	addi	a0,a0,878 # ffffffffc02a63b8 <buf>
-ffffffffc0200052:	000ab617          	auipc	a2,0xab
-ffffffffc0200056:	81260613          	addi	a2,a2,-2030 # ffffffffc02aa864 <end>
+ffffffffc020004e:	30650513          	addi	a0,a0,774 # ffffffffc02a6350 <buf>
+ffffffffc0200052:	000aa617          	auipc	a2,0xaa
+ffffffffc0200056:	7aa60613          	addi	a2,a2,1962 # ffffffffc02aa7fc <end>
 {
 ffffffffc020005a:	1141                	addi	sp,sp,-16
     memset(edata, 0, end - edata);
@@ -82,7 +82,7 @@ ffffffffc020005e:	4581                	li	a1,0
 {
 ffffffffc0200060:	e406                	sd	ra,8(sp)
     memset(edata, 0, end - edata);
-ffffffffc0200062:	5cc050ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0200062:	6b8050ef          	jal	ra,ffffffffc020571a <memset>
     dtb_init();
 ffffffffc0200066:	558000ef          	jal	ra,ffffffffc02005be <dtb_init>
     cons_init(); // init the console
@@ -91,9 +91,9 @@ ffffffffc020006a:	4e2000ef          	jal	ra,ffffffffc020054c <cons_init>
     const char *message = "(THU.CST) os is loading ...";
     cprintf("%s\n\n", message);
 ffffffffc020006e:	00005597          	auipc	a1,0x5
-ffffffffc0200072:	5ea58593          	addi	a1,a1,1514 # ffffffffc0205658 <etext>
+ffffffffc0200072:	6da58593          	addi	a1,a1,1754 # ffffffffc0205748 <etext+0x4>
 ffffffffc0200076:	00005517          	auipc	a0,0x5
-ffffffffc020007a:	60250513          	addi	a0,a0,1538 # ffffffffc0205678 <etext+0x20>
+ffffffffc020007a:	6f250513          	addi	a0,a0,1778 # ffffffffc0205768 <etext+0x24>
 ffffffffc020007e:	116000ef          	jal	ra,ffffffffc0200194 <cprintf>
 
     print_kerninfo();
@@ -102,7 +102,7 @@ ffffffffc0200082:	15a000ef          	jal	ra,ffffffffc02001dc <print_kerninfo>
     // grade_backtrace();
 
     pmm_init(); // init physical memory management
-ffffffffc0200086:	7f8020ef          	jal	ra,ffffffffc020287e <pmm_init>
+ffffffffc0200086:	7c8020ef          	jal	ra,ffffffffc020284e <pmm_init>
 
     pic_init(); // init interrupt controller
 ffffffffc020008a:	0f1000ef          	jal	ra,ffffffffc020097a <pic_init>
@@ -110,9 +110,9 @@ ffffffffc020008a:	0f1000ef          	jal	ra,ffffffffc020097a <pic_init>
 ffffffffc020008e:	0ef000ef          	jal	ra,ffffffffc020097c <idt_init>
 
     vmm_init();  // init virtual memory management
-ffffffffc0200092:	2ad030ef          	jal	ra,ffffffffc0203b3e <vmm_init>
+ffffffffc0200092:	27d030ef          	jal	ra,ffffffffc0203b0e <vmm_init>
     proc_init(); // init process table
-ffffffffc0200096:	3e8040ef          	jal	ra,ffffffffc020447e <proc_init>
+ffffffffc0200096:	3ac040ef          	jal	ra,ffffffffc0204442 <proc_init>
 
     clock_init();  // init clock interrupt
 ffffffffc020009a:	460000ef          	jal	ra,ffffffffc02004fa <clock_init>
@@ -120,7 +120,7 @@ ffffffffc020009a:	460000ef          	jal	ra,ffffffffc02004fa <clock_init>
 ffffffffc020009e:	0d1000ef          	jal	ra,ffffffffc020096e <intr_enable>
 
     cpu_idle(); // run idle process
-ffffffffc02000a2:	6a9040ef          	jal	ra,ffffffffc0204f4a <cpu_idle>
+ffffffffc02000a2:	795040ef          	jal	ra,ffffffffc0205036 <cpu_idle>
 
 ffffffffc02000a6 <readline>:
  * The readline() function returns the text of the line read. If some errors
@@ -143,7 +143,7 @@ ffffffffc02000b8:	c901                	beqz	a0,ffffffffc02000c8 <readline+0x22>
 ffffffffc02000ba:	85aa                	mv	a1,a0
         cprintf("%s", prompt);
 ffffffffc02000bc:	00005517          	auipc	a0,0x5
-ffffffffc02000c0:	5c450513          	addi	a0,a0,1476 # ffffffffc0205680 <etext+0x28>
+ffffffffc02000c0:	6b450513          	addi	a0,a0,1716 # ffffffffc0205770 <etext+0x2c>
 ffffffffc02000c4:	0d0000ef          	jal	ra,ffffffffc0200194 <cprintf>
 readline(const char *prompt) {
 ffffffffc02000c8:	4481                	li	s1,0
@@ -167,7 +167,7 @@ ffffffffc02000ce:	4aa9                	li	s5,10
 ffffffffc02000d0:	4b35                	li	s6,13
             buf[i ++] = c;
 ffffffffc02000d2:	000a6b97          	auipc	s7,0xa6
-ffffffffc02000d6:	2e6b8b93          	addi	s7,s7,742 # ffffffffc02a63b8 <buf>
+ffffffffc02000d6:	27eb8b93          	addi	s7,s7,638 # ffffffffc02a6350 <buf>
         else if (c >= ' ' && i < BUFSIZE - 1) {
 ffffffffc02000da:	3fe00a13          	li	s4,1022
         c = getchar();
@@ -210,7 +210,7 @@ ffffffffc0200126:	fb651ce3          	bne	a0,s6,ffffffffc02000de <readline+0x38>
 ffffffffc020012a:	0a0000ef          	jal	ra,ffffffffc02001ca <cputchar>
             buf[i] = '\0';
 ffffffffc020012e:	000a6517          	auipc	a0,0xa6
-ffffffffc0200132:	28a50513          	addi	a0,a0,650 # ffffffffc02a63b8 <buf>
+ffffffffc0200132:	22250513          	addi	a0,a0,546 # ffffffffc02a6350 <buf>
 ffffffffc0200136:	94aa                	add	s1,s1,a0
 ffffffffc0200138:	00048023          	sb	zero,0(s1)
             return buf;
@@ -279,7 +279,7 @@ ffffffffc0200184:	ec06                	sd	ra,24(sp)
     int cnt = 0;
 ffffffffc0200186:	c602                	sw	zero,12(sp)
     vprintfmt((void *)cputch, &cnt, fmt, ap);
-ffffffffc0200188:	082050ef          	jal	ra,ffffffffc020520a <vprintfmt>
+ffffffffc0200188:	16e050ef          	jal	ra,ffffffffc02052f6 <vprintfmt>
     return cnt;
 }
 ffffffffc020018c:	60e2                	ld	ra,24(sp)
@@ -321,7 +321,7 @@ ffffffffc02001ba:	e41a                	sd	t1,8(sp)
     int cnt = 0;
 ffffffffc02001bc:	c202                	sw	zero,4(sp)
     vprintfmt((void *)cputch, &cnt, fmt, ap);
-ffffffffc02001be:	04c050ef          	jal	ra,ffffffffc020520a <vprintfmt>
+ffffffffc02001be:	138050ef          	jal	ra,ffffffffc02052f6 <vprintfmt>
     cnt = vcprintf(fmt, ap);
     va_end(ap);
     return cnt;
@@ -370,7 +370,7 @@ ffffffffc02001dc:	1141                	addi	sp,sp,-16
     extern char etext[], edata[], end[], kern_init[];
     cprintf("Special kernel symbols:\n");
 ffffffffc02001de:	00005517          	auipc	a0,0x5
-ffffffffc02001e2:	4aa50513          	addi	a0,a0,1194 # ffffffffc0205688 <etext+0x30>
+ffffffffc02001e2:	59a50513          	addi	a0,a0,1434 # ffffffffc0205778 <etext+0x34>
 {
 ffffffffc02001e6:	e406                	sd	ra,8(sp)
     cprintf("Special kernel symbols:\n");
@@ -379,30 +379,30 @@ ffffffffc02001e8:	fadff0ef          	jal	ra,ffffffffc0200194 <cprintf>
 ffffffffc02001ec:	00000597          	auipc	a1,0x0
 ffffffffc02001f0:	e5e58593          	addi	a1,a1,-418 # ffffffffc020004a <kern_init>
 ffffffffc02001f4:	00005517          	auipc	a0,0x5
-ffffffffc02001f8:	4b450513          	addi	a0,a0,1204 # ffffffffc02056a8 <etext+0x50>
+ffffffffc02001f8:	5a450513          	addi	a0,a0,1444 # ffffffffc0205798 <etext+0x54>
 ffffffffc02001fc:	f99ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  etext  0x%08x (virtual)\n", etext);
 ffffffffc0200200:	00005597          	auipc	a1,0x5
-ffffffffc0200204:	45858593          	addi	a1,a1,1112 # ffffffffc0205658 <etext>
+ffffffffc0200204:	54458593          	addi	a1,a1,1348 # ffffffffc0205744 <etext>
 ffffffffc0200208:	00005517          	auipc	a0,0x5
-ffffffffc020020c:	4c050513          	addi	a0,a0,1216 # ffffffffc02056c8 <etext+0x70>
+ffffffffc020020c:	5b050513          	addi	a0,a0,1456 # ffffffffc02057b8 <etext+0x74>
 ffffffffc0200210:	f85ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  edata  0x%08x (virtual)\n", edata);
 ffffffffc0200214:	000a6597          	auipc	a1,0xa6
-ffffffffc0200218:	1a458593          	addi	a1,a1,420 # ffffffffc02a63b8 <buf>
+ffffffffc0200218:	13c58593          	addi	a1,a1,316 # ffffffffc02a6350 <buf>
 ffffffffc020021c:	00005517          	auipc	a0,0x5
-ffffffffc0200220:	4cc50513          	addi	a0,a0,1228 # ffffffffc02056e8 <etext+0x90>
+ffffffffc0200220:	5bc50513          	addi	a0,a0,1468 # ffffffffc02057d8 <etext+0x94>
 ffffffffc0200224:	f71ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  end    0x%08x (virtual)\n", end);
 ffffffffc0200228:	000aa597          	auipc	a1,0xaa
-ffffffffc020022c:	63c58593          	addi	a1,a1,1596 # ffffffffc02aa864 <end>
+ffffffffc020022c:	5d458593          	addi	a1,a1,1492 # ffffffffc02aa7fc <end>
 ffffffffc0200230:	00005517          	auipc	a0,0x5
-ffffffffc0200234:	4d850513          	addi	a0,a0,1240 # ffffffffc0205708 <etext+0xb0>
+ffffffffc0200234:	5c850513          	addi	a0,a0,1480 # ffffffffc02057f8 <etext+0xb4>
 ffffffffc0200238:	f5dff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("Kernel executable memory footprint: %dKB\n",
             (end - kern_init + 1023) / 1024);
 ffffffffc020023c:	000ab597          	auipc	a1,0xab
-ffffffffc0200240:	a2758593          	addi	a1,a1,-1497 # ffffffffc02aac63 <end+0x3ff>
+ffffffffc0200240:	9bf58593          	addi	a1,a1,-1601 # ffffffffc02aabfb <end+0x3ff>
 ffffffffc0200244:	00000797          	auipc	a5,0x0
 ffffffffc0200248:	e0678793          	addi	a5,a5,-506 # ffffffffc020004a <kern_init>
 ffffffffc020024c:	40f587b3          	sub	a5,a1,a5
@@ -415,7 +415,7 @@ ffffffffc0200256:	3ff5f593          	andi	a1,a1,1023
 ffffffffc020025a:	95be                	add	a1,a1,a5
 ffffffffc020025c:	85a9                	srai	a1,a1,0xa
 ffffffffc020025e:	00005517          	auipc	a0,0x5
-ffffffffc0200262:	4ca50513          	addi	a0,a0,1226 # ffffffffc0205728 <etext+0xd0>
+ffffffffc0200262:	5ba50513          	addi	a0,a0,1466 # ffffffffc0205818 <etext+0xd4>
 }
 ffffffffc0200266:	0141                	addi	sp,sp,16
     cprintf("Kernel executable memory footprint: %dKB\n",
@@ -431,10 +431,10 @@ void print_stackframe(void)
 ffffffffc020026a:	1141                	addi	sp,sp,-16
     panic("Not Implemented!");
 ffffffffc020026c:	00005617          	auipc	a2,0x5
-ffffffffc0200270:	4ec60613          	addi	a2,a2,1260 # ffffffffc0205758 <etext+0x100>
+ffffffffc0200270:	5dc60613          	addi	a2,a2,1500 # ffffffffc0205848 <etext+0x104>
 ffffffffc0200274:	04f00593          	li	a1,79
 ffffffffc0200278:	00005517          	auipc	a0,0x5
-ffffffffc020027c:	4f850513          	addi	a0,a0,1272 # ffffffffc0205770 <etext+0x118>
+ffffffffc020027c:	5e850513          	addi	a0,a0,1512 # ffffffffc0205860 <etext+0x11c>
 {
 ffffffffc0200280:	e406                	sd	ra,8(sp)
     panic("Not Implemented!");
@@ -453,28 +453,28 @@ ffffffffc0200286:	1141                	addi	sp,sp,-16
     {
         cprintf("%s - %s\n", commands[i].name, commands[i].desc);
 ffffffffc0200288:	00005617          	auipc	a2,0x5
-ffffffffc020028c:	50060613          	addi	a2,a2,1280 # ffffffffc0205788 <etext+0x130>
+ffffffffc020028c:	5f060613          	addi	a2,a2,1520 # ffffffffc0205878 <etext+0x134>
 ffffffffc0200290:	00005597          	auipc	a1,0x5
-ffffffffc0200294:	51858593          	addi	a1,a1,1304 # ffffffffc02057a8 <etext+0x150>
+ffffffffc0200294:	60858593          	addi	a1,a1,1544 # ffffffffc0205898 <etext+0x154>
 ffffffffc0200298:	00005517          	auipc	a0,0x5
-ffffffffc020029c:	51850513          	addi	a0,a0,1304 # ffffffffc02057b0 <etext+0x158>
+ffffffffc020029c:	60850513          	addi	a0,a0,1544 # ffffffffc02058a0 <etext+0x15c>
 {
 ffffffffc02002a0:	e406                	sd	ra,8(sp)
         cprintf("%s - %s\n", commands[i].name, commands[i].desc);
 ffffffffc02002a2:	ef3ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
 ffffffffc02002a6:	00005617          	auipc	a2,0x5
-ffffffffc02002aa:	51a60613          	addi	a2,a2,1306 # ffffffffc02057c0 <etext+0x168>
+ffffffffc02002aa:	60a60613          	addi	a2,a2,1546 # ffffffffc02058b0 <etext+0x16c>
 ffffffffc02002ae:	00005597          	auipc	a1,0x5
-ffffffffc02002b2:	53a58593          	addi	a1,a1,1338 # ffffffffc02057e8 <etext+0x190>
+ffffffffc02002b2:	62a58593          	addi	a1,a1,1578 # ffffffffc02058d8 <etext+0x194>
 ffffffffc02002b6:	00005517          	auipc	a0,0x5
-ffffffffc02002ba:	4fa50513          	addi	a0,a0,1274 # ffffffffc02057b0 <etext+0x158>
+ffffffffc02002ba:	5ea50513          	addi	a0,a0,1514 # ffffffffc02058a0 <etext+0x15c>
 ffffffffc02002be:	ed7ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
 ffffffffc02002c2:	00005617          	auipc	a2,0x5
-ffffffffc02002c6:	53660613          	addi	a2,a2,1334 # ffffffffc02057f8 <etext+0x1a0>
+ffffffffc02002c6:	62660613          	addi	a2,a2,1574 # ffffffffc02058e8 <etext+0x1a4>
 ffffffffc02002ca:	00005597          	auipc	a1,0x5
-ffffffffc02002ce:	54e58593          	addi	a1,a1,1358 # ffffffffc0205818 <etext+0x1c0>
+ffffffffc02002ce:	63e58593          	addi	a1,a1,1598 # ffffffffc0205908 <etext+0x1c4>
 ffffffffc02002d2:	00005517          	auipc	a0,0x5
-ffffffffc02002d6:	4de50513          	addi	a0,a0,1246 # ffffffffc02057b0 <etext+0x158>
+ffffffffc02002d6:	5ce50513          	addi	a0,a0,1486 # ffffffffc02058a0 <etext+0x15c>
 ffffffffc02002da:	ebbff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     }
     return 0;
@@ -527,7 +527,7 @@ ffffffffc0200308:	ed5e                	sd	s7,152(sp)
 ffffffffc020030a:	8baa                	mv	s7,a0
     cprintf("Welcome to the kernel debug monitor!!\n");
 ffffffffc020030c:	00005517          	auipc	a0,0x5
-ffffffffc0200310:	51c50513          	addi	a0,a0,1308 # ffffffffc0205828 <etext+0x1d0>
+ffffffffc0200310:	60c50513          	addi	a0,a0,1548 # ffffffffc0205918 <etext+0x1d4>
 {
 ffffffffc0200314:	ed86                	sd	ra,216(sp)
 ffffffffc0200316:	e9a2                	sd	s0,208(sp)
@@ -544,7 +544,7 @@ ffffffffc0200328:	e16a                	sd	s10,128(sp)
 ffffffffc020032a:	e6bff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("Type 'help' for a list of commands.\n");
 ffffffffc020032e:	00005517          	auipc	a0,0x5
-ffffffffc0200332:	52250513          	addi	a0,a0,1314 # ffffffffc0205850 <etext+0x1f8>
+ffffffffc0200332:	61250513          	addi	a0,a0,1554 # ffffffffc0205940 <etext+0x1fc>
 ffffffffc0200336:	e5fff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     if (tf != NULL)
 ffffffffc020033a:	000b8563          	beqz	s7,ffffffffc0200344 <kmonitor+0x3e>
@@ -552,21 +552,21 @@ ffffffffc020033a:	000b8563          	beqz	s7,ffffffffc0200344 <kmonitor+0x3e>
 ffffffffc020033e:	855e                	mv	a0,s7
 ffffffffc0200340:	025000ef          	jal	ra,ffffffffc0200b64 <print_trapframe>
 ffffffffc0200344:	00005c17          	auipc	s8,0x5
-ffffffffc0200348:	57cc0c13          	addi	s8,s8,1404 # ffffffffc02058c0 <commands>
+ffffffffc0200348:	66cc0c13          	addi	s8,s8,1644 # ffffffffc02059b0 <commands>
         if ((buf = readline("K> ")) != NULL)
 ffffffffc020034c:	00005917          	auipc	s2,0x5
-ffffffffc0200350:	52c90913          	addi	s2,s2,1324 # ffffffffc0205878 <etext+0x220>
+ffffffffc0200350:	61c90913          	addi	s2,s2,1564 # ffffffffc0205968 <etext+0x224>
         while (*buf != '\0' && strchr(WHITESPACE, *buf) != NULL)
 ffffffffc0200354:	00005497          	auipc	s1,0x5
-ffffffffc0200358:	52c48493          	addi	s1,s1,1324 # ffffffffc0205880 <etext+0x228>
+ffffffffc0200358:	61c48493          	addi	s1,s1,1564 # ffffffffc0205970 <etext+0x22c>
         if (argc == MAXARGS - 1)
 ffffffffc020035c:	49bd                	li	s3,15
             cprintf("Too many arguments (max %d).\n", MAXARGS);
 ffffffffc020035e:	00005b17          	auipc	s6,0x5
-ffffffffc0200362:	52ab0b13          	addi	s6,s6,1322 # ffffffffc0205888 <etext+0x230>
+ffffffffc0200362:	61ab0b13          	addi	s6,s6,1562 # ffffffffc0205978 <etext+0x234>
         argv[argc++] = buf;
 ffffffffc0200366:	00005a17          	auipc	s4,0x5
-ffffffffc020036a:	442a0a13          	addi	s4,s4,1090 # ffffffffc02057a8 <etext+0x150>
+ffffffffc020036a:	532a0a13          	addi	s4,s4,1330 # ffffffffc0205898 <etext+0x154>
     for (i = 0; i < NCOMMANDS; i++)
 ffffffffc020036e:	4a8d                	li	s5,3
         if ((buf = readline("K> ")) != NULL)
@@ -585,14 +585,14 @@ ffffffffc0200382:	fe0c87e3          	beqz	s9,ffffffffc0200370 <kmonitor+0x6a>
         if (strcmp(commands[i].name, argv[0]) == 0)
 ffffffffc0200386:	6582                	ld	a1,0(sp)
 ffffffffc0200388:	00005d17          	auipc	s10,0x5
-ffffffffc020038c:	538d0d13          	addi	s10,s10,1336 # ffffffffc02058c0 <commands>
+ffffffffc020038c:	628d0d13          	addi	s10,s10,1576 # ffffffffc02059b0 <commands>
         argv[argc++] = buf;
 ffffffffc0200390:	8552                	mv	a0,s4
     for (i = 0; i < NCOMMANDS; i++)
 ffffffffc0200392:	4401                	li	s0,0
 ffffffffc0200394:	0d61                	addi	s10,s10,24
         if (strcmp(commands[i].name, argv[0]) == 0)
-ffffffffc0200396:	23e050ef          	jal	ra,ffffffffc02055d4 <strcmp>
+ffffffffc0200396:	32a050ef          	jal	ra,ffffffffc02056c0 <strcmp>
 ffffffffc020039a:	c919                	beqz	a0,ffffffffc02003b0 <kmonitor+0xaa>
     for (i = 0; i < NCOMMANDS; i++)
 ffffffffc020039c:	2405                	addiw	s0,s0,1
@@ -603,7 +603,7 @@ ffffffffc02003a6:	6582                	ld	a1,0(sp)
     for (i = 0; i < NCOMMANDS; i++)
 ffffffffc02003a8:	0d61                	addi	s10,s10,24
         if (strcmp(commands[i].name, argv[0]) == 0)
-ffffffffc02003aa:	22a050ef          	jal	ra,ffffffffc02055d4 <strcmp>
+ffffffffc02003aa:	316050ef          	jal	ra,ffffffffc02056c0 <strcmp>
 ffffffffc02003ae:	f57d                	bnez	a0,ffffffffc020039c <kmonitor+0x96>
             return commands[i].func(argc - 1, argv + 1, tf);
 ffffffffc02003b0:	00141793          	slli	a5,s0,0x1
@@ -634,7 +634,7 @@ ffffffffc02003e2:	612d                	addi	sp,sp,224
 ffffffffc02003e4:	8082                	ret
         while (*buf != '\0' && strchr(WHITESPACE, *buf) != NULL)
 ffffffffc02003e6:	8526                	mv	a0,s1
-ffffffffc02003e8:	230050ef          	jal	ra,ffffffffc0205618 <strchr>
+ffffffffc02003e8:	31c050ef          	jal	ra,ffffffffc0205704 <strchr>
 ffffffffc02003ec:	c901                	beqz	a0,ffffffffc02003fc <kmonitor+0xf6>
 ffffffffc02003ee:	00144583          	lbu	a1,1(s0)
             *buf++ = '\0';
@@ -666,7 +666,7 @@ ffffffffc0200420:	0405                	addi	s0,s0,1
         while (*buf != '\0' && strchr(WHITESPACE, *buf) == NULL)
 ffffffffc0200422:	d1a5                	beqz	a1,ffffffffc0200382 <kmonitor+0x7c>
 ffffffffc0200424:	8526                	mv	a0,s1
-ffffffffc0200426:	1f2050ef          	jal	ra,ffffffffc0205618 <strchr>
+ffffffffc0200426:	2de050ef          	jal	ra,ffffffffc0205704 <strchr>
 ffffffffc020042a:	d96d                	beqz	a0,ffffffffc020041c <kmonitor+0x116>
         while (*buf != '\0' && strchr(WHITESPACE, *buf) != NULL)
 ffffffffc020042c:	00044583          	lbu	a1,0(s0)
@@ -680,7 +680,7 @@ ffffffffc020043c:	b7e9                	j	ffffffffc0200406 <kmonitor+0x100>
     cprintf("Unknown command '%s'\n", argv[0]);
 ffffffffc020043e:	6582                	ld	a1,0(sp)
 ffffffffc0200440:	00005517          	auipc	a0,0x5
-ffffffffc0200444:	46850513          	addi	a0,a0,1128 # ffffffffc02058a8 <etext+0x250>
+ffffffffc0200444:	55850513          	addi	a0,a0,1368 # ffffffffc0205998 <etext+0x254>
 ffffffffc0200448:	d4dff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     return 0;
 ffffffffc020044c:	b715                	j	ffffffffc0200370 <kmonitor+0x6a>
@@ -693,7 +693,7 @@ void __panic(const char *file, int line, const char *fmt, ...)
 {
     if (is_panic)
 ffffffffc020044e:	000aa317          	auipc	t1,0xaa
-ffffffffc0200452:	39230313          	addi	t1,t1,914 # ffffffffc02aa7e0 <is_panic>
+ffffffffc0200452:	32a30313          	addi	t1,t1,810 # ffffffffc02aa778 <is_panic>
 ffffffffc0200456:	00033e03          	ld	t3,0(t1)
 {
 ffffffffc020045a:	715d                	addi	sp,sp,-80
@@ -722,7 +722,7 @@ ffffffffc0200476:	103c                	addi	a5,sp,40
 ffffffffc0200478:	862e                	mv	a2,a1
 ffffffffc020047a:	85aa                	mv	a1,a0
 ffffffffc020047c:	00005517          	auipc	a0,0x5
-ffffffffc0200480:	48c50513          	addi	a0,a0,1164 # ffffffffc0205908 <commands+0x48>
+ffffffffc0200480:	57c50513          	addi	a0,a0,1404 # ffffffffc02059f8 <commands+0x48>
     va_start(ap, fmt);
 ffffffffc0200484:	e43e                	sd	a5,8(sp)
     cprintf("kernel panic at %s:%d:\n    ", file, line);
@@ -733,7 +733,7 @@ ffffffffc020048c:	8522                	mv	a0,s0
 ffffffffc020048e:	ce7ff0ef          	jal	ra,ffffffffc0200174 <vcprintf>
     cprintf("\n");
 ffffffffc0200492:	00006517          	auipc	a0,0x6
-ffffffffc0200496:	4d650513          	addi	a0,a0,1238 # ffffffffc0206968 <default_pmm_manager+0x5b0>
+ffffffffc0200496:	5c650513          	addi	a0,a0,1478 # ffffffffc0206a58 <default_pmm_manager+0x5b0>
 ffffffffc020049a:	cfbff0ef          	jal	ra,ffffffffc0200194 <cprintf>
 #endif
 }
@@ -784,7 +784,7 @@ ffffffffc02004c2:	861a                	mv	a2,t1
 ffffffffc02004c4:	103c                	addi	a5,sp,40
     cprintf("kernel warning at %s:%d:\n    ", file, line);
 ffffffffc02004c6:	00005517          	auipc	a0,0x5
-ffffffffc02004ca:	46250513          	addi	a0,a0,1122 # ffffffffc0205928 <commands+0x68>
+ffffffffc02004ca:	55250513          	addi	a0,a0,1362 # ffffffffc0205a18 <commands+0x68>
 {
 ffffffffc02004ce:	ec06                	sd	ra,24(sp)
 ffffffffc02004d0:	f436                	sd	a3,40(sp)
@@ -801,7 +801,7 @@ ffffffffc02004e0:	8522                	mv	a0,s0
 ffffffffc02004e2:	c93ff0ef          	jal	ra,ffffffffc0200174 <vcprintf>
     cprintf("\n");
 ffffffffc02004e6:	00006517          	auipc	a0,0x6
-ffffffffc02004ea:	48250513          	addi	a0,a0,1154 # ffffffffc0206968 <default_pmm_manager+0x5b0>
+ffffffffc02004ea:	57250513          	addi	a0,a0,1394 # ffffffffc0206a58 <default_pmm_manager+0x5b0>
 ffffffffc02004ee:	ca7ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     va_end(ap);
 }
@@ -820,7 +820,7 @@ void clock_init(void) {
 ffffffffc02004fa:	67e1                	lui	a5,0x18
 ffffffffc02004fc:	6a078793          	addi	a5,a5,1696 # 186a0 <_binary_obj___user_exit_out_size+0xd570>
 ffffffffc0200500:	000aa717          	auipc	a4,0xaa
-ffffffffc0200504:	2ef73823          	sd	a5,752(a4) # ffffffffc02aa7f0 <timebase>
+ffffffffc0200504:	28f73423          	sd	a5,648(a4) # ffffffffc02aa788 <timebase>
     __asm__ __volatile__("rdtime %0" : "=r"(n));
 ffffffffc0200508:	c0102573          	rdtime	a0
 	SBI_CALL_1(SBI_SET_TIMER, stime_value);
@@ -840,10 +840,10 @@ ffffffffc0200518:	02000793          	li	a5,32
 ffffffffc020051c:	1047a7f3          	csrrs	a5,sie,a5
     cprintf("++ setup timer interrupts\n");
 ffffffffc0200520:	00005517          	auipc	a0,0x5
-ffffffffc0200524:	42850513          	addi	a0,a0,1064 # ffffffffc0205948 <commands+0x88>
+ffffffffc0200524:	51850513          	addi	a0,a0,1304 # ffffffffc0205a38 <commands+0x88>
     ticks = 0;
 ffffffffc0200528:	000aa797          	auipc	a5,0xaa
-ffffffffc020052c:	2c07b023          	sd	zero,704(a5) # ffffffffc02aa7e8 <ticks>
+ffffffffc020052c:	2407bc23          	sd	zero,600(a5) # ffffffffc02aa780 <ticks>
     cprintf("++ setup timer interrupts\n");
 ffffffffc0200530:	b195                	j	ffffffffc0200194 <cprintf>
 
@@ -852,7 +852,7 @@ ffffffffc0200532 <clock_set_next_event>:
 ffffffffc0200532:	c0102573          	rdtime	a0
 void clock_set_next_event(void) { sbi_set_timer(get_cycles() + timebase); }
 ffffffffc0200536:	000aa797          	auipc	a5,0xaa
-ffffffffc020053a:	2ba7b783          	ld	a5,698(a5) # ffffffffc02aa7f0 <timebase>
+ffffffffc020053a:	2527b783          	ld	a5,594(a5) # ffffffffc02aa788 <timebase>
 ffffffffc020053e:	953e                	add	a0,a0,a5
 ffffffffc0200540:	4581                	li	a1,0
 ffffffffc0200542:	4601                	li	a2,0
@@ -966,7 +966,7 @@ void dtb_init(void) {
 ffffffffc02005be:	7119                	addi	sp,sp,-128
     cprintf("DTB Init\n");
 ffffffffc02005c0:	00005517          	auipc	a0,0x5
-ffffffffc02005c4:	3a850513          	addi	a0,a0,936 # ffffffffc0205968 <commands+0xa8>
+ffffffffc02005c4:	49850513          	addi	a0,a0,1176 # ffffffffc0205a58 <commands+0xa8>
 void dtb_init(void) {
 ffffffffc02005c8:	fc86                	sd	ra,120(sp)
 ffffffffc02005ca:	f8a2                	sd	s0,112(sp)
@@ -987,21 +987,21 @@ ffffffffc02005e2:	bb3ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
 ffffffffc02005e6:	0000b597          	auipc	a1,0xb
 ffffffffc02005ea:	a1a5b583          	ld	a1,-1510(a1) # ffffffffc020b000 <boot_hartid>
 ffffffffc02005ee:	00005517          	auipc	a0,0x5
-ffffffffc02005f2:	38a50513          	addi	a0,a0,906 # ffffffffc0205978 <commands+0xb8>
+ffffffffc02005f2:	47a50513          	addi	a0,a0,1146 # ffffffffc0205a68 <commands+0xb8>
 ffffffffc02005f6:	b9fff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("DTB Address: 0x%lx\n", boot_dtb);
 ffffffffc02005fa:	0000b417          	auipc	s0,0xb
 ffffffffc02005fe:	a0e40413          	addi	s0,s0,-1522 # ffffffffc020b008 <boot_dtb>
 ffffffffc0200602:	600c                	ld	a1,0(s0)
 ffffffffc0200604:	00005517          	auipc	a0,0x5
-ffffffffc0200608:	38450513          	addi	a0,a0,900 # ffffffffc0205988 <commands+0xc8>
+ffffffffc0200608:	47450513          	addi	a0,a0,1140 # ffffffffc0205a78 <commands+0xc8>
 ffffffffc020060c:	b89ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     
     if (boot_dtb == 0) {
 ffffffffc0200610:	00043a03          	ld	s4,0(s0)
         cprintf("Error: DTB address is null\n");
 ffffffffc0200614:	00005517          	auipc	a0,0x5
-ffffffffc0200618:	38c50513          	addi	a0,a0,908 # ffffffffc02059a0 <commands+0xe0>
+ffffffffc0200618:	47c50513          	addi	a0,a0,1148 # ffffffffc0205a90 <commands+0xe0>
     if (boot_dtb == 0) {
 ffffffffc020061c:	120a0463          	beqz	s4,ffffffffc0200744 <dtb_init+0x186>
         return;
@@ -1044,7 +1044,7 @@ ffffffffc0200656:	d00e07b7          	lui	a5,0xd00e0
            (((x >> 16) & 0xff) << 8) | ((x >> 24) & 0xff);
 ffffffffc020065a:	2581                	sext.w	a1,a1
     if (magic != 0xd00dfeed) {
-ffffffffc020065c:	eed78793          	addi	a5,a5,-275 # ffffffffd00dfeed <end+0xfe35689>
+ffffffffc020065c:	eed78793          	addi	a5,a5,-275 # ffffffffd00dfeed <end+0xfe356f1>
 ffffffffc0200660:	10f59163          	bne	a1,a5,ffffffffc0200762 <dtb_init+0x1a4>
         return;
     }
@@ -1108,14 +1108,14 @@ ffffffffc02006c8:	00ff0c37          	lui	s8,0xff0
 ffffffffc02006cc:	4b8d                	li	s7,3
                 if (in_memory_node && strcmp(prop_name, "reg") == 0 && prop_len >= 16) {
 ffffffffc02006ce:	00005917          	auipc	s2,0x5
-ffffffffc02006d2:	32290913          	addi	s2,s2,802 # ffffffffc02059f0 <commands+0x130>
+ffffffffc02006d2:	41290913          	addi	s2,s2,1042 # ffffffffc0205ae0 <commands+0x130>
 ffffffffc02006d6:	49bd                	li	s3,15
         switch (token) {
 ffffffffc02006d8:	4d91                	li	s11,4
 ffffffffc02006da:	4d05                	li	s10,1
                 if (strncmp(name, "memory", 6) == 0) {
 ffffffffc02006dc:	00005497          	auipc	s1,0x5
-ffffffffc02006e0:	30c48493          	addi	s1,s1,780 # ffffffffc02059e8 <commands+0x128>
+ffffffffc02006e0:	3fc48493          	addi	s1,s1,1020 # ffffffffc0205ad8 <commands+0x128>
         uint32_t token = fdt32_to_cpu(*struct_ptr++);
 ffffffffc02006e4:	000a2703          	lw	a4,0(s4)
 ffffffffc02006e8:	004a0a93          	addi	s5,s4,4
@@ -1154,12 +1154,12 @@ ffffffffc020072c:	ffb78ee3          	beq	a5,s11,ffffffffc0200728 <dtb_init+0x16a
     } else {
         cprintf("Warning: Could not extract memory info from DTB\n");
 ffffffffc0200730:	00005517          	auipc	a0,0x5
-ffffffffc0200734:	33850513          	addi	a0,a0,824 # ffffffffc0205a68 <commands+0x1a8>
+ffffffffc0200734:	42850513          	addi	a0,a0,1064 # ffffffffc0205b58 <commands+0x1a8>
 ffffffffc0200738:	a5dff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     }
     cprintf("DTB init completed\n");
 ffffffffc020073c:	00005517          	auipc	a0,0x5
-ffffffffc0200740:	36450513          	addi	a0,a0,868 # ffffffffc0205aa0 <commands+0x1e0>
+ffffffffc0200740:	45450513          	addi	a0,a0,1108 # ffffffffc0205b90 <commands+0x1e0>
 }
 ffffffffc0200744:	7446                	ld	s0,112(sp)
 ffffffffc0200746:	70e6                	ld	ra,120(sp)
@@ -1193,14 +1193,14 @@ ffffffffc0200778:	7d02                	ld	s10,32(sp)
 ffffffffc020077a:	6de2                	ld	s11,24(sp)
         cprintf("Error: Invalid DTB magic number: 0x%x\n", magic);
 ffffffffc020077c:	00005517          	auipc	a0,0x5
-ffffffffc0200780:	24450513          	addi	a0,a0,580 # ffffffffc02059c0 <commands+0x100>
+ffffffffc0200780:	33450513          	addi	a0,a0,820 # ffffffffc0205ab0 <commands+0x100>
 }
 ffffffffc0200784:	6109                	addi	sp,sp,128
         cprintf("Error: Invalid DTB magic number: 0x%x\n", magic);
 ffffffffc0200786:	b439                	j	ffffffffc0200194 <cprintf>
                 int name_len = strlen(name);
 ffffffffc0200788:	8556                	mv	a0,s5
-ffffffffc020078a:	603040ef          	jal	ra,ffffffffc020558c <strlen>
+ffffffffc020078a:	6ef040ef          	jal	ra,ffffffffc0205678 <strlen>
 ffffffffc020078e:	8a2a                	mv	s4,a0
                 if (strncmp(name, "memory", 6) == 0) {
 ffffffffc0200790:	4619                	li	a2,6
@@ -1209,7 +1209,7 @@ ffffffffc0200794:	8556                	mv	a0,s5
                 int name_len = strlen(name);
 ffffffffc0200796:	2a01                	sext.w	s4,s4
                 if (strncmp(name, "memory", 6) == 0) {
-ffffffffc0200798:	65b040ef          	jal	ra,ffffffffc02055f2 <strncmp>
+ffffffffc0200798:	747040ef          	jal	ra,ffffffffc02056de <strncmp>
 ffffffffc020079c:	e111                	bnez	a0,ffffffffc02007a0 <dtb_init+0x1e2>
                     in_memory_node = 1;
 ffffffffc020079e:	4c85                	li	s9,1
@@ -1280,7 +1280,7 @@ ffffffffc0200828:	1502                	slli	a0,a0,0x20
 ffffffffc020082a:	9101                	srli	a0,a0,0x20
                 if (in_memory_node && strcmp(prop_name, "reg") == 0 && prop_len >= 16) {
 ffffffffc020082c:	9522                	add	a0,a0,s0
-ffffffffc020082e:	5a7040ef          	jal	ra,ffffffffc02055d4 <strcmp>
+ffffffffc020082e:	693040ef          	jal	ra,ffffffffc02056c0 <strcmp>
 ffffffffc0200832:	66a2                	ld	a3,8(sp)
 ffffffffc0200834:	f94d                	bnez	a0,ffffffffc02007e6 <dtb_init+0x228>
 ffffffffc0200836:	fb59f8e3          	bgeu	s3,s5,ffffffffc02007e6 <dtb_init+0x228>
@@ -1290,7 +1290,7 @@ ffffffffc020083a:	00ca3783          	ld	a5,12(s4)
 ffffffffc020083e:	014a3703          	ld	a4,20(s4)
         cprintf("Physical Memory from DTB:\n");
 ffffffffc0200842:	00005517          	auipc	a0,0x5
-ffffffffc0200846:	1b650513          	addi	a0,a0,438 # ffffffffc02059f8 <commands+0x138>
+ffffffffc0200846:	2a650513          	addi	a0,a0,678 # ffffffffc0205ae8 <commands+0x138>
            fdt32_to_cpu(x >> 32);
 ffffffffc020084a:	4207d613          	srai	a2,a5,0x20
     return ((x & 0xff) << 24) | (((x >> 8) & 0xff) << 16) | 
@@ -1372,29 +1372,29 @@ ffffffffc020090a:	88bff0ef          	jal	ra,ffffffffc0200194 <cprintf>
         cprintf("  Base: 0x%016lx\n", mem_base);
 ffffffffc020090e:	85a2                	mv	a1,s0
 ffffffffc0200910:	00005517          	auipc	a0,0x5
-ffffffffc0200914:	10850513          	addi	a0,a0,264 # ffffffffc0205a18 <commands+0x158>
+ffffffffc0200914:	1f850513          	addi	a0,a0,504 # ffffffffc0205b08 <commands+0x158>
 ffffffffc0200918:	87dff0ef          	jal	ra,ffffffffc0200194 <cprintf>
         cprintf("  Size: 0x%016lx (%ld MB)\n", mem_size, mem_size / (1024 * 1024));
 ffffffffc020091c:	014b5613          	srli	a2,s6,0x14
 ffffffffc0200920:	85da                	mv	a1,s6
 ffffffffc0200922:	00005517          	auipc	a0,0x5
-ffffffffc0200926:	10e50513          	addi	a0,a0,270 # ffffffffc0205a30 <commands+0x170>
+ffffffffc0200926:	1fe50513          	addi	a0,a0,510 # ffffffffc0205b20 <commands+0x170>
 ffffffffc020092a:	86bff0ef          	jal	ra,ffffffffc0200194 <cprintf>
         cprintf("  End:  0x%016lx\n", mem_base + mem_size - 1);
 ffffffffc020092e:	008b05b3          	add	a1,s6,s0
 ffffffffc0200932:	15fd                	addi	a1,a1,-1
 ffffffffc0200934:	00005517          	auipc	a0,0x5
-ffffffffc0200938:	11c50513          	addi	a0,a0,284 # ffffffffc0205a50 <commands+0x190>
+ffffffffc0200938:	20c50513          	addi	a0,a0,524 # ffffffffc0205b40 <commands+0x190>
 ffffffffc020093c:	859ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("DTB init completed\n");
 ffffffffc0200940:	00005517          	auipc	a0,0x5
-ffffffffc0200944:	16050513          	addi	a0,a0,352 # ffffffffc0205aa0 <commands+0x1e0>
+ffffffffc0200944:	25050513          	addi	a0,a0,592 # ffffffffc0205b90 <commands+0x1e0>
         memory_base = mem_base;
 ffffffffc0200948:	000aa797          	auipc	a5,0xaa
-ffffffffc020094c:	ea87b823          	sd	s0,-336(a5) # ffffffffc02aa7f8 <memory_base>
+ffffffffc020094c:	e487b423          	sd	s0,-440(a5) # ffffffffc02aa790 <memory_base>
         memory_size = mem_size;
 ffffffffc0200950:	000aa797          	auipc	a5,0xaa
-ffffffffc0200954:	eb67b823          	sd	s6,-336(a5) # ffffffffc02aa800 <memory_size>
+ffffffffc0200954:	e567b423          	sd	s6,-440(a5) # ffffffffc02aa798 <memory_size>
     cprintf("DTB init completed\n");
 ffffffffc0200958:	b3f5                	j	ffffffffc0200744 <dtb_init+0x186>
 
@@ -1404,7 +1404,7 @@ uint64_t get_memory_base(void) {
     return memory_base;
 }
 ffffffffc020095a:	000aa517          	auipc	a0,0xaa
-ffffffffc020095e:	e9e53503          	ld	a0,-354(a0) # ffffffffc02aa7f8 <memory_base>
+ffffffffc020095e:	e3653503          	ld	a0,-458(a0) # ffffffffc02aa790 <memory_base>
 ffffffffc0200962:	8082                	ret
 
 ffffffffc0200964 <get_memory_size>:
@@ -1413,7 +1413,7 @@ uint64_t get_memory_size(void) {
     return memory_size;
 }
 ffffffffc0200964:	000aa517          	auipc	a0,0xaa
-ffffffffc0200968:	e9c53503          	ld	a0,-356(a0) # ffffffffc02aa800 <memory_size>
+ffffffffc0200968:	e3453503          	ld	a0,-460(a0) # ffffffffc02aa798 <memory_size>
 ffffffffc020096c:	8082                	ret
 
 ffffffffc020096e <intr_enable>:
@@ -1475,7 +1475,7 @@ ffffffffc020099a:	e022                	sd	s0,0(sp)
 ffffffffc020099c:	842a                	mv	s0,a0
     cprintf("  zero     0x%08x\n", gpr->zero);
 ffffffffc020099e:	00005517          	auipc	a0,0x5
-ffffffffc02009a2:	11a50513          	addi	a0,a0,282 # ffffffffc0205ab8 <commands+0x1f8>
+ffffffffc02009a2:	20a50513          	addi	a0,a0,522 # ffffffffc0205ba8 <commands+0x1f8>
 {
 ffffffffc02009a6:	e406                	sd	ra,8(sp)
     cprintf("  zero     0x%08x\n", gpr->zero);
@@ -1483,152 +1483,152 @@ ffffffffc02009a8:	fecff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  ra       0x%08x\n", gpr->ra);
 ffffffffc02009ac:	640c                	ld	a1,8(s0)
 ffffffffc02009ae:	00005517          	auipc	a0,0x5
-ffffffffc02009b2:	12250513          	addi	a0,a0,290 # ffffffffc0205ad0 <commands+0x210>
+ffffffffc02009b2:	21250513          	addi	a0,a0,530 # ffffffffc0205bc0 <commands+0x210>
 ffffffffc02009b6:	fdeff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  sp       0x%08x\n", gpr->sp);
 ffffffffc02009ba:	680c                	ld	a1,16(s0)
 ffffffffc02009bc:	00005517          	auipc	a0,0x5
-ffffffffc02009c0:	12c50513          	addi	a0,a0,300 # ffffffffc0205ae8 <commands+0x228>
+ffffffffc02009c0:	21c50513          	addi	a0,a0,540 # ffffffffc0205bd8 <commands+0x228>
 ffffffffc02009c4:	fd0ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  gp       0x%08x\n", gpr->gp);
 ffffffffc02009c8:	6c0c                	ld	a1,24(s0)
 ffffffffc02009ca:	00005517          	auipc	a0,0x5
-ffffffffc02009ce:	13650513          	addi	a0,a0,310 # ffffffffc0205b00 <commands+0x240>
+ffffffffc02009ce:	22650513          	addi	a0,a0,550 # ffffffffc0205bf0 <commands+0x240>
 ffffffffc02009d2:	fc2ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  tp       0x%08x\n", gpr->tp);
 ffffffffc02009d6:	700c                	ld	a1,32(s0)
 ffffffffc02009d8:	00005517          	auipc	a0,0x5
-ffffffffc02009dc:	14050513          	addi	a0,a0,320 # ffffffffc0205b18 <commands+0x258>
+ffffffffc02009dc:	23050513          	addi	a0,a0,560 # ffffffffc0205c08 <commands+0x258>
 ffffffffc02009e0:	fb4ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t0       0x%08x\n", gpr->t0);
 ffffffffc02009e4:	740c                	ld	a1,40(s0)
 ffffffffc02009e6:	00005517          	auipc	a0,0x5
-ffffffffc02009ea:	14a50513          	addi	a0,a0,330 # ffffffffc0205b30 <commands+0x270>
+ffffffffc02009ea:	23a50513          	addi	a0,a0,570 # ffffffffc0205c20 <commands+0x270>
 ffffffffc02009ee:	fa6ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t1       0x%08x\n", gpr->t1);
 ffffffffc02009f2:	780c                	ld	a1,48(s0)
 ffffffffc02009f4:	00005517          	auipc	a0,0x5
-ffffffffc02009f8:	15450513          	addi	a0,a0,340 # ffffffffc0205b48 <commands+0x288>
+ffffffffc02009f8:	24450513          	addi	a0,a0,580 # ffffffffc0205c38 <commands+0x288>
 ffffffffc02009fc:	f98ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t2       0x%08x\n", gpr->t2);
 ffffffffc0200a00:	7c0c                	ld	a1,56(s0)
 ffffffffc0200a02:	00005517          	auipc	a0,0x5
-ffffffffc0200a06:	15e50513          	addi	a0,a0,350 # ffffffffc0205b60 <commands+0x2a0>
+ffffffffc0200a06:	24e50513          	addi	a0,a0,590 # ffffffffc0205c50 <commands+0x2a0>
 ffffffffc0200a0a:	f8aff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s0       0x%08x\n", gpr->s0);
 ffffffffc0200a0e:	602c                	ld	a1,64(s0)
 ffffffffc0200a10:	00005517          	auipc	a0,0x5
-ffffffffc0200a14:	16850513          	addi	a0,a0,360 # ffffffffc0205b78 <commands+0x2b8>
+ffffffffc0200a14:	25850513          	addi	a0,a0,600 # ffffffffc0205c68 <commands+0x2b8>
 ffffffffc0200a18:	f7cff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s1       0x%08x\n", gpr->s1);
 ffffffffc0200a1c:	642c                	ld	a1,72(s0)
 ffffffffc0200a1e:	00005517          	auipc	a0,0x5
-ffffffffc0200a22:	17250513          	addi	a0,a0,370 # ffffffffc0205b90 <commands+0x2d0>
+ffffffffc0200a22:	26250513          	addi	a0,a0,610 # ffffffffc0205c80 <commands+0x2d0>
 ffffffffc0200a26:	f6eff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a0       0x%08x\n", gpr->a0);
 ffffffffc0200a2a:	682c                	ld	a1,80(s0)
 ffffffffc0200a2c:	00005517          	auipc	a0,0x5
-ffffffffc0200a30:	17c50513          	addi	a0,a0,380 # ffffffffc0205ba8 <commands+0x2e8>
+ffffffffc0200a30:	26c50513          	addi	a0,a0,620 # ffffffffc0205c98 <commands+0x2e8>
 ffffffffc0200a34:	f60ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a1       0x%08x\n", gpr->a1);
 ffffffffc0200a38:	6c2c                	ld	a1,88(s0)
 ffffffffc0200a3a:	00005517          	auipc	a0,0x5
-ffffffffc0200a3e:	18650513          	addi	a0,a0,390 # ffffffffc0205bc0 <commands+0x300>
+ffffffffc0200a3e:	27650513          	addi	a0,a0,630 # ffffffffc0205cb0 <commands+0x300>
 ffffffffc0200a42:	f52ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a2       0x%08x\n", gpr->a2);
 ffffffffc0200a46:	702c                	ld	a1,96(s0)
 ffffffffc0200a48:	00005517          	auipc	a0,0x5
-ffffffffc0200a4c:	19050513          	addi	a0,a0,400 # ffffffffc0205bd8 <commands+0x318>
+ffffffffc0200a4c:	28050513          	addi	a0,a0,640 # ffffffffc0205cc8 <commands+0x318>
 ffffffffc0200a50:	f44ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a3       0x%08x\n", gpr->a3);
 ffffffffc0200a54:	742c                	ld	a1,104(s0)
 ffffffffc0200a56:	00005517          	auipc	a0,0x5
-ffffffffc0200a5a:	19a50513          	addi	a0,a0,410 # ffffffffc0205bf0 <commands+0x330>
+ffffffffc0200a5a:	28a50513          	addi	a0,a0,650 # ffffffffc0205ce0 <commands+0x330>
 ffffffffc0200a5e:	f36ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a4       0x%08x\n", gpr->a4);
 ffffffffc0200a62:	782c                	ld	a1,112(s0)
 ffffffffc0200a64:	00005517          	auipc	a0,0x5
-ffffffffc0200a68:	1a450513          	addi	a0,a0,420 # ffffffffc0205c08 <commands+0x348>
+ffffffffc0200a68:	29450513          	addi	a0,a0,660 # ffffffffc0205cf8 <commands+0x348>
 ffffffffc0200a6c:	f28ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a5       0x%08x\n", gpr->a5);
 ffffffffc0200a70:	7c2c                	ld	a1,120(s0)
 ffffffffc0200a72:	00005517          	auipc	a0,0x5
-ffffffffc0200a76:	1ae50513          	addi	a0,a0,430 # ffffffffc0205c20 <commands+0x360>
+ffffffffc0200a76:	29e50513          	addi	a0,a0,670 # ffffffffc0205d10 <commands+0x360>
 ffffffffc0200a7a:	f1aff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a6       0x%08x\n", gpr->a6);
 ffffffffc0200a7e:	604c                	ld	a1,128(s0)
 ffffffffc0200a80:	00005517          	auipc	a0,0x5
-ffffffffc0200a84:	1b850513          	addi	a0,a0,440 # ffffffffc0205c38 <commands+0x378>
+ffffffffc0200a84:	2a850513          	addi	a0,a0,680 # ffffffffc0205d28 <commands+0x378>
 ffffffffc0200a88:	f0cff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  a7       0x%08x\n", gpr->a7);
 ffffffffc0200a8c:	644c                	ld	a1,136(s0)
 ffffffffc0200a8e:	00005517          	auipc	a0,0x5
-ffffffffc0200a92:	1c250513          	addi	a0,a0,450 # ffffffffc0205c50 <commands+0x390>
+ffffffffc0200a92:	2b250513          	addi	a0,a0,690 # ffffffffc0205d40 <commands+0x390>
 ffffffffc0200a96:	efeff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s2       0x%08x\n", gpr->s2);
 ffffffffc0200a9a:	684c                	ld	a1,144(s0)
 ffffffffc0200a9c:	00005517          	auipc	a0,0x5
-ffffffffc0200aa0:	1cc50513          	addi	a0,a0,460 # ffffffffc0205c68 <commands+0x3a8>
+ffffffffc0200aa0:	2bc50513          	addi	a0,a0,700 # ffffffffc0205d58 <commands+0x3a8>
 ffffffffc0200aa4:	ef0ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s3       0x%08x\n", gpr->s3);
 ffffffffc0200aa8:	6c4c                	ld	a1,152(s0)
 ffffffffc0200aaa:	00005517          	auipc	a0,0x5
-ffffffffc0200aae:	1d650513          	addi	a0,a0,470 # ffffffffc0205c80 <commands+0x3c0>
+ffffffffc0200aae:	2c650513          	addi	a0,a0,710 # ffffffffc0205d70 <commands+0x3c0>
 ffffffffc0200ab2:	ee2ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s4       0x%08x\n", gpr->s4);
 ffffffffc0200ab6:	704c                	ld	a1,160(s0)
 ffffffffc0200ab8:	00005517          	auipc	a0,0x5
-ffffffffc0200abc:	1e050513          	addi	a0,a0,480 # ffffffffc0205c98 <commands+0x3d8>
+ffffffffc0200abc:	2d050513          	addi	a0,a0,720 # ffffffffc0205d88 <commands+0x3d8>
 ffffffffc0200ac0:	ed4ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s5       0x%08x\n", gpr->s5);
 ffffffffc0200ac4:	744c                	ld	a1,168(s0)
 ffffffffc0200ac6:	00005517          	auipc	a0,0x5
-ffffffffc0200aca:	1ea50513          	addi	a0,a0,490 # ffffffffc0205cb0 <commands+0x3f0>
+ffffffffc0200aca:	2da50513          	addi	a0,a0,730 # ffffffffc0205da0 <commands+0x3f0>
 ffffffffc0200ace:	ec6ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s6       0x%08x\n", gpr->s6);
 ffffffffc0200ad2:	784c                	ld	a1,176(s0)
 ffffffffc0200ad4:	00005517          	auipc	a0,0x5
-ffffffffc0200ad8:	1f450513          	addi	a0,a0,500 # ffffffffc0205cc8 <commands+0x408>
+ffffffffc0200ad8:	2e450513          	addi	a0,a0,740 # ffffffffc0205db8 <commands+0x408>
 ffffffffc0200adc:	eb8ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s7       0x%08x\n", gpr->s7);
 ffffffffc0200ae0:	7c4c                	ld	a1,184(s0)
 ffffffffc0200ae2:	00005517          	auipc	a0,0x5
-ffffffffc0200ae6:	1fe50513          	addi	a0,a0,510 # ffffffffc0205ce0 <commands+0x420>
+ffffffffc0200ae6:	2ee50513          	addi	a0,a0,750 # ffffffffc0205dd0 <commands+0x420>
 ffffffffc0200aea:	eaaff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s8       0x%08x\n", gpr->s8);
 ffffffffc0200aee:	606c                	ld	a1,192(s0)
 ffffffffc0200af0:	00005517          	auipc	a0,0x5
-ffffffffc0200af4:	20850513          	addi	a0,a0,520 # ffffffffc0205cf8 <commands+0x438>
+ffffffffc0200af4:	2f850513          	addi	a0,a0,760 # ffffffffc0205de8 <commands+0x438>
 ffffffffc0200af8:	e9cff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s9       0x%08x\n", gpr->s9);
 ffffffffc0200afc:	646c                	ld	a1,200(s0)
 ffffffffc0200afe:	00005517          	auipc	a0,0x5
-ffffffffc0200b02:	21250513          	addi	a0,a0,530 # ffffffffc0205d10 <commands+0x450>
+ffffffffc0200b02:	30250513          	addi	a0,a0,770 # ffffffffc0205e00 <commands+0x450>
 ffffffffc0200b06:	e8eff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s10      0x%08x\n", gpr->s10);
 ffffffffc0200b0a:	686c                	ld	a1,208(s0)
 ffffffffc0200b0c:	00005517          	auipc	a0,0x5
-ffffffffc0200b10:	21c50513          	addi	a0,a0,540 # ffffffffc0205d28 <commands+0x468>
+ffffffffc0200b10:	30c50513          	addi	a0,a0,780 # ffffffffc0205e18 <commands+0x468>
 ffffffffc0200b14:	e80ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  s11      0x%08x\n", gpr->s11);
 ffffffffc0200b18:	6c6c                	ld	a1,216(s0)
 ffffffffc0200b1a:	00005517          	auipc	a0,0x5
-ffffffffc0200b1e:	22650513          	addi	a0,a0,550 # ffffffffc0205d40 <commands+0x480>
+ffffffffc0200b1e:	31650513          	addi	a0,a0,790 # ffffffffc0205e30 <commands+0x480>
 ffffffffc0200b22:	e72ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t3       0x%08x\n", gpr->t3);
 ffffffffc0200b26:	706c                	ld	a1,224(s0)
 ffffffffc0200b28:	00005517          	auipc	a0,0x5
-ffffffffc0200b2c:	23050513          	addi	a0,a0,560 # ffffffffc0205d58 <commands+0x498>
+ffffffffc0200b2c:	32050513          	addi	a0,a0,800 # ffffffffc0205e48 <commands+0x498>
 ffffffffc0200b30:	e64ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t4       0x%08x\n", gpr->t4);
 ffffffffc0200b34:	746c                	ld	a1,232(s0)
 ffffffffc0200b36:	00005517          	auipc	a0,0x5
-ffffffffc0200b3a:	23a50513          	addi	a0,a0,570 # ffffffffc0205d70 <commands+0x4b0>
+ffffffffc0200b3a:	32a50513          	addi	a0,a0,810 # ffffffffc0205e60 <commands+0x4b0>
 ffffffffc0200b3e:	e56ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t5       0x%08x\n", gpr->t5);
 ffffffffc0200b42:	786c                	ld	a1,240(s0)
 ffffffffc0200b44:	00005517          	auipc	a0,0x5
-ffffffffc0200b48:	24450513          	addi	a0,a0,580 # ffffffffc0205d88 <commands+0x4c8>
+ffffffffc0200b48:	33450513          	addi	a0,a0,820 # ffffffffc0205e78 <commands+0x4c8>
 ffffffffc0200b4c:	e48ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  t6       0x%08x\n", gpr->t6);
 ffffffffc0200b50:	7c6c                	ld	a1,248(s0)
@@ -1637,7 +1637,7 @@ ffffffffc0200b52:	6402                	ld	s0,0(sp)
 ffffffffc0200b54:	60a2                	ld	ra,8(sp)
     cprintf("  t6       0x%08x\n", gpr->t6);
 ffffffffc0200b56:	00005517          	auipc	a0,0x5
-ffffffffc0200b5a:	24a50513          	addi	a0,a0,586 # ffffffffc0205da0 <commands+0x4e0>
+ffffffffc0200b5a:	33a50513          	addi	a0,a0,826 # ffffffffc0205e90 <commands+0x4e0>
 }
 ffffffffc0200b5e:	0141                	addi	sp,sp,16
     cprintf("  t6       0x%08x\n", gpr->t6);
@@ -1653,7 +1653,7 @@ ffffffffc0200b68:	85aa                	mv	a1,a0
 ffffffffc0200b6a:	842a                	mv	s0,a0
     cprintf("trapframe at %p\n", tf);
 ffffffffc0200b6c:	00005517          	auipc	a0,0x5
-ffffffffc0200b70:	24c50513          	addi	a0,a0,588 # ffffffffc0205db8 <commands+0x4f8>
+ffffffffc0200b70:	33c50513          	addi	a0,a0,828 # ffffffffc0205ea8 <commands+0x4f8>
 {
 ffffffffc0200b74:	e406                	sd	ra,8(sp)
     cprintf("trapframe at %p\n", tf);
@@ -1664,17 +1664,17 @@ ffffffffc0200b7c:	e1bff0ef          	jal	ra,ffffffffc0200996 <print_regs>
     cprintf("  status   0x%08x\n", tf->status);
 ffffffffc0200b80:	10043583          	ld	a1,256(s0)
 ffffffffc0200b84:	00005517          	auipc	a0,0x5
-ffffffffc0200b88:	24c50513          	addi	a0,a0,588 # ffffffffc0205dd0 <commands+0x510>
+ffffffffc0200b88:	33c50513          	addi	a0,a0,828 # ffffffffc0205ec0 <commands+0x510>
 ffffffffc0200b8c:	e08ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  epc      0x%08x\n", tf->epc);
 ffffffffc0200b90:	10843583          	ld	a1,264(s0)
 ffffffffc0200b94:	00005517          	auipc	a0,0x5
-ffffffffc0200b98:	25450513          	addi	a0,a0,596 # ffffffffc0205de8 <commands+0x528>
+ffffffffc0200b98:	34450513          	addi	a0,a0,836 # ffffffffc0205ed8 <commands+0x528>
 ffffffffc0200b9c:	df8ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  tval 0x%08x\n", tf->tval);
 ffffffffc0200ba0:	11043583          	ld	a1,272(s0)
 ffffffffc0200ba4:	00005517          	auipc	a0,0x5
-ffffffffc0200ba8:	25c50513          	addi	a0,a0,604 # ffffffffc0205e00 <commands+0x540>
+ffffffffc0200ba8:	34c50513          	addi	a0,a0,844 # ffffffffc0205ef0 <commands+0x540>
 ffffffffc0200bac:	de8ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  cause    0x%08x\n", tf->cause);
 ffffffffc0200bb0:	11843583          	ld	a1,280(s0)
@@ -1683,7 +1683,7 @@ ffffffffc0200bb4:	6402                	ld	s0,0(sp)
 ffffffffc0200bb6:	60a2                	ld	ra,8(sp)
     cprintf("  cause    0x%08x\n", tf->cause);
 ffffffffc0200bb8:	00005517          	auipc	a0,0x5
-ffffffffc0200bbc:	25850513          	addi	a0,a0,600 # ffffffffc0205e10 <commands+0x550>
+ffffffffc0200bbc:	34850513          	addi	a0,a0,840 # ffffffffc0205f00 <commands+0x550>
 }
 ffffffffc0200bc0:	0141                	addi	sp,sp,16
     cprintf("  cause    0x%08x\n", tf->cause);
@@ -1711,7 +1711,7 @@ ffffffffc0200bd4:	8185                	srli	a1,a1,0x1
 ffffffffc0200bd6:	842a                	mv	s0,a0
 ffffffffc0200bd8:	00b7ec63          	bltu	a5,a1,ffffffffc0200bf0 <interrupt_handler+0x2a>
 ffffffffc0200bdc:	00005697          	auipc	a3,0x5
-ffffffffc0200be0:	37468693          	addi	a3,a3,884 # ffffffffc0205f50 <commands+0x690>
+ffffffffc0200be0:	46468693          	addi	a3,a3,1124 # ffffffffc0206040 <commands+0x690>
 ffffffffc0200be4:	00259713          	slli	a4,a1,0x2
 ffffffffc0200be8:	9736                	add	a4,a4,a3
 ffffffffc0200bea:	431c                	lw	a5,0(a4)
@@ -1725,7 +1725,7 @@ ffffffffc0200bee:	8782                	jr	a5
         cprintf("Unknown interrupt: cause %d\n", (int)cause);
 ffffffffc0200bf0:	2581                	sext.w	a1,a1
 ffffffffc0200bf2:	00005517          	auipc	a0,0x5
-ffffffffc0200bf6:	33e50513          	addi	a0,a0,830 # ffffffffc0205f30 <commands+0x670>
+ffffffffc0200bf6:	42e50513          	addi	a0,a0,1070 # ffffffffc0206020 <commands+0x670>
 ffffffffc0200bfa:	d9aff0ef          	jal	ra,ffffffffc0200194 <cprintf>
         print_trapframe(tf);
 ffffffffc0200bfe:	8522                	mv	a0,s0
@@ -1742,7 +1742,7 @@ ffffffffc0200c08:	6402                	ld	s0,0(sp)
 ffffffffc0200c0a:	60a2                	ld	ra,8(sp)
         cprintf("User software interrupt\n");
 ffffffffc0200c0c:	00005517          	auipc	a0,0x5
-ffffffffc0200c10:	22c50513          	addi	a0,a0,556 # ffffffffc0205e38 <commands+0x578>
+ffffffffc0200c10:	31c50513          	addi	a0,a0,796 # ffffffffc0205f28 <commands+0x578>
 }
 ffffffffc0200c14:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1752,7 +1752,7 @@ ffffffffc0200c1a:	6402                	ld	s0,0(sp)
 ffffffffc0200c1c:	60a2                	ld	ra,8(sp)
         cprintf("Supervisor software interrupt\n");
 ffffffffc0200c1e:	00005517          	auipc	a0,0x5
-ffffffffc0200c22:	23a50513          	addi	a0,a0,570 # ffffffffc0205e58 <commands+0x598>
+ffffffffc0200c22:	32a50513          	addi	a0,a0,810 # ffffffffc0205f48 <commands+0x598>
 }
 ffffffffc0200c26:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1762,7 +1762,7 @@ ffffffffc0200c2c:	6402                	ld	s0,0(sp)
 ffffffffc0200c2e:	60a2                	ld	ra,8(sp)
         cprintf("Machine software interrupt\n");
 ffffffffc0200c30:	00005517          	auipc	a0,0x5
-ffffffffc0200c34:	24850513          	addi	a0,a0,584 # ffffffffc0205e78 <commands+0x5b8>
+ffffffffc0200c34:	33850513          	addi	a0,a0,824 # ffffffffc0205f68 <commands+0x5b8>
 }
 ffffffffc0200c38:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1772,7 +1772,7 @@ ffffffffc0200c3e:	6402                	ld	s0,0(sp)
 ffffffffc0200c40:	60a2                	ld	ra,8(sp)
         cprintf("User timer interrupt\n");
 ffffffffc0200c42:	00005517          	auipc	a0,0x5
-ffffffffc0200c46:	25650513          	addi	a0,a0,598 # ffffffffc0205e98 <commands+0x5d8>
+ffffffffc0200c46:	34650513          	addi	a0,a0,838 # ffffffffc0205f88 <commands+0x5d8>
 }
 ffffffffc0200c4a:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1781,7 +1781,7 @@ ffffffffc0200c4c:	d48ff06f          	j	ffffffffc0200194 <cprintf>
 ffffffffc0200c50:	8e3ff0ef          	jal	ra,ffffffffc0200532 <clock_set_next_event>
         ticks++;
 ffffffffc0200c54:	000aa797          	auipc	a5,0xaa
-ffffffffc0200c58:	b9478793          	addi	a5,a5,-1132 # ffffffffc02aa7e8 <ticks>
+ffffffffc0200c58:	b2c78793          	addi	a5,a5,-1236 # ffffffffc02aa780 <ticks>
 ffffffffc0200c5c:	6398                	ld	a4,0(a5)
 ffffffffc0200c5e:	0705                	addi	a4,a4,1
 ffffffffc0200c60:	e398                	sd	a4,0(a5)
@@ -1795,7 +1795,7 @@ ffffffffc0200c6e:	60a2                	ld	ra,8(sp)
 ffffffffc0200c70:	6402                	ld	s0,0(sp)
         current->need_resched = 1;
 ffffffffc0200c72:	000aa797          	auipc	a5,0xaa
-ffffffffc0200c76:	bd67b783          	ld	a5,-1066(a5) # ffffffffc02aa848 <current>
+ffffffffc0200c76:	b6e7b783          	ld	a5,-1170(a5) # ffffffffc02aa7e0 <current>
 ffffffffc0200c7a:	4705                	li	a4,1
 ffffffffc0200c7c:	ef98                	sd	a4,24(a5)
 }
@@ -1805,7 +1805,7 @@ ffffffffc0200c82:	6402                	ld	s0,0(sp)
 ffffffffc0200c84:	60a2                	ld	ra,8(sp)
         cprintf("Machine timer interrupt\n");
 ffffffffc0200c86:	00005517          	auipc	a0,0x5
-ffffffffc0200c8a:	22a50513          	addi	a0,a0,554 # ffffffffc0205eb0 <commands+0x5f0>
+ffffffffc0200c8a:	31a50513          	addi	a0,a0,794 # ffffffffc0205fa0 <commands+0x5f0>
 }
 ffffffffc0200c8e:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1815,7 +1815,7 @@ ffffffffc0200c94:	6402                	ld	s0,0(sp)
 ffffffffc0200c96:	60a2                	ld	ra,8(sp)
         cprintf("User external interrupt\n");
 ffffffffc0200c98:	00005517          	auipc	a0,0x5
-ffffffffc0200c9c:	23850513          	addi	a0,a0,568 # ffffffffc0205ed0 <commands+0x610>
+ffffffffc0200c9c:	32850513          	addi	a0,a0,808 # ffffffffc0205fc0 <commands+0x610>
 }
 ffffffffc0200ca0:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1825,7 +1825,7 @@ ffffffffc0200ca6:	6402                	ld	s0,0(sp)
 ffffffffc0200ca8:	60a2                	ld	ra,8(sp)
         cprintf("Supervisor external interrupt\n");
 ffffffffc0200caa:	00005517          	auipc	a0,0x5
-ffffffffc0200cae:	24650513          	addi	a0,a0,582 # ffffffffc0205ef0 <commands+0x630>
+ffffffffc0200cae:	33650513          	addi	a0,a0,822 # ffffffffc0205fe0 <commands+0x630>
 }
 ffffffffc0200cb2:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1835,7 +1835,7 @@ ffffffffc0200cb8:	6402                	ld	s0,0(sp)
 ffffffffc0200cba:	60a2                	ld	ra,8(sp)
         cprintf("Machine external interrupt\n");
 ffffffffc0200cbc:	00005517          	auipc	a0,0x5
-ffffffffc0200cc0:	25450513          	addi	a0,a0,596 # ffffffffc0205f10 <commands+0x650>
+ffffffffc0200cc0:	34450513          	addi	a0,a0,836 # ffffffffc0206000 <commands+0x650>
 }
 ffffffffc0200cc4:	0141                	addi	sp,sp,16
         cprintf("Supervisor software interrupt\n");
@@ -1843,7 +1843,7 @@ ffffffffc0200cc6:	cceff06f          	j	ffffffffc0200194 <cprintf>
     cprintf("%d ticks\n", TICK_NUM);
 ffffffffc0200cca:	06400593          	li	a1,100
 ffffffffc0200cce:	00005517          	auipc	a0,0x5
-ffffffffc0200cd2:	15a50513          	addi	a0,a0,346 # ffffffffc0205e28 <commands+0x568>
+ffffffffc0200cd2:	24a50513          	addi	a0,a0,586 # ffffffffc0205f18 <commands+0x568>
 ffffffffc0200cd6:	cbeff0ef          	jal	ra,ffffffffc0200194 <cprintf>
 }
 ffffffffc0200cda:	bf51                	j	ffffffffc0200c6e <interrupt_handler+0xa8>
@@ -1864,7 +1864,7 @@ ffffffffc0200ce8:	47bd                	li	a5,15
 ffffffffc0200cea:	842a                	mv	s0,a0
 ffffffffc0200cec:	0297e163          	bltu	a5,s1,ffffffffc0200d0e <exception_handler+0x32>
 ffffffffc0200cf0:	00005697          	auipc	a3,0x5
-ffffffffc0200cf4:	2c868693          	addi	a3,a3,712 # ffffffffc0205fb8 <commands+0x6f8>
+ffffffffc0200cf4:	3b868693          	addi	a3,a3,952 # ffffffffc02060a8 <commands+0x6f8>
 ffffffffc0200cf8:	00249713          	slli	a4,s1,0x2
 ffffffffc0200cfc:	9736                	add	a4,a4,a3
 ffffffffc0200cfe:	431c                	lw	a5,0(a4)
@@ -1877,7 +1877,7 @@ ffffffffc0200d02:	8782                	jr	a5
         // 本实验没有实现按需分页：用户态非法访问直接终止该进程。
         if (current != NULL && !trap_in_kernel(tf))
 ffffffffc0200d04:	000aa717          	auipc	a4,0xaa
-ffffffffc0200d08:	b4473703          	ld	a4,-1212(a4) # ffffffffc02aa848 <current>
+ffffffffc0200d08:	adc73703          	ld	a4,-1316(a4) # ffffffffc02aa7e0 <current>
 ffffffffc0200d0c:	e741                	bnez	a4,ffffffffc0200d94 <exception_handler+0xb8>
         {
             print_trapframe(tf);
@@ -1907,11 +1907,11 @@ ffffffffc0200d26:	10f53423          	sd	a5,264(a0)
 }
 ffffffffc0200d2a:	6105                	addi	sp,sp,32
         syscall();
-ffffffffc0200d2c:	4060406f          	j	ffffffffc0205132 <syscall>
+ffffffffc0200d2c:	4f20406f          	j	ffffffffc020521e <syscall>
         cprintf("Breakpoint at 0x%08x\n", tf->epc);
 ffffffffc0200d30:	10853583          	ld	a1,264(a0)
 ffffffffc0200d34:	00005517          	auipc	a0,0x5
-ffffffffc0200d38:	26c50513          	addi	a0,a0,620 # ffffffffc0205fa0 <commands+0x6e0>
+ffffffffc0200d38:	35c50513          	addi	a0,a0,860 # ffffffffc0206090 <commands+0x6e0>
 ffffffffc0200d3c:	c58ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
         tf->epc += (*(const uint16_t *)tf->epc & 0x3) == 0x3 ? 4 : 2;
 ffffffffc0200d40:	10843783          	ld	a5,264(s0)
@@ -1934,7 +1934,7 @@ ffffffffc0200d62:	8082                	ret
         cprintf("Illegal instruction at 0x%08x\n", tf->epc);
 ffffffffc0200d64:	10853583          	ld	a1,264(a0)
 ffffffffc0200d68:	00005517          	auipc	a0,0x5
-ffffffffc0200d6c:	21850513          	addi	a0,a0,536 # ffffffffc0205f80 <commands+0x6c0>
+ffffffffc0200d6c:	30850513          	addi	a0,a0,776 # ffffffffc0206070 <commands+0x6c0>
 ffffffffc0200d70:	c24ff0ef          	jal	ra,ffffffffc0200194 <cprintf>
         tf->epc += (*(const uint16_t *)tf->epc & 0x3) == 0x3 ? 4 : 2;
 ffffffffc0200d74:	10843783          	ld	a5,264(s0)
@@ -1977,7 +1977,7 @@ ffffffffc0200db2:	e822                	sd	s0,16(sp)
     //    cputs("some trap");
     if (current == NULL)
 ffffffffc0200db4:	000aa417          	auipc	s0,0xaa
-ffffffffc0200db8:	a9440413          	addi	s0,s0,-1388 # ffffffffc02aa848 <current>
+ffffffffc0200db8:	a2c40413          	addi	s0,s0,-1492 # ffffffffc02aa7e0 <current>
 ffffffffc0200dbc:	6018                	ld	a4,0(s0)
 {
 ffffffffc0200dbe:	ec06                	sd	ra,24(sp)
@@ -2065,10 +2065,10 @@ ffffffffc0200e26:	64a2                	ld	s1,8(sp)
 ffffffffc0200e28:	6902                	ld	s2,0(sp)
 ffffffffc0200e2a:	6105                	addi	sp,sp,32
                 schedule();
-ffffffffc0200e2c:	2220406f          	j	ffffffffc020504e <schedule>
+ffffffffc0200e2c:	30e0406f          	j	ffffffffc020513a <schedule>
                 do_exit(-E_KILLED);
 ffffffffc0200e30:	555d                	li	a0,-9
-ffffffffc0200e32:	7b4030ef          	jal	ra,ffffffffc02045e6 <do_exit>
+ffffffffc0200e32:	778030ef          	jal	ra,ffffffffc02045aa <do_exit>
             if (current->need_resched)
 ffffffffc0200e36:	601c                	ld	a5,0(s0)
 ffffffffc0200e38:	bf65                	j	ffffffffc0200df0 <trap+0x40>
@@ -2201,7 +2201,7 @@ static inline void
 list_init(list_entry_t *elm) {
     elm->prev = elm->next = elm;
 ffffffffc0200f0a:	000a6797          	auipc	a5,0xa6
-ffffffffc0200f0e:	8ae78793          	addi	a5,a5,-1874 # ffffffffc02a67b8 <free_area>
+ffffffffc0200f0e:	84678793          	addi	a5,a5,-1978 # ffffffffc02a6750 <free_area>
 ffffffffc0200f12:	e79c                	sd	a5,8(a5)
 ffffffffc0200f14:	e39c                	sd	a5,0(a5)
 
@@ -2222,7 +2222,7 @@ default_nr_free_pages(void)
     return nr_free;
 }
 ffffffffc0200f1c:	000a6517          	auipc	a0,0xa6
-ffffffffc0200f20:	8ac56503          	lwu	a0,-1876(a0) # ffffffffc02a67c8 <free_area+0x10>
+ffffffffc0200f20:	84456503          	lwu	a0,-1980(a0) # ffffffffc02a6760 <free_area+0x10>
 ffffffffc0200f24:	8082                	ret
 
 ffffffffc0200f26 <default_check>:
@@ -2241,7 +2241,7 @@ static inline list_entry_t *
 list_next(list_entry_t *listelm) {
     return listelm->next;
 ffffffffc0200f2a:	000a6417          	auipc	s0,0xa6
-ffffffffc0200f2e:	88e40413          	addi	s0,s0,-1906 # ffffffffc02a67b8 <free_area>
+ffffffffc0200f2e:	82640413          	addi	s0,s0,-2010 # ffffffffc02a6750 <free_area>
 ffffffffc0200f32:	641c                	ld	a5,8(s0)
 ffffffffc0200f34:	e486                	sd	ra,72(sp)
 ffffffffc0200f36:	fc26                	sd	s1,56(sp)
@@ -2316,15 +2316,15 @@ page2ppn(struct Page *page)
 {
     return page - pages + nbase;
 ffffffffc0200fb6:	000aa797          	auipc	a5,0xaa
-ffffffffc0200fba:	8727b783          	ld	a5,-1934(a5) # ffffffffc02aa828 <pages>
+ffffffffc0200fba:	80a7b783          	ld	a5,-2038(a5) # ffffffffc02aa7c0 <pages>
 ffffffffc0200fbe:	40fa8733          	sub	a4,s5,a5
 ffffffffc0200fc2:	00006617          	auipc	a2,0x6
-ffffffffc0200fc6:	52e63603          	ld	a2,1326(a2) # ffffffffc02074f0 <nbase>
+ffffffffc0200fc6:	61e63603          	ld	a2,1566(a2) # ffffffffc02075e0 <nbase>
 ffffffffc0200fca:	8719                	srai	a4,a4,0x6
 ffffffffc0200fcc:	9732                	add	a4,a4,a2
     assert(page2pa(p0) < npage * PGSIZE);
-ffffffffc0200fce:	000aa697          	auipc	a3,0xaa
-ffffffffc0200fd2:	8526b683          	ld	a3,-1966(a3) # ffffffffc02aa820 <npage>
+ffffffffc0200fce:	000a9697          	auipc	a3,0xa9
+ffffffffc0200fd2:	7ea6b683          	ld	a3,2026(a3) # ffffffffc02aa7b8 <npage>
 ffffffffc0200fd6:	06b2                	slli	a3,a3,0xc
 }
 
@@ -2362,7 +2362,7 @@ ffffffffc0201008:	e400                	sd	s0,8(s0)
 ffffffffc020100a:	e000                	sd	s0,0(s0)
     nr_free = 0;
 ffffffffc020100c:	000a5797          	auipc	a5,0xa5
-ffffffffc0201010:	7a07ae23          	sw	zero,1980(a5) # ffffffffc02a67c8 <free_area+0x10>
+ffffffffc0201010:	7407aa23          	sw	zero,1876(a5) # ffffffffc02a6760 <free_area+0x10>
     assert(alloc_page() == NULL);
 ffffffffc0201014:	52b000ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
 ffffffffc0201018:	2c051863          	bnez	a0,ffffffffc02012e8 <default_check+0x3c2>
@@ -2477,7 +2477,7 @@ ffffffffc02010e8:	458d                	li	a1,3
 ffffffffc02010ea:	01042b83          	lw	s7,16(s0)
     nr_free = 0;
 ffffffffc02010ee:	000a5797          	auipc	a5,0xa5
-ffffffffc02010f2:	6c07ad23          	sw	zero,1754(a5) # ffffffffc02a67c8 <free_area+0x10>
+ffffffffc02010f2:	6607a923          	sw	zero,1650(a5) # ffffffffc02a6760 <free_area+0x10>
     free_pages(p0 + 2, 3);
 ffffffffc02010f6:	487000ef          	jal	ra,ffffffffc0201d7c <free_pages>
     assert(alloc_pages(4) == NULL);
@@ -2619,336 +2619,336 @@ ffffffffc0201204:	4901                	li	s2,0
 ffffffffc0201206:	b38d                	j	ffffffffc0200f68 <default_check+0x42>
         assert(PageProperty(p));
 ffffffffc0201208:	00005697          	auipc	a3,0x5
-ffffffffc020120c:	df068693          	addi	a3,a3,-528 # ffffffffc0205ff8 <commands+0x738>
+ffffffffc020120c:	ee068693          	addi	a3,a3,-288 # ffffffffc02060e8 <commands+0x738>
 ffffffffc0201210:	00005617          	auipc	a2,0x5
-ffffffffc0201214:	df860613          	addi	a2,a2,-520 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201214:	ee860613          	addi	a2,a2,-280 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201218:	0c600593          	li	a1,198
 ffffffffc020121c:	00005517          	auipc	a0,0x5
-ffffffffc0201220:	e0450513          	addi	a0,a0,-508 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201220:	ef450513          	addi	a0,a0,-268 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201224:	a2aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(p0 != p1 && p0 != p2 && p1 != p2);
 ffffffffc0201228:	00005697          	auipc	a3,0x5
-ffffffffc020122c:	e9068693          	addi	a3,a3,-368 # ffffffffc02060b8 <commands+0x7f8>
+ffffffffc020122c:	f8068693          	addi	a3,a3,-128 # ffffffffc02061a8 <commands+0x7f8>
 ffffffffc0201230:	00005617          	auipc	a2,0x5
-ffffffffc0201234:	dd860613          	addi	a2,a2,-552 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201234:	ec860613          	addi	a2,a2,-312 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201238:	09100593          	li	a1,145
 ffffffffc020123c:	00005517          	auipc	a0,0x5
-ffffffffc0201240:	de450513          	addi	a0,a0,-540 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201240:	ed450513          	addi	a0,a0,-300 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201244:	a0aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p0) == 0 && page_ref(p1) == 0 && page_ref(p2) == 0);
 ffffffffc0201248:	00005697          	auipc	a3,0x5
-ffffffffc020124c:	e9868693          	addi	a3,a3,-360 # ffffffffc02060e0 <commands+0x820>
+ffffffffc020124c:	f8868693          	addi	a3,a3,-120 # ffffffffc02061d0 <commands+0x820>
 ffffffffc0201250:	00005617          	auipc	a2,0x5
-ffffffffc0201254:	db860613          	addi	a2,a2,-584 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201254:	ea860613          	addi	a2,a2,-344 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201258:	09200593          	li	a1,146
 ffffffffc020125c:	00005517          	auipc	a0,0x5
-ffffffffc0201260:	dc450513          	addi	a0,a0,-572 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201260:	eb450513          	addi	a0,a0,-332 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201264:	9eaff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page2pa(p0) < npage * PGSIZE);
 ffffffffc0201268:	00005697          	auipc	a3,0x5
-ffffffffc020126c:	eb868693          	addi	a3,a3,-328 # ffffffffc0206120 <commands+0x860>
+ffffffffc020126c:	fa868693          	addi	a3,a3,-88 # ffffffffc0206210 <commands+0x860>
 ffffffffc0201270:	00005617          	auipc	a2,0x5
-ffffffffc0201274:	d9860613          	addi	a2,a2,-616 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201274:	e8860613          	addi	a2,a2,-376 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201278:	09400593          	li	a1,148
 ffffffffc020127c:	00005517          	auipc	a0,0x5
-ffffffffc0201280:	da450513          	addi	a0,a0,-604 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201280:	e9450513          	addi	a0,a0,-364 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201284:	9caff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(!list_empty(&free_list));
 ffffffffc0201288:	00005697          	auipc	a3,0x5
-ffffffffc020128c:	f2068693          	addi	a3,a3,-224 # ffffffffc02061a8 <commands+0x8e8>
+ffffffffc020128c:	01068693          	addi	a3,a3,16 # ffffffffc0206298 <commands+0x8e8>
 ffffffffc0201290:	00005617          	auipc	a2,0x5
-ffffffffc0201294:	d7860613          	addi	a2,a2,-648 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201294:	e6860613          	addi	a2,a2,-408 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201298:	0ad00593          	li	a1,173
 ffffffffc020129c:	00005517          	auipc	a0,0x5
-ffffffffc02012a0:	d8450513          	addi	a0,a0,-636 # ffffffffc0206020 <commands+0x760>
+ffffffffc02012a0:	e7450513          	addi	a0,a0,-396 # ffffffffc0206110 <commands+0x760>
 ffffffffc02012a4:	9aaff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p0 = alloc_page()) != NULL);
 ffffffffc02012a8:	00005697          	auipc	a3,0x5
-ffffffffc02012ac:	db068693          	addi	a3,a3,-592 # ffffffffc0206058 <commands+0x798>
+ffffffffc02012ac:	ea068693          	addi	a3,a3,-352 # ffffffffc0206148 <commands+0x798>
 ffffffffc02012b0:	00005617          	auipc	a2,0x5
-ffffffffc02012b4:	d5860613          	addi	a2,a2,-680 # ffffffffc0206008 <commands+0x748>
+ffffffffc02012b4:	e4860613          	addi	a2,a2,-440 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02012b8:	0a600593          	li	a1,166
 ffffffffc02012bc:	00005517          	auipc	a0,0x5
-ffffffffc02012c0:	d6450513          	addi	a0,a0,-668 # ffffffffc0206020 <commands+0x760>
+ffffffffc02012c0:	e5450513          	addi	a0,a0,-428 # ffffffffc0206110 <commands+0x760>
 ffffffffc02012c4:	98aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(nr_free == 3);
 ffffffffc02012c8:	00005697          	auipc	a3,0x5
-ffffffffc02012cc:	ed068693          	addi	a3,a3,-304 # ffffffffc0206198 <commands+0x8d8>
+ffffffffc02012cc:	fc068693          	addi	a3,a3,-64 # ffffffffc0206288 <commands+0x8d8>
 ffffffffc02012d0:	00005617          	auipc	a2,0x5
-ffffffffc02012d4:	d3860613          	addi	a2,a2,-712 # ffffffffc0206008 <commands+0x748>
+ffffffffc02012d4:	e2860613          	addi	a2,a2,-472 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02012d8:	0a400593          	li	a1,164
 ffffffffc02012dc:	00005517          	auipc	a0,0x5
-ffffffffc02012e0:	d4450513          	addi	a0,a0,-700 # ffffffffc0206020 <commands+0x760>
+ffffffffc02012e0:	e3450513          	addi	a0,a0,-460 # ffffffffc0206110 <commands+0x760>
 ffffffffc02012e4:	96aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_page() == NULL);
 ffffffffc02012e8:	00005697          	auipc	a3,0x5
-ffffffffc02012ec:	e9868693          	addi	a3,a3,-360 # ffffffffc0206180 <commands+0x8c0>
+ffffffffc02012ec:	f8868693          	addi	a3,a3,-120 # ffffffffc0206270 <commands+0x8c0>
 ffffffffc02012f0:	00005617          	auipc	a2,0x5
-ffffffffc02012f4:	d1860613          	addi	a2,a2,-744 # ffffffffc0206008 <commands+0x748>
+ffffffffc02012f4:	e0860613          	addi	a2,a2,-504 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02012f8:	09f00593          	li	a1,159
 ffffffffc02012fc:	00005517          	auipc	a0,0x5
-ffffffffc0201300:	d2450513          	addi	a0,a0,-732 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201300:	e1450513          	addi	a0,a0,-492 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201304:	94aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page2pa(p2) < npage * PGSIZE);
 ffffffffc0201308:	00005697          	auipc	a3,0x5
-ffffffffc020130c:	e5868693          	addi	a3,a3,-424 # ffffffffc0206160 <commands+0x8a0>
+ffffffffc020130c:	f4868693          	addi	a3,a3,-184 # ffffffffc0206250 <commands+0x8a0>
 ffffffffc0201310:	00005617          	auipc	a2,0x5
-ffffffffc0201314:	cf860613          	addi	a2,a2,-776 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201314:	de860613          	addi	a2,a2,-536 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201318:	09600593          	li	a1,150
 ffffffffc020131c:	00005517          	auipc	a0,0x5
-ffffffffc0201320:	d0450513          	addi	a0,a0,-764 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201320:	df450513          	addi	a0,a0,-524 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201324:	92aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(p0 != NULL);
 ffffffffc0201328:	00005697          	auipc	a3,0x5
-ffffffffc020132c:	ec868693          	addi	a3,a3,-312 # ffffffffc02061f0 <commands+0x930>
+ffffffffc020132c:	fb868693          	addi	a3,a3,-72 # ffffffffc02062e0 <commands+0x930>
 ffffffffc0201330:	00005617          	auipc	a2,0x5
-ffffffffc0201334:	cd860613          	addi	a2,a2,-808 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201334:	dc860613          	addi	a2,a2,-568 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201338:	0ce00593          	li	a1,206
 ffffffffc020133c:	00005517          	auipc	a0,0x5
-ffffffffc0201340:	ce450513          	addi	a0,a0,-796 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201340:	dd450513          	addi	a0,a0,-556 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201344:	90aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(nr_free == 0);
 ffffffffc0201348:	00005697          	auipc	a3,0x5
-ffffffffc020134c:	e9868693          	addi	a3,a3,-360 # ffffffffc02061e0 <commands+0x920>
+ffffffffc020134c:	f8868693          	addi	a3,a3,-120 # ffffffffc02062d0 <commands+0x920>
 ffffffffc0201350:	00005617          	auipc	a2,0x5
-ffffffffc0201354:	cb860613          	addi	a2,a2,-840 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201354:	da860613          	addi	a2,a2,-600 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201358:	0b300593          	li	a1,179
 ffffffffc020135c:	00005517          	auipc	a0,0x5
-ffffffffc0201360:	cc450513          	addi	a0,a0,-828 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201360:	db450513          	addi	a0,a0,-588 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201364:	8eaff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_page() == NULL);
 ffffffffc0201368:	00005697          	auipc	a3,0x5
-ffffffffc020136c:	e1868693          	addi	a3,a3,-488 # ffffffffc0206180 <commands+0x8c0>
+ffffffffc020136c:	f0868693          	addi	a3,a3,-248 # ffffffffc0206270 <commands+0x8c0>
 ffffffffc0201370:	00005617          	auipc	a2,0x5
-ffffffffc0201374:	c9860613          	addi	a2,a2,-872 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201374:	d8860613          	addi	a2,a2,-632 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201378:	0b100593          	li	a1,177
 ffffffffc020137c:	00005517          	auipc	a0,0x5
-ffffffffc0201380:	ca450513          	addi	a0,a0,-860 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201380:	d9450513          	addi	a0,a0,-620 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201384:	8caff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p = alloc_page()) == p0);
 ffffffffc0201388:	00005697          	auipc	a3,0x5
-ffffffffc020138c:	e3868693          	addi	a3,a3,-456 # ffffffffc02061c0 <commands+0x900>
+ffffffffc020138c:	f2868693          	addi	a3,a3,-216 # ffffffffc02062b0 <commands+0x900>
 ffffffffc0201390:	00005617          	auipc	a2,0x5
-ffffffffc0201394:	c7860613          	addi	a2,a2,-904 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201394:	d6860613          	addi	a2,a2,-664 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201398:	0b000593          	li	a1,176
 ffffffffc020139c:	00005517          	auipc	a0,0x5
-ffffffffc02013a0:	c8450513          	addi	a0,a0,-892 # ffffffffc0206020 <commands+0x760>
+ffffffffc02013a0:	d7450513          	addi	a0,a0,-652 # ffffffffc0206110 <commands+0x760>
 ffffffffc02013a4:	8aaff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p0 = alloc_page()) != NULL);
 ffffffffc02013a8:	00005697          	auipc	a3,0x5
-ffffffffc02013ac:	cb068693          	addi	a3,a3,-848 # ffffffffc0206058 <commands+0x798>
+ffffffffc02013ac:	da068693          	addi	a3,a3,-608 # ffffffffc0206148 <commands+0x798>
 ffffffffc02013b0:	00005617          	auipc	a2,0x5
-ffffffffc02013b4:	c5860613          	addi	a2,a2,-936 # ffffffffc0206008 <commands+0x748>
+ffffffffc02013b4:	d4860613          	addi	a2,a2,-696 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02013b8:	08d00593          	li	a1,141
 ffffffffc02013bc:	00005517          	auipc	a0,0x5
-ffffffffc02013c0:	c6450513          	addi	a0,a0,-924 # ffffffffc0206020 <commands+0x760>
+ffffffffc02013c0:	d5450513          	addi	a0,a0,-684 # ffffffffc0206110 <commands+0x760>
 ffffffffc02013c4:	88aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_page() == NULL);
 ffffffffc02013c8:	00005697          	auipc	a3,0x5
-ffffffffc02013cc:	db868693          	addi	a3,a3,-584 # ffffffffc0206180 <commands+0x8c0>
+ffffffffc02013cc:	ea868693          	addi	a3,a3,-344 # ffffffffc0206270 <commands+0x8c0>
 ffffffffc02013d0:	00005617          	auipc	a2,0x5
-ffffffffc02013d4:	c3860613          	addi	a2,a2,-968 # ffffffffc0206008 <commands+0x748>
+ffffffffc02013d4:	d2860613          	addi	a2,a2,-728 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02013d8:	0aa00593          	li	a1,170
 ffffffffc02013dc:	00005517          	auipc	a0,0x5
-ffffffffc02013e0:	c4450513          	addi	a0,a0,-956 # ffffffffc0206020 <commands+0x760>
+ffffffffc02013e0:	d3450513          	addi	a0,a0,-716 # ffffffffc0206110 <commands+0x760>
 ffffffffc02013e4:	86aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p2 = alloc_page()) != NULL);
 ffffffffc02013e8:	00005697          	auipc	a3,0x5
-ffffffffc02013ec:	cb068693          	addi	a3,a3,-848 # ffffffffc0206098 <commands+0x7d8>
+ffffffffc02013ec:	da068693          	addi	a3,a3,-608 # ffffffffc0206188 <commands+0x7d8>
 ffffffffc02013f0:	00005617          	auipc	a2,0x5
-ffffffffc02013f4:	c1860613          	addi	a2,a2,-1000 # ffffffffc0206008 <commands+0x748>
+ffffffffc02013f4:	d0860613          	addi	a2,a2,-760 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02013f8:	0a800593          	li	a1,168
 ffffffffc02013fc:	00005517          	auipc	a0,0x5
-ffffffffc0201400:	c2450513          	addi	a0,a0,-988 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201400:	d1450513          	addi	a0,a0,-748 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201404:	84aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p1 = alloc_page()) != NULL);
 ffffffffc0201408:	00005697          	auipc	a3,0x5
-ffffffffc020140c:	c7068693          	addi	a3,a3,-912 # ffffffffc0206078 <commands+0x7b8>
+ffffffffc020140c:	d6068693          	addi	a3,a3,-672 # ffffffffc0206168 <commands+0x7b8>
 ffffffffc0201410:	00005617          	auipc	a2,0x5
-ffffffffc0201414:	bf860613          	addi	a2,a2,-1032 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201414:	ce860613          	addi	a2,a2,-792 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201418:	0a700593          	li	a1,167
 ffffffffc020141c:	00005517          	auipc	a0,0x5
-ffffffffc0201420:	c0450513          	addi	a0,a0,-1020 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201420:	cf450513          	addi	a0,a0,-780 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201424:	82aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p2 = alloc_page()) != NULL);
 ffffffffc0201428:	00005697          	auipc	a3,0x5
-ffffffffc020142c:	c7068693          	addi	a3,a3,-912 # ffffffffc0206098 <commands+0x7d8>
+ffffffffc020142c:	d6068693          	addi	a3,a3,-672 # ffffffffc0206188 <commands+0x7d8>
 ffffffffc0201430:	00005617          	auipc	a2,0x5
-ffffffffc0201434:	bd860613          	addi	a2,a2,-1064 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201434:	cc860613          	addi	a2,a2,-824 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201438:	08f00593          	li	a1,143
 ffffffffc020143c:	00005517          	auipc	a0,0x5
-ffffffffc0201440:	be450513          	addi	a0,a0,-1052 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201440:	cd450513          	addi	a0,a0,-812 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201444:	80aff0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(count == 0);
 ffffffffc0201448:	00005697          	auipc	a3,0x5
-ffffffffc020144c:	ef868693          	addi	a3,a3,-264 # ffffffffc0206340 <commands+0xa80>
+ffffffffc020144c:	fe868693          	addi	a3,a3,-24 # ffffffffc0206430 <commands+0xa80>
 ffffffffc0201450:	00005617          	auipc	a2,0x5
-ffffffffc0201454:	bb860613          	addi	a2,a2,-1096 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201454:	ca860613          	addi	a2,a2,-856 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201458:	0fc00593          	li	a1,252
 ffffffffc020145c:	00005517          	auipc	a0,0x5
-ffffffffc0201460:	bc450513          	addi	a0,a0,-1084 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201460:	cb450513          	addi	a0,a0,-844 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201464:	febfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(nr_free == 0);
 ffffffffc0201468:	00005697          	auipc	a3,0x5
-ffffffffc020146c:	d7868693          	addi	a3,a3,-648 # ffffffffc02061e0 <commands+0x920>
+ffffffffc020146c:	e6868693          	addi	a3,a3,-408 # ffffffffc02062d0 <commands+0x920>
 ffffffffc0201470:	00005617          	auipc	a2,0x5
-ffffffffc0201474:	b9860613          	addi	a2,a2,-1128 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201474:	c8860613          	addi	a2,a2,-888 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201478:	0f000593          	li	a1,240
 ffffffffc020147c:	00005517          	auipc	a0,0x5
-ffffffffc0201480:	ba450513          	addi	a0,a0,-1116 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201480:	c9450513          	addi	a0,a0,-876 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201484:	fcbfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_page() == NULL);
 ffffffffc0201488:	00005697          	auipc	a3,0x5
-ffffffffc020148c:	cf868693          	addi	a3,a3,-776 # ffffffffc0206180 <commands+0x8c0>
+ffffffffc020148c:	de868693          	addi	a3,a3,-536 # ffffffffc0206270 <commands+0x8c0>
 ffffffffc0201490:	00005617          	auipc	a2,0x5
-ffffffffc0201494:	b7860613          	addi	a2,a2,-1160 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201494:	c6860613          	addi	a2,a2,-920 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201498:	0ee00593          	li	a1,238
 ffffffffc020149c:	00005517          	auipc	a0,0x5
-ffffffffc02014a0:	b8450513          	addi	a0,a0,-1148 # ffffffffc0206020 <commands+0x760>
+ffffffffc02014a0:	c7450513          	addi	a0,a0,-908 # ffffffffc0206110 <commands+0x760>
 ffffffffc02014a4:	fabfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page2pa(p1) < npage * PGSIZE);
 ffffffffc02014a8:	00005697          	auipc	a3,0x5
-ffffffffc02014ac:	c9868693          	addi	a3,a3,-872 # ffffffffc0206140 <commands+0x880>
+ffffffffc02014ac:	d8868693          	addi	a3,a3,-632 # ffffffffc0206230 <commands+0x880>
 ffffffffc02014b0:	00005617          	auipc	a2,0x5
-ffffffffc02014b4:	b5860613          	addi	a2,a2,-1192 # ffffffffc0206008 <commands+0x748>
+ffffffffc02014b4:	c4860613          	addi	a2,a2,-952 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02014b8:	09500593          	li	a1,149
 ffffffffc02014bc:	00005517          	auipc	a0,0x5
-ffffffffc02014c0:	b6450513          	addi	a0,a0,-1180 # ffffffffc0206020 <commands+0x760>
+ffffffffc02014c0:	c5450513          	addi	a0,a0,-940 # ffffffffc0206110 <commands+0x760>
 ffffffffc02014c4:	f8bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p0 = alloc_pages(2)) == p2 + 1);
 ffffffffc02014c8:	00005697          	auipc	a3,0x5
-ffffffffc02014cc:	e3868693          	addi	a3,a3,-456 # ffffffffc0206300 <commands+0xa40>
+ffffffffc02014cc:	f2868693          	addi	a3,a3,-216 # ffffffffc02063f0 <commands+0xa40>
 ffffffffc02014d0:	00005617          	auipc	a2,0x5
-ffffffffc02014d4:	b3860613          	addi	a2,a2,-1224 # ffffffffc0206008 <commands+0x748>
+ffffffffc02014d4:	c2860613          	addi	a2,a2,-984 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02014d8:	0e800593          	li	a1,232
 ffffffffc02014dc:	00005517          	auipc	a0,0x5
-ffffffffc02014e0:	b4450513          	addi	a0,a0,-1212 # ffffffffc0206020 <commands+0x760>
+ffffffffc02014e0:	c3450513          	addi	a0,a0,-972 # ffffffffc0206110 <commands+0x760>
 ffffffffc02014e4:	f6bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p0 = alloc_page()) == p2 - 1);
 ffffffffc02014e8:	00005697          	auipc	a3,0x5
-ffffffffc02014ec:	df868693          	addi	a3,a3,-520 # ffffffffc02062e0 <commands+0xa20>
+ffffffffc02014ec:	ee868693          	addi	a3,a3,-280 # ffffffffc02063d0 <commands+0xa20>
 ffffffffc02014f0:	00005617          	auipc	a2,0x5
-ffffffffc02014f4:	b1860613          	addi	a2,a2,-1256 # ffffffffc0206008 <commands+0x748>
+ffffffffc02014f4:	c0860613          	addi	a2,a2,-1016 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02014f8:	0e600593          	li	a1,230
 ffffffffc02014fc:	00005517          	auipc	a0,0x5
-ffffffffc0201500:	b2450513          	addi	a0,a0,-1244 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201500:	c1450513          	addi	a0,a0,-1004 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201504:	f4bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(PageProperty(p1) && p1->property == 3);
 ffffffffc0201508:	00005697          	auipc	a3,0x5
-ffffffffc020150c:	db068693          	addi	a3,a3,-592 # ffffffffc02062b8 <commands+0x9f8>
+ffffffffc020150c:	ea068693          	addi	a3,a3,-352 # ffffffffc02063a8 <commands+0x9f8>
 ffffffffc0201510:	00005617          	auipc	a2,0x5
-ffffffffc0201514:	af860613          	addi	a2,a2,-1288 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201514:	be860613          	addi	a2,a2,-1048 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201518:	0e400593          	li	a1,228
 ffffffffc020151c:	00005517          	auipc	a0,0x5
-ffffffffc0201520:	b0450513          	addi	a0,a0,-1276 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201520:	bf450513          	addi	a0,a0,-1036 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201524:	f2bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(PageProperty(p0) && p0->property == 1);
 ffffffffc0201528:	00005697          	auipc	a3,0x5
-ffffffffc020152c:	d6868693          	addi	a3,a3,-664 # ffffffffc0206290 <commands+0x9d0>
+ffffffffc020152c:	e5868693          	addi	a3,a3,-424 # ffffffffc0206380 <commands+0x9d0>
 ffffffffc0201530:	00005617          	auipc	a2,0x5
-ffffffffc0201534:	ad860613          	addi	a2,a2,-1320 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201534:	bc860613          	addi	a2,a2,-1080 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201538:	0e300593          	li	a1,227
 ffffffffc020153c:	00005517          	auipc	a0,0x5
-ffffffffc0201540:	ae450513          	addi	a0,a0,-1308 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201540:	bd450513          	addi	a0,a0,-1068 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201544:	f0bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(p0 + 2 == p1);
 ffffffffc0201548:	00005697          	auipc	a3,0x5
-ffffffffc020154c:	d3868693          	addi	a3,a3,-712 # ffffffffc0206280 <commands+0x9c0>
+ffffffffc020154c:	e2868693          	addi	a3,a3,-472 # ffffffffc0206370 <commands+0x9c0>
 ffffffffc0201550:	00005617          	auipc	a2,0x5
-ffffffffc0201554:	ab860613          	addi	a2,a2,-1352 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201554:	ba860613          	addi	a2,a2,-1112 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201558:	0de00593          	li	a1,222
 ffffffffc020155c:	00005517          	auipc	a0,0x5
-ffffffffc0201560:	ac450513          	addi	a0,a0,-1340 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201560:	bb450513          	addi	a0,a0,-1100 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201564:	eebfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_page() == NULL);
 ffffffffc0201568:	00005697          	auipc	a3,0x5
-ffffffffc020156c:	c1868693          	addi	a3,a3,-1000 # ffffffffc0206180 <commands+0x8c0>
+ffffffffc020156c:	d0868693          	addi	a3,a3,-760 # ffffffffc0206270 <commands+0x8c0>
 ffffffffc0201570:	00005617          	auipc	a2,0x5
-ffffffffc0201574:	a9860613          	addi	a2,a2,-1384 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201574:	b8860613          	addi	a2,a2,-1144 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201578:	0dd00593          	li	a1,221
 ffffffffc020157c:	00005517          	auipc	a0,0x5
-ffffffffc0201580:	aa450513          	addi	a0,a0,-1372 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201580:	b9450513          	addi	a0,a0,-1132 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201584:	ecbfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p1 = alloc_pages(3)) != NULL);
 ffffffffc0201588:	00005697          	auipc	a3,0x5
-ffffffffc020158c:	cd868693          	addi	a3,a3,-808 # ffffffffc0206260 <commands+0x9a0>
+ffffffffc020158c:	dc868693          	addi	a3,a3,-568 # ffffffffc0206350 <commands+0x9a0>
 ffffffffc0201590:	00005617          	auipc	a2,0x5
-ffffffffc0201594:	a7860613          	addi	a2,a2,-1416 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201594:	b6860613          	addi	a2,a2,-1176 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201598:	0dc00593          	li	a1,220
 ffffffffc020159c:	00005517          	auipc	a0,0x5
-ffffffffc02015a0:	a8450513          	addi	a0,a0,-1404 # ffffffffc0206020 <commands+0x760>
+ffffffffc02015a0:	b7450513          	addi	a0,a0,-1164 # ffffffffc0206110 <commands+0x760>
 ffffffffc02015a4:	eabfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(PageProperty(p0 + 2) && p0[2].property == 3);
 ffffffffc02015a8:	00005697          	auipc	a3,0x5
-ffffffffc02015ac:	c8868693          	addi	a3,a3,-888 # ffffffffc0206230 <commands+0x970>
+ffffffffc02015ac:	d7868693          	addi	a3,a3,-648 # ffffffffc0206320 <commands+0x970>
 ffffffffc02015b0:	00005617          	auipc	a2,0x5
-ffffffffc02015b4:	a5860613          	addi	a2,a2,-1448 # ffffffffc0206008 <commands+0x748>
+ffffffffc02015b4:	b4860613          	addi	a2,a2,-1208 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02015b8:	0db00593          	li	a1,219
 ffffffffc02015bc:	00005517          	auipc	a0,0x5
-ffffffffc02015c0:	a6450513          	addi	a0,a0,-1436 # ffffffffc0206020 <commands+0x760>
+ffffffffc02015c0:	b5450513          	addi	a0,a0,-1196 # ffffffffc0206110 <commands+0x760>
 ffffffffc02015c4:	e8bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_pages(4) == NULL);
 ffffffffc02015c8:	00005697          	auipc	a3,0x5
-ffffffffc02015cc:	c5068693          	addi	a3,a3,-944 # ffffffffc0206218 <commands+0x958>
+ffffffffc02015cc:	d4068693          	addi	a3,a3,-704 # ffffffffc0206308 <commands+0x958>
 ffffffffc02015d0:	00005617          	auipc	a2,0x5
-ffffffffc02015d4:	a3860613          	addi	a2,a2,-1480 # ffffffffc0206008 <commands+0x748>
+ffffffffc02015d4:	b2860613          	addi	a2,a2,-1240 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02015d8:	0da00593          	li	a1,218
 ffffffffc02015dc:	00005517          	auipc	a0,0x5
-ffffffffc02015e0:	a4450513          	addi	a0,a0,-1468 # ffffffffc0206020 <commands+0x760>
+ffffffffc02015e0:	b3450513          	addi	a0,a0,-1228 # ffffffffc0206110 <commands+0x760>
 ffffffffc02015e4:	e6bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(alloc_page() == NULL);
 ffffffffc02015e8:	00005697          	auipc	a3,0x5
-ffffffffc02015ec:	b9868693          	addi	a3,a3,-1128 # ffffffffc0206180 <commands+0x8c0>
+ffffffffc02015ec:	c8868693          	addi	a3,a3,-888 # ffffffffc0206270 <commands+0x8c0>
 ffffffffc02015f0:	00005617          	auipc	a2,0x5
-ffffffffc02015f4:	a1860613          	addi	a2,a2,-1512 # ffffffffc0206008 <commands+0x748>
+ffffffffc02015f4:	b0860613          	addi	a2,a2,-1272 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02015f8:	0d400593          	li	a1,212
 ffffffffc02015fc:	00005517          	auipc	a0,0x5
-ffffffffc0201600:	a2450513          	addi	a0,a0,-1500 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201600:	b1450513          	addi	a0,a0,-1260 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201604:	e4bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(!PageProperty(p0));
 ffffffffc0201608:	00005697          	auipc	a3,0x5
-ffffffffc020160c:	bf868693          	addi	a3,a3,-1032 # ffffffffc0206200 <commands+0x940>
+ffffffffc020160c:	ce868693          	addi	a3,a3,-792 # ffffffffc02062f0 <commands+0x940>
 ffffffffc0201610:	00005617          	auipc	a2,0x5
-ffffffffc0201614:	9f860613          	addi	a2,a2,-1544 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201614:	ae860613          	addi	a2,a2,-1304 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201618:	0cf00593          	li	a1,207
 ffffffffc020161c:	00005517          	auipc	a0,0x5
-ffffffffc0201620:	a0450513          	addi	a0,a0,-1532 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201620:	af450513          	addi	a0,a0,-1292 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201624:	e2bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p0 = alloc_pages(5)) != NULL);
 ffffffffc0201628:	00005697          	auipc	a3,0x5
-ffffffffc020162c:	cf868693          	addi	a3,a3,-776 # ffffffffc0206320 <commands+0xa60>
+ffffffffc020162c:	de868693          	addi	a3,a3,-536 # ffffffffc0206410 <commands+0xa60>
 ffffffffc0201630:	00005617          	auipc	a2,0x5
-ffffffffc0201634:	9d860613          	addi	a2,a2,-1576 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201634:	ac860613          	addi	a2,a2,-1336 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201638:	0ed00593          	li	a1,237
 ffffffffc020163c:	00005517          	auipc	a0,0x5
-ffffffffc0201640:	9e450513          	addi	a0,a0,-1564 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201640:	ad450513          	addi	a0,a0,-1324 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201644:	e0bfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(total == 0);
 ffffffffc0201648:	00005697          	auipc	a3,0x5
-ffffffffc020164c:	d0868693          	addi	a3,a3,-760 # ffffffffc0206350 <commands+0xa90>
+ffffffffc020164c:	df868693          	addi	a3,a3,-520 # ffffffffc0206440 <commands+0xa90>
 ffffffffc0201650:	00005617          	auipc	a2,0x5
-ffffffffc0201654:	9b860613          	addi	a2,a2,-1608 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201654:	aa860613          	addi	a2,a2,-1368 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201658:	0fd00593          	li	a1,253
 ffffffffc020165c:	00005517          	auipc	a0,0x5
-ffffffffc0201660:	9c450513          	addi	a0,a0,-1596 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201660:	ab450513          	addi	a0,a0,-1356 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201664:	debfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(total == nr_free_pages());
 ffffffffc0201668:	00005697          	auipc	a3,0x5
-ffffffffc020166c:	9d068693          	addi	a3,a3,-1584 # ffffffffc0206038 <commands+0x778>
+ffffffffc020166c:	ac068693          	addi	a3,a3,-1344 # ffffffffc0206128 <commands+0x778>
 ffffffffc0201670:	00005617          	auipc	a2,0x5
-ffffffffc0201674:	99860613          	addi	a2,a2,-1640 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201674:	a8860613          	addi	a2,a2,-1400 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201678:	0c900593          	li	a1,201
 ffffffffc020167c:	00005517          	auipc	a0,0x5
-ffffffffc0201680:	9a450513          	addi	a0,a0,-1628 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201680:	a9450513          	addi	a0,a0,-1388 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201684:	dcbfe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((p1 = alloc_page()) != NULL);
 ffffffffc0201688:	00005697          	auipc	a3,0x5
-ffffffffc020168c:	9f068693          	addi	a3,a3,-1552 # ffffffffc0206078 <commands+0x7b8>
+ffffffffc020168c:	ae068693          	addi	a3,a3,-1312 # ffffffffc0206168 <commands+0x7b8>
 ffffffffc0201690:	00005617          	auipc	a2,0x5
-ffffffffc0201694:	97860613          	addi	a2,a2,-1672 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201694:	a6860613          	addi	a2,a2,-1432 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201698:	08e00593          	li	a1,142
 ffffffffc020169c:	00005517          	auipc	a0,0x5
-ffffffffc02016a0:	98450513          	addi	a0,a0,-1660 # ffffffffc0206020 <commands+0x760>
+ffffffffc02016a0:	a7450513          	addi	a0,a0,-1420 # ffffffffc0206110 <commands+0x760>
 ffffffffc02016a4:	dabfe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc02016a8 <default_free_pages>:
@@ -2991,7 +2991,7 @@ ffffffffc02016e0:	4789                	li	a5,2
 ffffffffc02016e2:	40f8b02f          	amoor.d	zero,a5,(a7)
     nr_free += n;
 ffffffffc02016e6:	000a5717          	auipc	a4,0xa5
-ffffffffc02016ea:	0d270713          	addi	a4,a4,210 # ffffffffc02a67b8 <free_area>
+ffffffffc02016ea:	06a70713          	addi	a4,a4,106 # ffffffffc02a6750 <free_area>
 ffffffffc02016ee:	4b10                	lw	a2,16(a4)
     list_entry_t *le = &free_list;
 ffffffffc02016f0:	86ba                	mv	a3,a4
@@ -3091,21 +3091,21 @@ ffffffffc020178c:	01063023          	sd	a6,0(a2)
 ffffffffc0201790:	b745                	j	ffffffffc0201730 <default_free_pages+0x88>
         assert(!PageReserved(p) && !PageProperty(p));
 ffffffffc0201792:	00005697          	auipc	a3,0x5
-ffffffffc0201796:	bd668693          	addi	a3,a3,-1066 # ffffffffc0206368 <commands+0xaa8>
+ffffffffc0201796:	cc668693          	addi	a3,a3,-826 # ffffffffc0206458 <commands+0xaa8>
 ffffffffc020179a:	00005617          	auipc	a2,0x5
-ffffffffc020179e:	86e60613          	addi	a2,a2,-1938 # ffffffffc0206008 <commands+0x748>
+ffffffffc020179e:	95e60613          	addi	a2,a2,-1698 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02017a2:	05900593          	li	a1,89
 ffffffffc02017a6:	00005517          	auipc	a0,0x5
-ffffffffc02017aa:	87a50513          	addi	a0,a0,-1926 # ffffffffc0206020 <commands+0x760>
+ffffffffc02017aa:	96a50513          	addi	a0,a0,-1686 # ffffffffc0206110 <commands+0x760>
 ffffffffc02017ae:	ca1fe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(n > 0);
 ffffffffc02017b2:	00005697          	auipc	a3,0x5
-ffffffffc02017b6:	bae68693          	addi	a3,a3,-1106 # ffffffffc0206360 <commands+0xaa0>
+ffffffffc02017b6:	c9e68693          	addi	a3,a3,-866 # ffffffffc0206450 <commands+0xaa0>
 ffffffffc02017ba:	00005617          	auipc	a2,0x5
-ffffffffc02017be:	84e60613          	addi	a2,a2,-1970 # ffffffffc0206008 <commands+0x748>
+ffffffffc02017be:	93e60613          	addi	a2,a2,-1730 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02017c2:	05500593          	li	a1,85
 ffffffffc02017c6:	00005517          	auipc	a0,0x5
-ffffffffc02017ca:	85a50513          	addi	a0,a0,-1958 # ffffffffc0206020 <commands+0x760>
+ffffffffc02017ca:	94a50513          	addi	a0,a0,-1718 # ffffffffc0206110 <commands+0x760>
 ffffffffc02017ce:	c81fe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc02017d2 <default_alloc_pages>:
@@ -3113,7 +3113,7 @@ ffffffffc02017d2 <default_alloc_pages>:
 ffffffffc02017d2:	c941                	beqz	a0,ffffffffc0201862 <default_alloc_pages+0x90>
     if (n > nr_free)
 ffffffffc02017d4:	000a5597          	auipc	a1,0xa5
-ffffffffc02017d8:	fe458593          	addi	a1,a1,-28 # ffffffffc02a67b8 <free_area>
+ffffffffc02017d8:	f7c58593          	addi	a1,a1,-132 # ffffffffc02a6750 <free_area>
 ffffffffc02017dc:	0105a803          	lw	a6,16(a1)
 ffffffffc02017e0:	872a                	mv	a4,a0
 ffffffffc02017e2:	02081793          	slli	a5,a6,0x20
@@ -3184,12 +3184,12 @@ ffffffffc0201860:	8082                	ret
 ffffffffc0201862:	1141                	addi	sp,sp,-16
     assert(n > 0);
 ffffffffc0201864:	00005697          	auipc	a3,0x5
-ffffffffc0201868:	afc68693          	addi	a3,a3,-1284 # ffffffffc0206360 <commands+0xaa0>
-ffffffffc020186c:	00004617          	auipc	a2,0x4
-ffffffffc0201870:	79c60613          	addi	a2,a2,1948 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201868:	bec68693          	addi	a3,a3,-1044 # ffffffffc0206450 <commands+0xaa0>
+ffffffffc020186c:	00005617          	auipc	a2,0x5
+ffffffffc0201870:	88c60613          	addi	a2,a2,-1908 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201874:	02e00593          	li	a1,46
-ffffffffc0201878:	00004517          	auipc	a0,0x4
-ffffffffc020187c:	7a850513          	addi	a0,a0,1960 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201878:	00005517          	auipc	a0,0x5
+ffffffffc020187c:	89850513          	addi	a0,a0,-1896 # ffffffffc0206110 <commands+0x760>
 {
 ffffffffc0201880:	e406                	sd	ra,8(sp)
     assert(n > 0);
@@ -3227,7 +3227,7 @@ ffffffffc02018b8:	00850713          	addi	a4,a0,8
 ffffffffc02018bc:	40f7302f          	amoor.d	zero,a5,(a4)
     nr_free += n;
 ffffffffc02018c0:	000a5717          	auipc	a4,0xa5
-ffffffffc02018c4:	ef870713          	addi	a4,a4,-264 # ffffffffc02a67b8 <free_area>
+ffffffffc02018c4:	e9070713          	addi	a4,a4,-368 # ffffffffc02a6750 <free_area>
 ffffffffc02018c8:	4b10                	lw	a2,16(a4)
     list_entry_t *le = &free_list;
 ffffffffc02018ca:	86ba                	mv	a3,a4
@@ -3259,21 +3259,21 @@ ffffffffc02018f2:	0141                	addi	sp,sp,16
 ffffffffc02018f4:	8082                	ret
         assert(PageReserved(p));
 ffffffffc02018f6:	00005697          	auipc	a3,0x5
-ffffffffc02018fa:	a9a68693          	addi	a3,a3,-1382 # ffffffffc0206390 <commands+0xad0>
+ffffffffc02018fa:	b8a68693          	addi	a3,a3,-1142 # ffffffffc0206480 <commands+0xad0>
 ffffffffc02018fe:	00004617          	auipc	a2,0x4
-ffffffffc0201902:	70a60613          	addi	a2,a2,1802 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201902:	7fa60613          	addi	a2,a2,2042 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201906:	45ed                	li	a1,27
-ffffffffc0201908:	00004517          	auipc	a0,0x4
-ffffffffc020190c:	71850513          	addi	a0,a0,1816 # ffffffffc0206020 <commands+0x760>
+ffffffffc0201908:	00005517          	auipc	a0,0x5
+ffffffffc020190c:	80850513          	addi	a0,a0,-2040 # ffffffffc0206110 <commands+0x760>
 ffffffffc0201910:	b3ffe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(n > 0);
 ffffffffc0201914:	00005697          	auipc	a3,0x5
-ffffffffc0201918:	a4c68693          	addi	a3,a3,-1460 # ffffffffc0206360 <commands+0xaa0>
+ffffffffc0201918:	b3c68693          	addi	a3,a3,-1220 # ffffffffc0206450 <commands+0xaa0>
 ffffffffc020191c:	00004617          	auipc	a2,0x4
-ffffffffc0201920:	6ec60613          	addi	a2,a2,1772 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201920:	7dc60613          	addi	a2,a2,2012 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201924:	45dd                	li	a1,23
 ffffffffc0201926:	00004517          	auipc	a0,0x4
-ffffffffc020192a:	6fa50513          	addi	a0,a0,1786 # ffffffffc0206020 <commands+0x760>
+ffffffffc020192a:	7ea50513          	addi	a0,a0,2026 # ffffffffc0206110 <commands+0x760>
 ffffffffc020192e:	b21fe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc0201932 <slob_free>:
@@ -3306,7 +3306,7 @@ ffffffffc0201946:	ebd9                	bnez	a5,ffffffffc02019dc <slob_free+0xaa>
 	spin_lock_irqsave(&slob_lock, flags);
 	for (cur = slobfree; !(b > cur && b < cur->next); cur = cur->next)
 ffffffffc0201948:	000a5617          	auipc	a2,0xa5
-ffffffffc020194c:	a6060613          	addi	a2,a2,-1440 # ffffffffc02a63a8 <slobfree>
+ffffffffc020194c:	9f860613          	addi	a2,a2,-1544 # ffffffffc02a6340 <slobfree>
 ffffffffc0201950:	621c                	ld	a5,0(a2)
 		if (cur >= cur->next && (b > cur || b < cur->next))
 ffffffffc0201952:	873e                	mv	a4,a5
@@ -3429,23 +3429,23 @@ ffffffffc02019f0:	34e000ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
 ffffffffc02019f4:	c91d                	beqz	a0,ffffffffc0201a2a <__slob_get_free_pages.constprop.0+0x44>
     return page - pages + nbase;
 ffffffffc02019f6:	000a9697          	auipc	a3,0xa9
-ffffffffc02019fa:	e326b683          	ld	a3,-462(a3) # ffffffffc02aa828 <pages>
+ffffffffc02019fa:	dca6b683          	ld	a3,-566(a3) # ffffffffc02aa7c0 <pages>
 ffffffffc02019fe:	8d15                	sub	a0,a0,a3
 ffffffffc0201a00:	8519                	srai	a0,a0,0x6
 ffffffffc0201a02:	00006697          	auipc	a3,0x6
-ffffffffc0201a06:	aee6b683          	ld	a3,-1298(a3) # ffffffffc02074f0 <nbase>
+ffffffffc0201a06:	bde6b683          	ld	a3,-1058(a3) # ffffffffc02075e0 <nbase>
 ffffffffc0201a0a:	9536                	add	a0,a0,a3
     return KADDR(page2pa(page));
 ffffffffc0201a0c:	00c51793          	slli	a5,a0,0xc
 ffffffffc0201a10:	83b1                	srli	a5,a5,0xc
 ffffffffc0201a12:	000a9717          	auipc	a4,0xa9
-ffffffffc0201a16:	e0e73703          	ld	a4,-498(a4) # ffffffffc02aa820 <npage>
+ffffffffc0201a16:	da673703          	ld	a4,-602(a4) # ffffffffc02aa7b8 <npage>
     return page2ppn(page) << PGSHIFT;
 ffffffffc0201a1a:	0532                	slli	a0,a0,0xc
     return KADDR(page2pa(page));
 ffffffffc0201a1c:	00e7fa63          	bgeu	a5,a4,ffffffffc0201a30 <__slob_get_free_pages.constprop.0+0x4a>
 ffffffffc0201a20:	000a9697          	auipc	a3,0xa9
-ffffffffc0201a24:	e206b683          	ld	a3,-480(a3) # ffffffffc02aa840 <va_pa_offset>
+ffffffffc0201a24:	db86b683          	ld	a3,-584(a3) # ffffffffc02aa7d8 <va_pa_offset>
 ffffffffc0201a28:	9536                	add	a0,a0,a3
 }
 ffffffffc0201a2a:	60a2                	ld	ra,8(sp)
@@ -3453,10 +3453,10 @@ ffffffffc0201a2c:	0141                	addi	sp,sp,16
 ffffffffc0201a2e:	8082                	ret
 ffffffffc0201a30:	86aa                	mv	a3,a0
 ffffffffc0201a32:	00005617          	auipc	a2,0x5
-ffffffffc0201a36:	9be60613          	addi	a2,a2,-1602 # ffffffffc02063f0 <default_pmm_manager+0x38>
+ffffffffc0201a36:	aae60613          	addi	a2,a2,-1362 # ffffffffc02064e0 <default_pmm_manager+0x38>
 ffffffffc0201a3a:	07100593          	li	a1,113
 ffffffffc0201a3e:	00005517          	auipc	a0,0x5
-ffffffffc0201a42:	9da50513          	addi	a0,a0,-1574 # ffffffffc0206418 <default_pmm_manager+0x60>
+ffffffffc0201a42:	aca50513          	addi	a0,a0,-1334 # ffffffffc0206508 <default_pmm_manager+0x60>
 ffffffffc0201a46:	a09fe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc0201a4a <slob_alloc.constprop.0>:
@@ -3480,7 +3480,7 @@ ffffffffc0201a6a:	8a09                	andi	a2,a2,2
 ffffffffc0201a6c:	e25d                	bnez	a2,ffffffffc0201b12 <slob_alloc.constprop.0+0xc8>
 	prev = slobfree;
 ffffffffc0201a6e:	000a5917          	auipc	s2,0xa5
-ffffffffc0201a72:	93a90913          	addi	s2,s2,-1734 # ffffffffc02a63a8 <slobfree>
+ffffffffc0201a72:	8d290913          	addi	s2,s2,-1838 # ffffffffc02a6340 <slobfree>
 ffffffffc0201a76:	00093683          	ld	a3,0(s2)
 	for (cur = prev->next;; prev = cur, cur = cur->next)
 ffffffffc0201a7a:	669c                	ld	a5,8(a3)
@@ -3581,12 +3581,12 @@ ffffffffc0201b1c:	87b6                	mv	a5,a3
 ffffffffc0201b1e:	b745                	j	ffffffffc0201abe <slob_alloc.constprop.0+0x74>
 	assert((size + SLOB_UNIT) < PAGE_SIZE);
 ffffffffc0201b20:	00005697          	auipc	a3,0x5
-ffffffffc0201b24:	90868693          	addi	a3,a3,-1784 # ffffffffc0206428 <default_pmm_manager+0x70>
+ffffffffc0201b24:	9f868693          	addi	a3,a3,-1544 # ffffffffc0206518 <default_pmm_manager+0x70>
 ffffffffc0201b28:	00004617          	auipc	a2,0x4
-ffffffffc0201b2c:	4e060613          	addi	a2,a2,1248 # ffffffffc0206008 <commands+0x748>
+ffffffffc0201b2c:	5d060613          	addi	a2,a2,1488 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0201b30:	06300593          	li	a1,99
 ffffffffc0201b34:	00005517          	auipc	a0,0x5
-ffffffffc0201b38:	91450513          	addi	a0,a0,-1772 # ffffffffc0206448 <default_pmm_manager+0x90>
+ffffffffc0201b38:	a0450513          	addi	a0,a0,-1532 # ffffffffc0206538 <default_pmm_manager+0x90>
 ffffffffc0201b3c:	913fe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc0201b40 <kmalloc_init>:
@@ -3599,7 +3599,7 @@ kmalloc_init(void)
 ffffffffc0201b40:	1141                	addi	sp,sp,-16
 	cprintf("use SLOB allocator\n");
 ffffffffc0201b42:	00005517          	auipc	a0,0x5
-ffffffffc0201b46:	91e50513          	addi	a0,a0,-1762 # ffffffffc0206460 <default_pmm_manager+0xa8>
+ffffffffc0201b46:	a0e50513          	addi	a0,a0,-1522 # ffffffffc0206550 <default_pmm_manager+0xa8>
 {
 ffffffffc0201b4a:	e406                	sd	ra,8(sp)
 	cprintf("use SLOB allocator\n");
@@ -3610,7 +3610,7 @@ ffffffffc0201b4c:	e48fe0ef          	jal	ra,ffffffffc0200194 <cprintf>
 ffffffffc0201b50:	60a2                	ld	ra,8(sp)
 	cprintf("kmalloc_init() succeeded!\n");
 ffffffffc0201b52:	00005517          	auipc	a0,0x5
-ffffffffc0201b56:	92650513          	addi	a0,a0,-1754 # ffffffffc0206478 <default_pmm_manager+0xc0>
+ffffffffc0201b56:	a1650513          	addi	a0,a0,-1514 # ffffffffc0206568 <default_pmm_manager+0xc0>
 }
 ffffffffc0201b5a:	0141                	addi	sp,sp,16
 	cprintf("kmalloc_init() succeeded!\n");
@@ -3632,7 +3632,7 @@ ffffffffc0201b66:	e822                	sd	s0,16(sp)
 ffffffffc0201b68:	ec06                	sd	ra,24(sp)
 ffffffffc0201b6a:	e426                	sd	s1,8(sp)
 	if (size < PAGE_SIZE - SLOB_UNIT)
-ffffffffc0201b6c:	fef90793          	addi	a5,s2,-17 # fef <_binary_obj___user_faultread_out_size-0x8bd1>
+ffffffffc0201b6c:	fef90793          	addi	a5,s2,-17 # fef <_binary_obj___user_faultread_out_size-0x8bc9>
 {
 ffffffffc0201b70:	842a                	mv	s0,a0
 	if (size < PAGE_SIZE - SLOB_UNIT)
@@ -3669,7 +3669,7 @@ ffffffffc0201ba4:	8b89                	andi	a5,a5,2
 ffffffffc0201ba6:	ef8d                	bnez	a5,ffffffffc0201be0 <kmalloc+0x80>
 		bb->next = bigblocks;
 ffffffffc0201ba8:	000a9797          	auipc	a5,0xa9
-ffffffffc0201bac:	c6078793          	addi	a5,a5,-928 # ffffffffc02aa808 <bigblocks>
+ffffffffc0201bac:	bf878793          	addi	a5,a5,-1032 # ffffffffc02aa7a0 <bigblocks>
 ffffffffc0201bb0:	6398                	ld	a4,0(a5)
 		bigblocks = bb;
 ffffffffc0201bb2:	e384                	sd	s1,0(a5)
@@ -3703,7 +3703,7 @@ ffffffffc0201bde:	8082                	ret
 ffffffffc0201be0:	d95fe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
 		bb->next = bigblocks;
 ffffffffc0201be4:	000a9797          	auipc	a5,0xa9
-ffffffffc0201be8:	c2478793          	addi	a5,a5,-988 # ffffffffc02aa808 <bigblocks>
+ffffffffc0201be8:	bbc78793          	addi	a5,a5,-1092 # ffffffffc02aa7a0 <bigblocks>
 ffffffffc0201bec:	6398                	ld	a4,0(a5)
 		bigblocks = bb;
 ffffffffc0201bee:	e384                	sd	s1,0(a5)
@@ -3756,13 +3756,13 @@ ffffffffc0201c28:	e7d9                	bnez	a5,ffffffffc0201cb6 <kfree+0xa6>
 		spin_lock_irqsave(&block_lock, flags);
 		for (bb = bigblocks; bb; last = &bb->next, bb = bb->next)
 ffffffffc0201c2a:	000a9797          	auipc	a5,0xa9
-ffffffffc0201c2e:	bde7b783          	ld	a5,-1058(a5) # ffffffffc02aa808 <bigblocks>
+ffffffffc0201c2e:	b767b783          	ld	a5,-1162(a5) # ffffffffc02aa7a0 <bigblocks>
     return 0;
 ffffffffc0201c32:	4601                	li	a2,0
 ffffffffc0201c34:	cbad                	beqz	a5,ffffffffc0201ca6 <kfree+0x96>
 	bigblock_t *bb, **last = &bigblocks;
 ffffffffc0201c36:	000a9697          	auipc	a3,0xa9
-ffffffffc0201c3a:	bd268693          	addi	a3,a3,-1070 # ffffffffc02aa808 <bigblocks>
+ffffffffc0201c3a:	b6a68693          	addi	a3,a3,-1174 # ffffffffc02aa7a0 <bigblocks>
 ffffffffc0201c3e:	a021                	j	ffffffffc0201c46 <kfree+0x36>
 		for (bb = bigblocks; bb; last = &bb->next, bb = bb->next)
 ffffffffc0201c40:	01048693          	addi	a3,s1,16
@@ -3787,21 +3787,21 @@ ffffffffc0201c54:	c02007b7          	lui	a5,0xc0200
 ffffffffc0201c58:	4098                	lw	a4,0(s1)
 ffffffffc0201c5a:	08f46963          	bltu	s0,a5,ffffffffc0201cec <kfree+0xdc>
 ffffffffc0201c5e:	000a9697          	auipc	a3,0xa9
-ffffffffc0201c62:	be26b683          	ld	a3,-1054(a3) # ffffffffc02aa840 <va_pa_offset>
+ffffffffc0201c62:	b7a6b683          	ld	a3,-1158(a3) # ffffffffc02aa7d8 <va_pa_offset>
 ffffffffc0201c66:	8c15                	sub	s0,s0,a3
     if (PPN(pa) >= npage)
 ffffffffc0201c68:	8031                	srli	s0,s0,0xc
 ffffffffc0201c6a:	000a9797          	auipc	a5,0xa9
-ffffffffc0201c6e:	bb67b783          	ld	a5,-1098(a5) # ffffffffc02aa820 <npage>
+ffffffffc0201c6e:	b4e7b783          	ld	a5,-1202(a5) # ffffffffc02aa7b8 <npage>
 ffffffffc0201c72:	06f47163          	bgeu	s0,a5,ffffffffc0201cd4 <kfree+0xc4>
     return &pages[PPN(pa) - nbase];
 ffffffffc0201c76:	00006517          	auipc	a0,0x6
-ffffffffc0201c7a:	87a53503          	ld	a0,-1926(a0) # ffffffffc02074f0 <nbase>
+ffffffffc0201c7a:	96a53503          	ld	a0,-1686(a0) # ffffffffc02075e0 <nbase>
 ffffffffc0201c7e:	8c09                	sub	s0,s0,a0
 ffffffffc0201c80:	041a                	slli	s0,s0,0x6
 	free_pages(kva2page(kva), 1 << order);
 ffffffffc0201c82:	000a9517          	auipc	a0,0xa9
-ffffffffc0201c86:	ba653503          	ld	a0,-1114(a0) # ffffffffc02aa828 <pages>
+ffffffffc0201c86:	b3e53503          	ld	a0,-1218(a0) # ffffffffc02aa7c0 <pages>
 ffffffffc0201c8a:	4585                	li	a1,1
 ffffffffc0201c8c:	9522                	add	a0,a0,s0
 ffffffffc0201c8e:	00e595bb          	sllw	a1,a1,a4
@@ -3840,7 +3840,7 @@ ffffffffc0201cb4:	b9bd                	j	ffffffffc0201932 <slob_free>
 ffffffffc0201cb6:	cbffe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
 		for (bb = bigblocks; bb; last = &bb->next, bb = bb->next)
 ffffffffc0201cba:	000a9797          	auipc	a5,0xa9
-ffffffffc0201cbe:	b4e7b783          	ld	a5,-1202(a5) # ffffffffc02aa808 <bigblocks>
+ffffffffc0201cbe:	ae67b783          	ld	a5,-1306(a5) # ffffffffc02aa7a0 <bigblocks>
         return 1;
 ffffffffc0201cc2:	4605                	li	a2,1
 ffffffffc0201cc4:	fbad                	bnez	a5,ffffffffc0201c36 <kfree+0x26>
@@ -3851,30 +3851,30 @@ ffffffffc0201ccc:	ca3fe0ef          	jal	ra,ffffffffc020096e <intr_enable>
 ffffffffc0201cd0:	b751                	j	ffffffffc0201c54 <kfree+0x44>
 ffffffffc0201cd2:	8082                	ret
         panic("pa2page called with invalid pa");
-ffffffffc0201cd4:	00004617          	auipc	a2,0x4
-ffffffffc0201cd8:	7ec60613          	addi	a2,a2,2028 # ffffffffc02064c0 <default_pmm_manager+0x108>
+ffffffffc0201cd4:	00005617          	auipc	a2,0x5
+ffffffffc0201cd8:	8dc60613          	addi	a2,a2,-1828 # ffffffffc02065b0 <default_pmm_manager+0x108>
 ffffffffc0201cdc:	06900593          	li	a1,105
-ffffffffc0201ce0:	00004517          	auipc	a0,0x4
-ffffffffc0201ce4:	73850513          	addi	a0,a0,1848 # ffffffffc0206418 <default_pmm_manager+0x60>
+ffffffffc0201ce0:	00005517          	auipc	a0,0x5
+ffffffffc0201ce4:	82850513          	addi	a0,a0,-2008 # ffffffffc0206508 <default_pmm_manager+0x60>
 ffffffffc0201ce8:	f66fe0ef          	jal	ra,ffffffffc020044e <__panic>
     return pa2page(PADDR(kva));
 ffffffffc0201cec:	86a2                	mv	a3,s0
-ffffffffc0201cee:	00004617          	auipc	a2,0x4
-ffffffffc0201cf2:	7aa60613          	addi	a2,a2,1962 # ffffffffc0206498 <default_pmm_manager+0xe0>
+ffffffffc0201cee:	00005617          	auipc	a2,0x5
+ffffffffc0201cf2:	89a60613          	addi	a2,a2,-1894 # ffffffffc0206588 <default_pmm_manager+0xe0>
 ffffffffc0201cf6:	07700593          	li	a1,119
-ffffffffc0201cfa:	00004517          	auipc	a0,0x4
-ffffffffc0201cfe:	71e50513          	addi	a0,a0,1822 # ffffffffc0206418 <default_pmm_manager+0x60>
+ffffffffc0201cfa:	00005517          	auipc	a0,0x5
+ffffffffc0201cfe:	80e50513          	addi	a0,a0,-2034 # ffffffffc0206508 <default_pmm_manager+0x60>
 ffffffffc0201d02:	f4cfe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc0201d06 <pa2page.part.0>:
 pa2page(uintptr_t pa)
 ffffffffc0201d06:	1141                	addi	sp,sp,-16
         panic("pa2page called with invalid pa");
-ffffffffc0201d08:	00004617          	auipc	a2,0x4
-ffffffffc0201d0c:	7b860613          	addi	a2,a2,1976 # ffffffffc02064c0 <default_pmm_manager+0x108>
+ffffffffc0201d08:	00005617          	auipc	a2,0x5
+ffffffffc0201d0c:	8a860613          	addi	a2,a2,-1880 # ffffffffc02065b0 <default_pmm_manager+0x108>
 ffffffffc0201d10:	06900593          	li	a1,105
 ffffffffc0201d14:	00004517          	auipc	a0,0x4
-ffffffffc0201d18:	70450513          	addi	a0,a0,1796 # ffffffffc0206418 <default_pmm_manager+0x60>
+ffffffffc0201d18:	7f450513          	addi	a0,a0,2036 # ffffffffc0206508 <default_pmm_manager+0x60>
 pa2page(uintptr_t pa)
 ffffffffc0201d1c:	e406                	sd	ra,8(sp)
         panic("pa2page called with invalid pa");
@@ -3884,11 +3884,11 @@ ffffffffc0201d22 <pte2page.part.0>:
 pte2page(pte_t pte)
 ffffffffc0201d22:	1141                	addi	sp,sp,-16
         panic("pte2page called with invalid pte");
-ffffffffc0201d24:	00004617          	auipc	a2,0x4
-ffffffffc0201d28:	7bc60613          	addi	a2,a2,1980 # ffffffffc02064e0 <default_pmm_manager+0x128>
+ffffffffc0201d24:	00005617          	auipc	a2,0x5
+ffffffffc0201d28:	8ac60613          	addi	a2,a2,-1876 # ffffffffc02065d0 <default_pmm_manager+0x128>
 ffffffffc0201d2c:	07f00593          	li	a1,127
 ffffffffc0201d30:	00004517          	auipc	a0,0x4
-ffffffffc0201d34:	6e850513          	addi	a0,a0,1768 # ffffffffc0206418 <default_pmm_manager+0x60>
+ffffffffc0201d34:	7d850513          	addi	a0,a0,2008 # ffffffffc0206508 <default_pmm_manager+0x60>
 pte2page(pte_t pte)
 ffffffffc0201d38:	e406                	sd	ra,8(sp)
         panic("pte2page called with invalid pte");
@@ -3906,7 +3906,7 @@ ffffffffc0201d44:	e799                	bnez	a5,ffffffffc0201d52 <alloc_pages+0x1
     {
         page = pmm_manager->alloc_pages(n);
 ffffffffc0201d46:	000a9797          	auipc	a5,0xa9
-ffffffffc0201d4a:	aea7b783          	ld	a5,-1302(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201d4a:	a827b783          	ld	a5,-1406(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201d4e:	6f9c                	ld	a5,24(a5)
 ffffffffc0201d50:	8782                	jr	a5
 {
@@ -3918,7 +3918,7 @@ ffffffffc0201d58:	842a                	mv	s0,a0
 ffffffffc0201d5a:	c1bfe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         page = pmm_manager->alloc_pages(n);
 ffffffffc0201d5e:	000a9797          	auipc	a5,0xa9
-ffffffffc0201d62:	ad27b783          	ld	a5,-1326(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201d62:	a6a7b783          	ld	a5,-1430(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201d66:	6f9c                	ld	a5,24(a5)
 ffffffffc0201d68:	8522                	mv	a0,s0
 ffffffffc0201d6a:	9782                	jalr	a5
@@ -3947,7 +3947,7 @@ void free_pages(struct Page *base, size_t n)
     {
         pmm_manager->free_pages(base, n);
 ffffffffc0201d84:	000a9797          	auipc	a5,0xa9
-ffffffffc0201d88:	aac7b783          	ld	a5,-1364(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201d88:	a447b783          	ld	a5,-1468(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201d8c:	739c                	ld	a5,32(a5)
 ffffffffc0201d8e:	8782                	jr	a5
 {
@@ -3961,7 +3961,7 @@ ffffffffc0201d9a:	84ae                	mv	s1,a1
 ffffffffc0201d9c:	bd9fe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         pmm_manager->free_pages(base, n);
 ffffffffc0201da0:	000a9797          	auipc	a5,0xa9
-ffffffffc0201da4:	a907b783          	ld	a5,-1392(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201da4:	a287b783          	ld	a5,-1496(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201da8:	739c                	ld	a5,32(a5)
 ffffffffc0201daa:	85a6                	mv	a1,s1
 ffffffffc0201dac:	8522                	mv	a0,s0
@@ -3988,7 +3988,7 @@ ffffffffc0201dc2:	e799                	bnez	a5,ffffffffc0201dd0 <nr_free_pages+0
     {
         ret = pmm_manager->nr_free_pages();
 ffffffffc0201dc4:	000a9797          	auipc	a5,0xa9
-ffffffffc0201dc8:	a6c7b783          	ld	a5,-1428(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201dc8:	a047b783          	ld	a5,-1532(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201dcc:	779c                	ld	a5,40(a5)
 ffffffffc0201dce:	8782                	jr	a5
 {
@@ -3999,7 +3999,7 @@ ffffffffc0201dd4:	e022                	sd	s0,0(sp)
 ffffffffc0201dd6:	b9ffe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         ret = pmm_manager->nr_free_pages();
 ffffffffc0201dda:	000a9797          	auipc	a5,0xa9
-ffffffffc0201dde:	a567b783          	ld	a5,-1450(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201dde:	9ee7b783          	ld	a5,-1554(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201de2:	779c                	ld	a5,40(a5)
 ffffffffc0201de4:	9782                	jalr	a5
 ffffffffc0201de6:	842a                	mv	s0,a0
@@ -4048,7 +4048,7 @@ ffffffffc0201e18:	0016f793          	andi	a5,a3,1
 ffffffffc0201e1c:	892e                	mv	s2,a1
 ffffffffc0201e1e:	8a32                	mv	s4,a2
 ffffffffc0201e20:	000a9997          	auipc	s3,0xa9
-ffffffffc0201e24:	a0098993          	addi	s3,s3,-1536 # ffffffffc02aa820 <npage>
+ffffffffc0201e24:	99898993          	addi	s3,s3,-1640 # ffffffffc02aa7b8 <npage>
     if (!(*pdep1 & PTE_V))
 ffffffffc0201e28:	efbd                	bnez	a5,ffffffffc0201ea6 <get_pte+0xb0>
     {
@@ -4061,7 +4061,7 @@ ffffffffc0201e32:	8b89                	andi	a5,a5,2
 ffffffffc0201e34:	14079963          	bnez	a5,ffffffffc0201f86 <get_pte+0x190>
         page = pmm_manager->alloc_pages(n);
 ffffffffc0201e38:	000a9797          	auipc	a5,0xa9
-ffffffffc0201e3c:	9f87b783          	ld	a5,-1544(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201e3c:	9907b783          	ld	a5,-1648(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201e40:	6f9c                	ld	a5,24(a5)
 ffffffffc0201e42:	4505                	li	a0,1
 ffffffffc0201e44:	9782                	jalr	a5
@@ -4070,7 +4070,7 @@ ffffffffc0201e46:	842a                	mv	s0,a0
 ffffffffc0201e48:	12040d63          	beqz	s0,ffffffffc0201f82 <get_pte+0x18c>
     return page - pages + nbase;
 ffffffffc0201e4c:	000a9b17          	auipc	s6,0xa9
-ffffffffc0201e50:	9dcb0b13          	addi	s6,s6,-1572 # ffffffffc02aa828 <pages>
+ffffffffc0201e50:	974b0b13          	addi	s6,s6,-1676 # ffffffffc02aa7c0 <pages>
 ffffffffc0201e54:	000b3503          	ld	a0,0(s6)
 ffffffffc0201e58:	00080ab7          	lui	s5,0x80
         {
@@ -4080,7 +4080,7 @@ ffffffffc0201e58:	00080ab7          	lui	s5,0x80
         uintptr_t pa = page2pa(page);
         memset(KADDR(pa), 0, PGSIZE);
 ffffffffc0201e5c:	000a9997          	auipc	s3,0xa9
-ffffffffc0201e60:	9c498993          	addi	s3,s3,-1596 # ffffffffc02aa820 <npage>
+ffffffffc0201e60:	95c98993          	addi	s3,s3,-1700 # ffffffffc02aa7b8 <npage>
 ffffffffc0201e64:	40a40533          	sub	a0,s0,a0
 ffffffffc0201e68:	8519                	srai	a0,a0,0x6
 ffffffffc0201e6a:	9556                	add	a0,a0,s5
@@ -4094,11 +4094,11 @@ ffffffffc0201e78:	83b1                	srli	a5,a5,0xc
 ffffffffc0201e7a:	0532                	slli	a0,a0,0xc
 ffffffffc0201e7c:	16e7f763          	bgeu	a5,a4,ffffffffc0201fea <get_pte+0x1f4>
 ffffffffc0201e80:	000a9797          	auipc	a5,0xa9
-ffffffffc0201e84:	9c07b783          	ld	a5,-1600(a5) # ffffffffc02aa840 <va_pa_offset>
+ffffffffc0201e84:	9587b783          	ld	a5,-1704(a5) # ffffffffc02aa7d8 <va_pa_offset>
 ffffffffc0201e88:	6605                	lui	a2,0x1
 ffffffffc0201e8a:	4581                	li	a1,0
 ffffffffc0201e8c:	953e                	add	a0,a0,a5
-ffffffffc0201e8e:	7a0030ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0201e8e:	08d030ef          	jal	ra,ffffffffc020571a <memset>
     return page - pages + nbase;
 ffffffffc0201e92:	000b3683          	ld	a3,0(s6)
 ffffffffc0201e96:	40d406b3          	sub	a3,s0,a3
@@ -4124,7 +4124,7 @@ ffffffffc0201eae:	8efd                	and	a3,a3,a5
 ffffffffc0201eb0:	00c6d793          	srli	a5,a3,0xc
 ffffffffc0201eb4:	10e7ff63          	bgeu	a5,a4,ffffffffc0201fd2 <get_pte+0x1dc>
 ffffffffc0201eb8:	000a9a97          	auipc	s5,0xa9
-ffffffffc0201ebc:	988a8a93          	addi	s5,s5,-1656 # ffffffffc02aa840 <va_pa_offset>
+ffffffffc0201ebc:	920a8a93          	addi	s5,s5,-1760 # ffffffffc02aa7d8 <va_pa_offset>
 ffffffffc0201ec0:	000ab403          	ld	s0,0(s5)
 ffffffffc0201ec4:	01595793          	srli	a5,s2,0x15
 ffffffffc0201ec8:	1ff7f793          	andi	a5,a5,511
@@ -4144,7 +4144,7 @@ ffffffffc0201ee4:	8b89                	andi	a5,a5,2
 ffffffffc0201ee6:	efcd                	bnez	a5,ffffffffc0201fa0 <get_pte+0x1aa>
         page = pmm_manager->alloc_pages(n);
 ffffffffc0201ee8:	000a9797          	auipc	a5,0xa9
-ffffffffc0201eec:	9487b783          	ld	a5,-1720(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201eec:	8e07b783          	ld	a5,-1824(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201ef0:	6f9c                	ld	a5,24(a5)
 ffffffffc0201ef2:	4505                	li	a0,1
 ffffffffc0201ef4:	9782                	jalr	a5
@@ -4153,7 +4153,7 @@ ffffffffc0201ef6:	84aa                	mv	s1,a0
 ffffffffc0201ef8:	c4c9                	beqz	s1,ffffffffc0201f82 <get_pte+0x18c>
     return page - pages + nbase;
 ffffffffc0201efa:	000a9b17          	auipc	s6,0xa9
-ffffffffc0201efe:	92eb0b13          	addi	s6,s6,-1746 # ffffffffc02aa828 <pages>
+ffffffffc0201efe:	8c6b0b13          	addi	s6,s6,-1850 # ffffffffc02aa7c0 <pages>
 ffffffffc0201f02:	000b3503          	ld	a0,0(s6)
 ffffffffc0201f06:	00080a37          	lui	s4,0x80
         {
@@ -4178,7 +4178,7 @@ ffffffffc0201f26:	000ab783          	ld	a5,0(s5)
 ffffffffc0201f2a:	6605                	lui	a2,0x1
 ffffffffc0201f2c:	4581                	li	a1,0
 ffffffffc0201f2e:	953e                	add	a0,a0,a5
-ffffffffc0201f30:	6fe030ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0201f30:	7ea030ef          	jal	ra,ffffffffc020571a <memset>
     return page - pages + nbase;
 ffffffffc0201f34:	000b3683          	ld	a3,0(s6)
 ffffffffc0201f38:	40d486b3          	sub	a3,s1,a3
@@ -4221,7 +4221,7 @@ ffffffffc0201f84:	b7ed                	j	ffffffffc0201f6e <get_pte+0x178>
 ffffffffc0201f86:	9effe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         page = pmm_manager->alloc_pages(n);
 ffffffffc0201f8a:	000a9797          	auipc	a5,0xa9
-ffffffffc0201f8e:	8a67b783          	ld	a5,-1882(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201f8e:	83e7b783          	ld	a5,-1986(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201f92:	6f9c                	ld	a5,24(a5)
 ffffffffc0201f94:	4505                	li	a0,1
 ffffffffc0201f96:	9782                	jalr	a5
@@ -4232,7 +4232,7 @@ ffffffffc0201f9e:	b56d                	j	ffffffffc0201e48 <get_pte+0x52>
         intr_disable();
 ffffffffc0201fa0:	9d5fe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
 ffffffffc0201fa4:	000a9797          	auipc	a5,0xa9
-ffffffffc0201fa8:	88c7b783          	ld	a5,-1908(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0201fa8:	8247b783          	ld	a5,-2012(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0201fac:	6f9c                	ld	a5,24(a5)
 ffffffffc0201fae:	4505                	li	a0,1
 ffffffffc0201fb0:	9782                	jalr	a5
@@ -4242,33 +4242,33 @@ ffffffffc0201fb4:	9bbfe0ef          	jal	ra,ffffffffc020096e <intr_enable>
 ffffffffc0201fb8:	b781                	j	ffffffffc0201ef8 <get_pte+0x102>
     return &((pte_t *)KADDR(PDE_ADDR(*pdep0)))[PTX(la)];
 ffffffffc0201fba:	00004617          	auipc	a2,0x4
-ffffffffc0201fbe:	43660613          	addi	a2,a2,1078 # ffffffffc02063f0 <default_pmm_manager+0x38>
+ffffffffc0201fbe:	52660613          	addi	a2,a2,1318 # ffffffffc02064e0 <default_pmm_manager+0x38>
 ffffffffc0201fc2:	10f00593          	li	a1,271
 ffffffffc0201fc6:	00004517          	auipc	a0,0x4
-ffffffffc0201fca:	54250513          	addi	a0,a0,1346 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc0201fca:	63250513          	addi	a0,a0,1586 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc0201fce:	c80fe0ef          	jal	ra,ffffffffc020044e <__panic>
     pde_t *pdep0 = &((pde_t *)KADDR(PDE_ADDR(*pdep1)))[PDX0(la)];
 ffffffffc0201fd2:	00004617          	auipc	a2,0x4
-ffffffffc0201fd6:	41e60613          	addi	a2,a2,1054 # ffffffffc02063f0 <default_pmm_manager+0x38>
+ffffffffc0201fd6:	50e60613          	addi	a2,a2,1294 # ffffffffc02064e0 <default_pmm_manager+0x38>
 ffffffffc0201fda:	10200593          	li	a1,258
 ffffffffc0201fde:	00004517          	auipc	a0,0x4
-ffffffffc0201fe2:	52a50513          	addi	a0,a0,1322 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc0201fe2:	61a50513          	addi	a0,a0,1562 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc0201fe6:	c68fe0ef          	jal	ra,ffffffffc020044e <__panic>
         memset(KADDR(pa), 0, PGSIZE);
 ffffffffc0201fea:	86aa                	mv	a3,a0
 ffffffffc0201fec:	00004617          	auipc	a2,0x4
-ffffffffc0201ff0:	40460613          	addi	a2,a2,1028 # ffffffffc02063f0 <default_pmm_manager+0x38>
+ffffffffc0201ff0:	4f460613          	addi	a2,a2,1268 # ffffffffc02064e0 <default_pmm_manager+0x38>
 ffffffffc0201ff4:	0fe00593          	li	a1,254
 ffffffffc0201ff8:	00004517          	auipc	a0,0x4
-ffffffffc0201ffc:	51050513          	addi	a0,a0,1296 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc0201ffc:	60050513          	addi	a0,a0,1536 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc0202000:	c4efe0ef          	jal	ra,ffffffffc020044e <__panic>
         memset(KADDR(pa), 0, PGSIZE);
 ffffffffc0202004:	86aa                	mv	a3,a0
 ffffffffc0202006:	00004617          	auipc	a2,0x4
-ffffffffc020200a:	3ea60613          	addi	a2,a2,1002 # ffffffffc02063f0 <default_pmm_manager+0x38>
+ffffffffc020200a:	4da60613          	addi	a2,a2,1242 # ffffffffc02064e0 <default_pmm_manager+0x38>
 ffffffffc020200e:	10c00593          	li	a1,268
 ffffffffc0202012:	00004517          	auipc	a0,0x4
-ffffffffc0202016:	4f650513          	addi	a0,a0,1270 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc0202016:	5e650513          	addi	a0,a0,1510 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc020201a:	c34fe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc020201e <get_page>:
@@ -4312,7 +4312,7 @@ ffffffffc0202044:	078a                	slli	a5,a5,0x2
 ffffffffc0202046:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
 ffffffffc0202048:	000a8717          	auipc	a4,0xa8
-ffffffffc020204c:	7d873703          	ld	a4,2008(a4) # ffffffffc02aa820 <npage>
+ffffffffc020204c:	77073703          	ld	a4,1904(a4) # ffffffffc02aa7b8 <npage>
 ffffffffc0202050:	00e7ff63          	bgeu	a5,a4,ffffffffc020206e <get_page+0x50>
 ffffffffc0202054:	60a2                	ld	ra,8(sp)
 ffffffffc0202056:	6402                	ld	s0,0(sp)
@@ -4321,7 +4321,7 @@ ffffffffc0202058:	fff80537          	lui	a0,0xfff80
 ffffffffc020205c:	97aa                	add	a5,a5,a0
 ffffffffc020205e:	079a                	slli	a5,a5,0x6
 ffffffffc0202060:	000a8517          	auipc	a0,0xa8
-ffffffffc0202064:	7c853503          	ld	a0,1992(a0) # ffffffffc02aa828 <pages>
+ffffffffc0202064:	76053503          	ld	a0,1888(a0) # ffffffffc02aa7c0 <pages>
 ffffffffc0202068:	953e                	add	a0,a0,a5
 ffffffffc020206a:	0141                	addi	sp,sp,16
 ffffffffc020206c:	8082                	ret
@@ -4372,14 +4372,14 @@ ffffffffc02020ac:	89aa                	mv	s3,a0
 ffffffffc02020ae:	6a05                	lui	s4,0x1
     if (PPN(pa) >= npage)
 ffffffffc02020b0:	000a8c97          	auipc	s9,0xa8
-ffffffffc02020b4:	770c8c93          	addi	s9,s9,1904 # ffffffffc02aa820 <npage>
+ffffffffc02020b4:	708c8c93          	addi	s9,s9,1800 # ffffffffc02aa7b8 <npage>
     return &pages[PPN(pa) - nbase];
 ffffffffc02020b8:	000a8c17          	auipc	s8,0xa8
-ffffffffc02020bc:	770c0c13          	addi	s8,s8,1904 # ffffffffc02aa828 <pages>
+ffffffffc02020bc:	708c0c13          	addi	s8,s8,1800 # ffffffffc02aa7c0 <pages>
 ffffffffc02020c0:	fff80bb7          	lui	s7,0xfff80
         pmm_manager->free_pages(base, n);
 ffffffffc02020c4:	000a8d17          	auipc	s10,0xa8
-ffffffffc02020c8:	76cd0d13          	addi	s10,s10,1900 # ffffffffc02aa830 <pmm_manager>
+ffffffffc02020c8:	704d0d13          	addi	s10,s10,1796 # ffffffffc02aa7c8 <pmm_manager>
             start = ROUNDDOWN(start + PTSIZE, PTSIZE);
 ffffffffc02020cc:	00200b37          	lui	s6,0x200
 ffffffffc02020d0:	ffe00ab7          	lui	s5,0xffe00
@@ -4478,21 +4478,21 @@ ffffffffc020216e:	801fe0ef          	jal	ra,ffffffffc020096e <intr_enable>
 ffffffffc0202172:	bf75                	j	ffffffffc020212e <unmap_range+0xbc>
     assert(start % PGSIZE == 0 && end % PGSIZE == 0);
 ffffffffc0202174:	00004697          	auipc	a3,0x4
-ffffffffc0202178:	3a468693          	addi	a3,a3,932 # ffffffffc0206518 <default_pmm_manager+0x160>
+ffffffffc0202178:	49468693          	addi	a3,a3,1172 # ffffffffc0206608 <default_pmm_manager+0x160>
 ffffffffc020217c:	00004617          	auipc	a2,0x4
-ffffffffc0202180:	e8c60613          	addi	a2,a2,-372 # ffffffffc0206008 <commands+0x748>
+ffffffffc0202180:	f7c60613          	addi	a2,a2,-132 # ffffffffc02060f8 <commands+0x748>
 ffffffffc0202184:	13500593          	li	a1,309
 ffffffffc0202188:	00004517          	auipc	a0,0x4
-ffffffffc020218c:	38050513          	addi	a0,a0,896 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc020218c:	47050513          	addi	a0,a0,1136 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc0202190:	abefe0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(USER_ACCESS(start, end));
 ffffffffc0202194:	00004697          	auipc	a3,0x4
-ffffffffc0202198:	3b468693          	addi	a3,a3,948 # ffffffffc0206548 <default_pmm_manager+0x190>
+ffffffffc0202198:	4a468693          	addi	a3,a3,1188 # ffffffffc0206638 <default_pmm_manager+0x190>
 ffffffffc020219c:	00004617          	auipc	a2,0x4
-ffffffffc02021a0:	e6c60613          	addi	a2,a2,-404 # ffffffffc0206008 <commands+0x748>
+ffffffffc02021a0:	f5c60613          	addi	a2,a2,-164 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02021a4:	13600593          	li	a1,310
 ffffffffc02021a8:	00004517          	auipc	a0,0x4
-ffffffffc02021ac:	36050513          	addi	a0,a0,864 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc02021ac:	45050513          	addi	a0,a0,1104 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc02021b0:	a9efe0ef          	jal	ra,ffffffffc020044e <__panic>
 ffffffffc02021b4:	b53ff0ef          	jal	ra,ffffffffc0201d06 <pa2page.part.0>
 
@@ -4539,15 +4539,15 @@ ffffffffc0202208:	0125f933          	and	s2,a1,s2
 ffffffffc020220c:	99be                	add	s3,s3,a5
     if (PPN(pa) >= npage)
 ffffffffc020220e:	000a8d17          	auipc	s10,0xa8
-ffffffffc0202212:	612d0d13          	addi	s10,s10,1554 # ffffffffc02aa820 <npage>
+ffffffffc0202212:	5aad0d13          	addi	s10,s10,1450 # ffffffffc02aa7b8 <npage>
     return KADDR(page2pa(page));
 ffffffffc0202216:	00ccdc93          	srli	s9,s9,0xc
     return &pages[PPN(pa) - nbase];
 ffffffffc020221a:	000a8717          	auipc	a4,0xa8
-ffffffffc020221e:	60e70713          	addi	a4,a4,1550 # ffffffffc02aa828 <pages>
+ffffffffc020221e:	5a670713          	addi	a4,a4,1446 # ffffffffc02aa7c0 <pages>
         pmm_manager->free_pages(base, n);
 ffffffffc0202222:	000a8d97          	auipc	s11,0xa8
-ffffffffc0202226:	60ed8d93          	addi	s11,s11,1550 # ffffffffc02aa830 <pmm_manager>
+ffffffffc0202226:	5a6d8d93          	addi	s11,s11,1446 # ffffffffc02aa7c8 <pmm_manager>
         pde1 = pgdir[PDX1(d1start)];
 ffffffffc020222a:	c0000437          	lui	s0,0xc0000
 ffffffffc020222e:	944e                	add	s0,s0,s3
@@ -4589,7 +4589,7 @@ ffffffffc0202278:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
 ffffffffc020227a:	18f5fa63          	bgeu	a1,a5,ffffffffc020240e <exit_range+0x256>
 ffffffffc020227e:	000a8817          	auipc	a6,0xa8
-ffffffffc0202282:	5c280813          	addi	a6,a6,1474 # ffffffffc02aa840 <va_pa_offset>
+ffffffffc0202282:	55a80813          	addi	a6,a6,1370 # ffffffffc02aa7d8 <va_pa_offset>
 ffffffffc0202286:	00083b03          	ld	s6,0(a6)
             free_pd0 = 1;
 ffffffffc020228a:	4b85                	li	s7,1
@@ -4665,12 +4665,12 @@ ffffffffc020230e:	9782                	jalr	a5
     if (flag)
 ffffffffc0202310:	6602                	ld	a2,0(sp)
 ffffffffc0202312:	000a8817          	auipc	a6,0xa8
-ffffffffc0202316:	52e80813          	addi	a6,a6,1326 # ffffffffc02aa840 <va_pa_offset>
+ffffffffc0202316:	4c680813          	addi	a6,a6,1222 # ffffffffc02aa7d8 <va_pa_offset>
 ffffffffc020231a:	fff80e37          	lui	t3,0xfff80
 ffffffffc020231e:	00080337          	lui	t1,0x80
 ffffffffc0202322:	6885                	lui	a7,0x1
 ffffffffc0202324:	000a8717          	auipc	a4,0xa8
-ffffffffc0202328:	50470713          	addi	a4,a4,1284 # ffffffffc02aa828 <pages>
+ffffffffc0202328:	49c70713          	addi	a4,a4,1180 # ffffffffc02aa7c0 <pages>
                         pd0[PDX0(d0start)] = 0;
 ffffffffc020232c:	0004b023          	sd	zero,0(s1)
                 d0start += PTSIZE;
@@ -4696,7 +4696,7 @@ ffffffffc0202356:	4585                	li	a1,1
 ffffffffc0202358:	739c                	ld	a5,32(a5)
 ffffffffc020235a:	9782                	jalr	a5
 ffffffffc020235c:	000a8717          	auipc	a4,0xa8
-ffffffffc0202360:	4cc70713          	addi	a4,a4,1228 # ffffffffc02aa828 <pages>
+ffffffffc0202360:	46470713          	addi	a4,a4,1124 # ffffffffc02aa7c0 <pages>
                 pgdir[PDX1(d1start)] = 0;
 ffffffffc0202364:	00043023          	sd	zero,0(s0)
     } while (d1start != 0 && d1start < end);
@@ -4734,12 +4734,12 @@ ffffffffc02023a2:	9782                	jalr	a5
 ffffffffc02023a4:	dcafe0ef          	jal	ra,ffffffffc020096e <intr_enable>
 ffffffffc02023a8:	6602                	ld	a2,0(sp)
 ffffffffc02023aa:	000a8717          	auipc	a4,0xa8
-ffffffffc02023ae:	47e70713          	addi	a4,a4,1150 # ffffffffc02aa828 <pages>
+ffffffffc02023ae:	41670713          	addi	a4,a4,1046 # ffffffffc02aa7c0 <pages>
 ffffffffc02023b2:	6885                	lui	a7,0x1
 ffffffffc02023b4:	00080337          	lui	t1,0x80
 ffffffffc02023b8:	fff80e37          	lui	t3,0xfff80
 ffffffffc02023bc:	000a8817          	auipc	a6,0xa8
-ffffffffc02023c0:	48480813          	addi	a6,a6,1156 # ffffffffc02aa840 <va_pa_offset>
+ffffffffc02023c0:	41c80813          	addi	a6,a6,1052 # ffffffffc02aa7d8 <va_pa_offset>
                         pd0[PDX0(d0start)] = 0;
 ffffffffc02023c4:	0004b023          	sd	zero,0(s1)
 ffffffffc02023c8:	b7a5                	j	ffffffffc0202330 <exit_range+0x178>
@@ -4755,35 +4755,35 @@ ffffffffc02023da:	9782                	jalr	a5
         intr_enable();
 ffffffffc02023dc:	d92fe0ef          	jal	ra,ffffffffc020096e <intr_enable>
 ffffffffc02023e0:	000a8717          	auipc	a4,0xa8
-ffffffffc02023e4:	44870713          	addi	a4,a4,1096 # ffffffffc02aa828 <pages>
+ffffffffc02023e4:	3e070713          	addi	a4,a4,992 # ffffffffc02aa7c0 <pages>
                 pgdir[PDX1(d1start)] = 0;
 ffffffffc02023e8:	00043023          	sd	zero,0(s0)
 ffffffffc02023ec:	bfb5                	j	ffffffffc0202368 <exit_range+0x1b0>
     assert(start % PGSIZE == 0 && end % PGSIZE == 0);
 ffffffffc02023ee:	00004697          	auipc	a3,0x4
-ffffffffc02023f2:	12a68693          	addi	a3,a3,298 # ffffffffc0206518 <default_pmm_manager+0x160>
+ffffffffc02023f2:	21a68693          	addi	a3,a3,538 # ffffffffc0206608 <default_pmm_manager+0x160>
 ffffffffc02023f6:	00004617          	auipc	a2,0x4
-ffffffffc02023fa:	c1260613          	addi	a2,a2,-1006 # ffffffffc0206008 <commands+0x748>
+ffffffffc02023fa:	d0260613          	addi	a2,a2,-766 # ffffffffc02060f8 <commands+0x748>
 ffffffffc02023fe:	14a00593          	li	a1,330
 ffffffffc0202402:	00004517          	auipc	a0,0x4
-ffffffffc0202406:	10650513          	addi	a0,a0,262 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc0202406:	1f650513          	addi	a0,a0,502 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc020240a:	844fe0ef          	jal	ra,ffffffffc020044e <__panic>
     return KADDR(page2pa(page));
 ffffffffc020240e:	00004617          	auipc	a2,0x4
-ffffffffc0202412:	fe260613          	addi	a2,a2,-30 # ffffffffc02063f0 <default_pmm_manager+0x38>
+ffffffffc0202412:	0d260613          	addi	a2,a2,210 # ffffffffc02064e0 <default_pmm_manager+0x38>
 ffffffffc0202416:	07100593          	li	a1,113
 ffffffffc020241a:	00004517          	auipc	a0,0x4
-ffffffffc020241e:	ffe50513          	addi	a0,a0,-2 # ffffffffc0206418 <default_pmm_manager+0x60>
+ffffffffc020241e:	0ee50513          	addi	a0,a0,238 # ffffffffc0206508 <default_pmm_manager+0x60>
 ffffffffc0202422:	82cfe0ef          	jal	ra,ffffffffc020044e <__panic>
 ffffffffc0202426:	8e1ff0ef          	jal	ra,ffffffffc0201d06 <pa2page.part.0>
     assert(USER_ACCESS(start, end));
 ffffffffc020242a:	00004697          	auipc	a3,0x4
-ffffffffc020242e:	11e68693          	addi	a3,a3,286 # ffffffffc0206548 <default_pmm_manager+0x190>
+ffffffffc020242e:	20e68693          	addi	a3,a3,526 # ffffffffc0206638 <default_pmm_manager+0x190>
 ffffffffc0202432:	00004617          	auipc	a2,0x4
-ffffffffc0202436:	bd660613          	addi	a2,a2,-1066 # ffffffffc0206008 <commands+0x748>
+ffffffffc0202436:	cc660613          	addi	a2,a2,-826 # ffffffffc02060f8 <commands+0x748>
 ffffffffc020243a:	14b00593          	li	a1,331
 ffffffffc020243e:	00004517          	auipc	a0,0x4
-ffffffffc0202442:	0ca50513          	addi	a0,a0,202 # ffffffffc0206508 <default_pmm_manager+0x150>
+ffffffffc0202442:	1ba50513          	addi	a0,a0,442 # ffffffffc02065f8 <default_pmm_manager+0x150>
 ffffffffc0202446:	808fe0ef          	jal	ra,ffffffffc020044e <__panic>
 
 ffffffffc020244a <page_insert>:
@@ -4826,13 +4826,13 @@ ffffffffc020247c:	0017f713          	andi	a4,a5,1
 ffffffffc0202480:	ef29                	bnez	a4,ffffffffc02024da <page_insert+0x90>
     return &pages[PPN(pa) - nbase];
 ffffffffc0202482:	000a8797          	auipc	a5,0xa8
-ffffffffc0202486:	3a67b783          	ld	a5,934(a5) # ffffffffc02aa828 <pages>
+ffffffffc0202486:	33e7b783          	ld	a5,830(a5) # ffffffffc02aa7c0 <pages>
     struct Page *old_page = NULL;
 ffffffffc020248a:	4401                	li	s0,0
     if (old_page != page)
 ffffffffc020248c:	01240763          	beq	s0,s2,ffffffffc020249a <page_insert+0x50>
     page->ref += 1;
-ffffffffc0202490:	00092703          	lw	a4,0(s2) # ffffffffffe00000 <end+0x3fb5579c>
+ffffffffc0202490:	00092703          	lw	a4,0(s2) # ffffffffffe00000 <end+0x3fb55804>
 ffffffffc0202494:	2705                	addiw	a4,a4,1
 ffffffffc0202496:	00e92023          	sw	a4,0(s2)
     return page - pages + nbase;
@@ -4873,14 +4873,14 @@ ffffffffc02024da:	078a                	slli	a5,a5,0x2
 ffffffffc02024dc:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
 ffffffffc02024de:	000a8717          	auipc	a4,0xa8
-ffffffffc02024e2:	34273703          	ld	a4,834(a4) # ffffffffc02aa820 <npage>
+ffffffffc02024e2:	2da73703          	ld	a4,730(a4) # ffffffffc02aa7b8 <npage>
 ffffffffc02024e6:	08e7fc63          	bgeu	a5,a4,ffffffffc020257e <page_insert+0x134>
     return &pages[PPN(pa) - nbase];
 ffffffffc02024ea:	fff80437          	lui	s0,0xfff80
 ffffffffc02024ee:	943e                	add	s0,s0,a5
 ffffffffc02024f0:	041a                	slli	s0,s0,0x6
 ffffffffc02024f2:	000a8797          	auipc	a5,0xa8
-ffffffffc02024f6:	3367b783          	ld	a5,822(a5) # ffffffffc02aa828 <pages>
+ffffffffc02024f6:	2ce7b783          	ld	a5,718(a5) # ffffffffc02aa7c0 <pages>
 ffffffffc02024fa:	943e                	add	s0,s0,a5
 ffffffffc02024fc:	bf41                	j	ffffffffc020248c <page_insert+0x42>
     if (read_csr(sstatus) & SSTATUS_SIE)
@@ -4889,7 +4889,7 @@ ffffffffc0202502:	8b89                	andi	a5,a5,2
 ffffffffc0202504:	eb91                	bnez	a5,ffffffffc0202518 <page_insert+0xce>
         pmm_manager->free_pages(base, n);
 ffffffffc0202506:	000a8797          	auipc	a5,0xa8
-ffffffffc020250a:	32a7b783          	ld	a5,810(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc020250a:	2c27b783          	ld	a5,706(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc020250e:	739c                	ld	a5,32(a5)
 ffffffffc0202510:	4585                	li	a1,1
 ffffffffc0202512:	8522                	mv	a0,s0
@@ -4899,7 +4899,7 @@ ffffffffc0202516:	bf4d                	j	ffffffffc02024c8 <page_insert+0x7e>
         intr_disable();
 ffffffffc0202518:	c5cfe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
 ffffffffc020251c:	000a8797          	auipc	a5,0xa8
-ffffffffc0202520:	3147b783          	ld	a5,788(a5) # ffffffffc02aa830 <pmm_manager>
+ffffffffc0202520:	2ac7b783          	ld	a5,684(a5) # ffffffffc02aa7c8 <pmm_manager>
 ffffffffc0202524:	739c                	ld	a5,32(a5)
 ffffffffc0202526:	4585                	li	a1,1
 ffffffffc0202528:	8522                	mv	a0,s0
@@ -4922,17 +4922,17 @@ ffffffffc0202544:	078a                	slli	a5,a5,0x2
 ffffffffc0202546:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
 ffffffffc0202548:	000a8717          	auipc	a4,0xa8
-ffffffffc020254c:	2d873703          	ld	a4,728(a4) # ffffffffc02aa820 <npage>
+ffffffffc020254c:	27073703          	ld	a4,624(a4) # ffffffffc02aa7b8 <npage>
 ffffffffc0202550:	02e7f763          	bgeu	a5,a4,ffffffffc020257e <page_insert+0x134>
     return &pages[PPN(pa) - nbase];
 ffffffffc0202554:	fff80737          	lui	a4,0xfff80
 ffffffffc0202558:	97ba                	add	a5,a5,a4
 ffffffffc020255a:	000a8517          	auipc	a0,0xa8
-ffffffffc020255e:	2ce53503          	ld	a0,718(a0) # ffffffffc02aa828 <pages>
+ffffffffc020255e:	26653503          	ld	a0,614(a0) # ffffffffc02aa7c0 <pages>
 ffffffffc0202562:	079a                	slli	a5,a5,0x6
 ffffffffc0202564:	953e                	add	a0,a0,a5
             *pdep1 = 0;
-ffffffffc0202566:	00043023          	sd	zero,0(s0) # fffffffffff80000 <end+0x3fcd579c>
+ffffffffc0202566:	00043023          	sd	zero,0(s0) # fffffffffff80000 <end+0x3fcd5804>
     asm volatile("sfence.vma %0" : : "r"(la));
 ffffffffc020256a:	12098073          	sfence.vma	s3
             free_page(table);
@@ -4967,48 +4967,47 @@ ffffffffc020259e:	f06a                	sd	s10,32(sp)
 ffffffffc02025a0:	ec6e                	sd	s11,24(sp)
     assert(start % PGSIZE == 0 && end % PGSIZE == 0);
 ffffffffc02025a2:	17d2                	slli	a5,a5,0x34
-ffffffffc02025a4:	20079f63          	bnez	a5,ffffffffc02027c2 <copy_range+0x240>
+ffffffffc02025a4:	1e079763          	bnez	a5,ffffffffc0202792 <copy_range+0x210>
     assert(USER_ACCESS(start, end));
 ffffffffc02025a8:	002007b7          	lui	a5,0x200
 ffffffffc02025ac:	8432                	mv	s0,a2
-ffffffffc02025ae:	18f66863          	bltu	a2,a5,ffffffffc020273e <copy_range+0x1bc>
+ffffffffc02025ae:	16f66c63          	bltu	a2,a5,ffffffffc0202726 <copy_range+0x1a4>
 ffffffffc02025b2:	84b6                	mv	s1,a3
-ffffffffc02025b4:	18d67563          	bgeu	a2,a3,ffffffffc020273e <copy_range+0x1bc>
+ffffffffc02025b4:	16d67963          	bgeu	a2,a3,ffffffffc0202726 <copy_range+0x1a4>
 ffffffffc02025b8:	4785                	li	a5,1
 ffffffffc02025ba:	07fe                	slli	a5,a5,0x1f
-ffffffffc02025bc:	18d7e163          	bltu	a5,a3,ffffffffc020273e <copy_range+0x1bc>
+ffffffffc02025bc:	16d7e563          	bltu	a5,a3,ffffffffc0202726 <copy_range+0x1a4>
     return KADDR(page2pa(page));
 ffffffffc02025c0:	5c7d                	li	s8,-1
 ffffffffc02025c2:	00cc5793          	srli	a5,s8,0xc
-ffffffffc02025c6:	8a2a                	mv	s4,a0
+ffffffffc02025c6:	8baa                	mv	s7,a0
 ffffffffc02025c8:	892e                	mv	s2,a1
-ffffffffc02025ca:	8bba                	mv	s7,a4
+ffffffffc02025ca:	8b3a                	mv	s6,a4
         start += PGSIZE;
 ffffffffc02025cc:	6985                	lui	s3,0x1
     if (PPN(pa) >= npage)
-ffffffffc02025ce:	000a8b17          	auipc	s6,0xa8
-ffffffffc02025d2:	252b0b13          	addi	s6,s6,594 # ffffffffc02aa820 <npage>
+ffffffffc02025ce:	000a8a97          	auipc	s5,0xa8
+ffffffffc02025d2:	1eaa8a93          	addi	s5,s5,490 # ffffffffc02aa7b8 <npage>
     return &pages[PPN(pa) - nbase];
-ffffffffc02025d6:	000a8a97          	auipc	s5,0xa8
-ffffffffc02025da:	252a8a93          	addi	s5,s5,594 # ffffffffc02aa828 <pages>
+ffffffffc02025d6:	000a8a17          	auipc	s4,0xa8
+ffffffffc02025da:	1eaa0a13          	addi	s4,s4,490 # ffffffffc02aa7c0 <pages>
 ffffffffc02025de:	fff80cb7          	lui	s9,0xfff80
     return KADDR(page2pa(page));
 ffffffffc02025e2:	e03e                	sd	a5,0(sp)
         page = pmm_manager->alloc_pages(n);
 ffffffffc02025e4:	000a8d17          	auipc	s10,0xa8
-ffffffffc02025e8:	24cd0d13          	addi	s10,s10,588 # ffffffffc02aa830 <pmm_manager>
-        pte_t *ptep = get_pte(from, start, 0), *nptep;
+ffffffffc02025e8:	1e4d0d13          	addi	s10,s10,484 # ffffffffc02aa7c8 <pmm_manager>
+        pte_t *ptep = get_pte(from, start, 0);
 ffffffffc02025ec:	4601                	li	a2,0
 ffffffffc02025ee:	85a2                	mv	a1,s0
 ffffffffc02025f0:	854a                	mv	a0,s2
 ffffffffc02025f2:	805ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
-ffffffffc02025f6:	8c2a                	mv	s8,a0
         if (ptep == NULL)
-ffffffffc02025f8:	c935                	beqz	a0,ffffffffc020266c <copy_range+0xea>
+ffffffffc02025f6:	c125                	beqz	a0,ffffffffc0202656 <copy_range+0xd4>
         if (*ptep & PTE_V)
-ffffffffc02025fa:	6118                	ld	a4,0(a0)
-ffffffffc02025fc:	8b05                	andi	a4,a4,1
-ffffffffc02025fe:	e705                	bnez	a4,ffffffffc0202626 <copy_range+0xa4>
+ffffffffc02025f8:	6114                	ld	a3,0(a0)
+ffffffffc02025fa:	0016f793          	andi	a5,a3,1
+ffffffffc02025fe:	e785                	bnez	a5,ffffffffc0202626 <copy_range+0xa4>
         start += PGSIZE;
 ffffffffc0202600:	944e                	add	s0,s0,s3
     } while (start != 0 && start < end);
@@ -5031,6213 +5030,6335 @@ ffffffffc020261e:	7d02                	ld	s10,32(sp)
 ffffffffc0202620:	6de2                	ld	s11,24(sp)
 ffffffffc0202622:	6109                	addi	sp,sp,128
 ffffffffc0202624:	8082                	ret
-            if ((nptep = get_pte(to, start, 1)) == NULL)
-ffffffffc0202626:	4605                	li	a2,1
-ffffffffc0202628:	85a2                	mv	a1,s0
-ffffffffc020262a:	8552                	mv	a0,s4
-ffffffffc020262c:	fcaff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
-ffffffffc0202630:	cd05                	beqz	a0,ffffffffc0202668 <copy_range+0xe6>
-            uint32_t perm = (*ptep & PTE_USER);
-ffffffffc0202632:	000c3783          	ld	a5,0(s8)
-    if (!(pte & PTE_V))
-ffffffffc0202636:	0017f713          	andi	a4,a5,1
-ffffffffc020263a:	01f7fc13          	andi	s8,a5,31
-ffffffffc020263e:	16070663          	beqz	a4,ffffffffc02027aa <copy_range+0x228>
     if (PPN(pa) >= npage)
-ffffffffc0202642:	000b3703          	ld	a4,0(s6)
+ffffffffc0202626:	000ab703          	ld	a4,0(s5)
     return pa2page(PTE_ADDR(pte));
-ffffffffc0202646:	078a                	slli	a5,a5,0x2
-ffffffffc0202648:	83b1                	srli	a5,a5,0xc
+ffffffffc020262a:	00269793          	slli	a5,a3,0x2
+ffffffffc020262e:	83b1                	srli	a5,a5,0xc
+            uint32_t perm = (*ptep & PTE_USER);
+ffffffffc0202630:	01f6fc13          	andi	s8,a3,31
     if (PPN(pa) >= npage)
-ffffffffc020264a:	14e7f463          	bgeu	a5,a4,ffffffffc0202792 <copy_range+0x210>
+ffffffffc0202634:	14e7f363          	bgeu	a5,a4,ffffffffc020277a <copy_range+0x1f8>
     return &pages[PPN(pa) - nbase];
-ffffffffc020264e:	000ab583          	ld	a1,0(s5)
-ffffffffc0202652:	97e6                	add	a5,a5,s9
-ffffffffc0202654:	079a                	slli	a5,a5,0x6
-ffffffffc0202656:	95be                	add	a1,a1,a5
+ffffffffc0202638:	000a3583          	ld	a1,0(s4)
+ffffffffc020263c:	97e6                	add	a5,a5,s9
+ffffffffc020263e:	079a                	slli	a5,a5,0x6
+ffffffffc0202640:	95be                	add	a1,a1,a5
             if (share)
-ffffffffc0202658:	020b8463          	beqz	s7,ffffffffc0202680 <copy_range+0xfe>
+ffffffffc0202642:	020b0463          	beqz	s6,ffffffffc020266a <copy_range+0xe8>
                 if (page_insert(to, page, start, perm) != 0)
-ffffffffc020265c:	86e2                	mv	a3,s8
-ffffffffc020265e:	8622                	mv	a2,s0
-ffffffffc0202660:	8552                	mv	a0,s4
-ffffffffc0202662:	de9ff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0202666:	dd49                	beqz	a0,ffffffffc0202600 <copy_range+0x7e>
+ffffffffc0202646:	86e2                	mv	a3,s8
+ffffffffc0202648:	8622                	mv	a2,s0
+ffffffffc020264a:	855e                	mv	a0,s7
+ffffffffc020264c:	dffff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0202650:	d945                	beqz	a0,ffffffffc0202600 <copy_range+0x7e>
                     return -E_NO_MEM;
-ffffffffc0202668:	5571                	li	a0,-4
-ffffffffc020266a:	bf79                	j	ffffffffc0202608 <copy_range+0x86>
+ffffffffc0202652:	5571                	li	a0,-4
+ffffffffc0202654:	bf55                	j	ffffffffc0202608 <copy_range+0x86>
             start = ROUNDDOWN(start + PTSIZE, PTSIZE);
-ffffffffc020266c:	00200637          	lui	a2,0x200
-ffffffffc0202670:	9432                	add	s0,s0,a2
-ffffffffc0202672:	ffe00637          	lui	a2,0xffe00
-ffffffffc0202676:	8c71                	and	s0,s0,a2
+ffffffffc0202656:	00200637          	lui	a2,0x200
+ffffffffc020265a:	9432                	add	s0,s0,a2
+ffffffffc020265c:	ffe00637          	lui	a2,0xffe00
+ffffffffc0202660:	8c71                	and	s0,s0,a2
     } while (start != 0 && start < end);
-ffffffffc0202678:	d459                	beqz	s0,ffffffffc0202606 <copy_range+0x84>
-ffffffffc020267a:	f69469e3          	bltu	s0,s1,ffffffffc02025ec <copy_range+0x6a>
-ffffffffc020267e:	b761                	j	ffffffffc0202606 <copy_range+0x84>
+ffffffffc0202662:	d055                	beqz	s0,ffffffffc0202606 <copy_range+0x84>
+ffffffffc0202664:	f89464e3          	bltu	s0,s1,ffffffffc02025ec <copy_range+0x6a>
+ffffffffc0202668:	bf79                	j	ffffffffc0202606 <copy_range+0x84>
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0202680:	10002773          	csrr	a4,sstatus
-ffffffffc0202684:	8b09                	andi	a4,a4,2
-ffffffffc0202686:	e42e                	sd	a1,8(sp)
-ffffffffc0202688:	e359                	bnez	a4,ffffffffc020270e <copy_range+0x18c>
+ffffffffc020266a:	10002773          	csrr	a4,sstatus
+ffffffffc020266e:	8b09                	andi	a4,a4,2
+ffffffffc0202670:	e42e                	sd	a1,8(sp)
+ffffffffc0202672:	e351                	bnez	a4,ffffffffc02026f6 <copy_range+0x174>
         page = pmm_manager->alloc_pages(n);
-ffffffffc020268a:	000d3783          	ld	a5,0(s10)
-ffffffffc020268e:	4505                	li	a0,1
-ffffffffc0202690:	6f9c                	ld	a5,24(a5)
-ffffffffc0202692:	9782                	jalr	a5
-ffffffffc0202694:	65a2                	ld	a1,8(sp)
-ffffffffc0202696:	8daa                	mv	s11,a0
+ffffffffc0202674:	000d3783          	ld	a5,0(s10)
+ffffffffc0202678:	4505                	li	a0,1
+ffffffffc020267a:	6f9c                	ld	a5,24(a5)
+ffffffffc020267c:	9782                	jalr	a5
+ffffffffc020267e:	65a2                	ld	a1,8(sp)
+ffffffffc0202680:	8daa                	mv	s11,a0
                 if ((npage = alloc_page()) == NULL)
-ffffffffc0202698:	fc0d88e3          	beqz	s11,ffffffffc0202668 <copy_range+0xe6>
+ffffffffc0202682:	fc0d88e3          	beqz	s11,ffffffffc0202652 <copy_range+0xd0>
     return page - pages + nbase;
-ffffffffc020269c:	000ab783          	ld	a5,0(s5)
+ffffffffc0202686:	000a3783          	ld	a5,0(s4)
     return KADDR(page2pa(page));
-ffffffffc02026a0:	6682                	ld	a3,0(sp)
+ffffffffc020268a:	6682                	ld	a3,0(sp)
     return page - pages + nbase;
-ffffffffc02026a2:	00080537          	lui	a0,0x80
-ffffffffc02026a6:	40fd8733          	sub	a4,s11,a5
-ffffffffc02026aa:	8719                	srai	a4,a4,0x6
+ffffffffc020268c:	00080537          	lui	a0,0x80
+ffffffffc0202690:	40fd8733          	sub	a4,s11,a5
+ffffffffc0202694:	8719                	srai	a4,a4,0x6
     return KADDR(page2pa(page));
-ffffffffc02026ac:	000b3603          	ld	a2,0(s6)
+ffffffffc0202696:	000ab603          	ld	a2,0(s5)
     return page - pages + nbase;
-ffffffffc02026b0:	972a                	add	a4,a4,a0
+ffffffffc020269a:	972a                	add	a4,a4,a0
     return KADDR(page2pa(page));
-ffffffffc02026b2:	00d778b3          	and	a7,a4,a3
+ffffffffc020269c:	00d778b3          	and	a7,a4,a3
     return page2ppn(page) << PGSHIFT;
-ffffffffc02026b6:	0732                	slli	a4,a4,0xc
+ffffffffc02026a0:	0732                	slli	a4,a4,0xc
     return KADDR(page2pa(page));
-ffffffffc02026b8:	0cc8f063          	bgeu	a7,a2,ffffffffc0202778 <copy_range+0x1f6>
-ffffffffc02026bc:	000a8697          	auipc	a3,0xa8
-ffffffffc02026c0:	18468693          	addi	a3,a3,388 # ffffffffc02aa840 <va_pa_offset>
+ffffffffc02026a2:	0ac8ff63          	bgeu	a7,a2,ffffffffc0202760 <copy_range+0x1de>
+ffffffffc02026a6:	000a8697          	auipc	a3,0xa8
+ffffffffc02026aa:	13268693          	addi	a3,a3,306 # ffffffffc02aa7d8 <va_pa_offset>
     return page - pages + nbase;
-ffffffffc02026c4:	40f587b3          	sub	a5,a1,a5
+ffffffffc02026ae:	40f587b3          	sub	a5,a1,a5
     return KADDR(page2pa(page));
-ffffffffc02026c8:	628c                	ld	a1,0(a3)
-ffffffffc02026ca:	6682                	ld	a3,0(sp)
+ffffffffc02026b2:	628c                	ld	a1,0(a3)
+ffffffffc02026b4:	6682                	ld	a3,0(sp)
     return page - pages + nbase;
-ffffffffc02026cc:	8799                	srai	a5,a5,0x6
-ffffffffc02026ce:	97aa                	add	a5,a5,a0
+ffffffffc02026b6:	8799                	srai	a5,a5,0x6
+ffffffffc02026b8:	97aa                	add	a5,a5,a0
     return KADDR(page2pa(page));
-ffffffffc02026d0:	00d7f8b3          	and	a7,a5,a3
-ffffffffc02026d4:	00b70533          	add	a0,a4,a1
+ffffffffc02026ba:	00d7f8b3          	and	a7,a5,a3
+ffffffffc02026be:	00b70533          	add	a0,a4,a1
     return page2ppn(page) << PGSHIFT;
-ffffffffc02026d8:	07b2                	slli	a5,a5,0xc
+ffffffffc02026c2:	07b2                	slli	a5,a5,0xc
     return KADDR(page2pa(page));
-ffffffffc02026da:	08c8f263          	bgeu	a7,a2,ffffffffc020275e <copy_range+0x1dc>
+ffffffffc02026c4:	08c8f163          	bgeu	a7,a2,ffffffffc0202746 <copy_range+0x1c4>
                 memcpy(page2kva(npage), page2kva(page), PGSIZE);
-ffffffffc02026de:	6605                	lui	a2,0x1
-ffffffffc02026e0:	95be                	add	a1,a1,a5
-ffffffffc02026e2:	75f020ef          	jal	ra,ffffffffc0205640 <memcpy>
+ffffffffc02026c8:	6605                	lui	a2,0x1
+ffffffffc02026ca:	95be                	add	a1,a1,a5
+ffffffffc02026cc:	060030ef          	jal	ra,ffffffffc020572c <memcpy>
                 if (page_insert(to, npage, start, perm) != 0)
-ffffffffc02026e6:	86e2                	mv	a3,s8
-ffffffffc02026e8:	8622                	mv	a2,s0
-ffffffffc02026ea:	85ee                	mv	a1,s11
-ffffffffc02026ec:	8552                	mv	a0,s4
-ffffffffc02026ee:	d5dff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc02026f2:	f00507e3          	beqz	a0,ffffffffc0202600 <copy_range+0x7e>
-ffffffffc02026f6:	100027f3          	csrr	a5,sstatus
-ffffffffc02026fa:	8b89                	andi	a5,a5,2
-ffffffffc02026fc:	e78d                	bnez	a5,ffffffffc0202726 <copy_range+0x1a4>
+ffffffffc02026d0:	86e2                	mv	a3,s8
+ffffffffc02026d2:	8622                	mv	a2,s0
+ffffffffc02026d4:	85ee                	mv	a1,s11
+ffffffffc02026d6:	855e                	mv	a0,s7
+ffffffffc02026d8:	d73ff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc02026dc:	d115                	beqz	a0,ffffffffc0202600 <copy_range+0x7e>
+ffffffffc02026de:	100027f3          	csrr	a5,sstatus
+ffffffffc02026e2:	8b89                	andi	a5,a5,2
+ffffffffc02026e4:	e78d                	bnez	a5,ffffffffc020270e <copy_range+0x18c>
         pmm_manager->free_pages(base, n);
-ffffffffc02026fe:	000d3783          	ld	a5,0(s10)
-ffffffffc0202702:	856e                	mv	a0,s11
-ffffffffc0202704:	4585                	li	a1,1
-ffffffffc0202706:	739c                	ld	a5,32(a5)
-ffffffffc0202708:	9782                	jalr	a5
+ffffffffc02026e6:	000d3783          	ld	a5,0(s10)
+ffffffffc02026ea:	856e                	mv	a0,s11
+ffffffffc02026ec:	4585                	li	a1,1
+ffffffffc02026ee:	739c                	ld	a5,32(a5)
+ffffffffc02026f0:	9782                	jalr	a5
                     return -E_NO_MEM;
-ffffffffc020270a:	5571                	li	a0,-4
-ffffffffc020270c:	bdf5                	j	ffffffffc0202608 <copy_range+0x86>
+ffffffffc02026f2:	5571                	li	a0,-4
+ffffffffc02026f4:	bf11                	j	ffffffffc0202608 <copy_range+0x86>
+        intr_disable();
+ffffffffc02026f6:	a7efe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+        page = pmm_manager->alloc_pages(n);
+ffffffffc02026fa:	000d3783          	ld	a5,0(s10)
+ffffffffc02026fe:	4505                	li	a0,1
+ffffffffc0202700:	6f9c                	ld	a5,24(a5)
+ffffffffc0202702:	9782                	jalr	a5
+ffffffffc0202704:	8daa                	mv	s11,a0
+        intr_enable();
+ffffffffc0202706:	a68fe0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc020270a:	65a2                	ld	a1,8(sp)
+ffffffffc020270c:	bf9d                	j	ffffffffc0202682 <copy_range+0x100>
         intr_disable();
 ffffffffc020270e:	a66fe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-        page = pmm_manager->alloc_pages(n);
+        pmm_manager->free_pages(base, n);
 ffffffffc0202712:	000d3783          	ld	a5,0(s10)
-ffffffffc0202716:	4505                	li	a0,1
-ffffffffc0202718:	6f9c                	ld	a5,24(a5)
-ffffffffc020271a:	9782                	jalr	a5
-ffffffffc020271c:	8daa                	mv	s11,a0
+ffffffffc0202716:	856e                	mv	a0,s11
+ffffffffc0202718:	4585                	li	a1,1
+ffffffffc020271a:	739c                	ld	a5,32(a5)
+ffffffffc020271c:	9782                	jalr	a5
         intr_enable();
 ffffffffc020271e:	a50fe0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202722:	65a2                	ld	a1,8(sp)
-ffffffffc0202724:	bf95                	j	ffffffffc0202698 <copy_range+0x116>
-        intr_disable();
-ffffffffc0202726:	a4efe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-        pmm_manager->free_pages(base, n);
-ffffffffc020272a:	000d3783          	ld	a5,0(s10)
-ffffffffc020272e:	856e                	mv	a0,s11
-ffffffffc0202730:	4585                	li	a1,1
-ffffffffc0202732:	739c                	ld	a5,32(a5)
-ffffffffc0202734:	9782                	jalr	a5
-        intr_enable();
-ffffffffc0202736:	a38fe0ef          	jal	ra,ffffffffc020096e <intr_enable>
                     return -E_NO_MEM;
-ffffffffc020273a:	5571                	li	a0,-4
-ffffffffc020273c:	b5f1                	j	ffffffffc0202608 <copy_range+0x86>
+ffffffffc0202722:	5571                	li	a0,-4
+ffffffffc0202724:	b5d5                	j	ffffffffc0202608 <copy_range+0x86>
     assert(USER_ACCESS(start, end));
-ffffffffc020273e:	00004697          	auipc	a3,0x4
-ffffffffc0202742:	e0a68693          	addi	a3,a3,-502 # ffffffffc0206548 <default_pmm_manager+0x190>
-ffffffffc0202746:	00004617          	auipc	a2,0x4
-ffffffffc020274a:	8c260613          	addi	a2,a2,-1854 # ffffffffc0206008 <commands+0x748>
-ffffffffc020274e:	18c00593          	li	a1,396
-ffffffffc0202752:	00004517          	auipc	a0,0x4
-ffffffffc0202756:	db650513          	addi	a0,a0,-586 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020275a:	cf5fd0ef          	jal	ra,ffffffffc020044e <__panic>
-ffffffffc020275e:	86be                	mv	a3,a5
-ffffffffc0202760:	00004617          	auipc	a2,0x4
-ffffffffc0202764:	c9060613          	addi	a2,a2,-880 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc0202768:	07100593          	li	a1,113
-ffffffffc020276c:	00004517          	auipc	a0,0x4
-ffffffffc0202770:	cac50513          	addi	a0,a0,-852 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc0202774:	cdbfd0ef          	jal	ra,ffffffffc020044e <__panic>
-ffffffffc0202778:	86ba                	mv	a3,a4
-ffffffffc020277a:	00004617          	auipc	a2,0x4
-ffffffffc020277e:	c7660613          	addi	a2,a2,-906 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc0202782:	07100593          	li	a1,113
-ffffffffc0202786:	00004517          	auipc	a0,0x4
-ffffffffc020278a:	c9250513          	addi	a0,a0,-878 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc020278e:	cc1fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0202726:	00004697          	auipc	a3,0x4
+ffffffffc020272a:	f1268693          	addi	a3,a3,-238 # ffffffffc0206638 <default_pmm_manager+0x190>
+ffffffffc020272e:	00004617          	auipc	a2,0x4
+ffffffffc0202732:	9ca60613          	addi	a2,a2,-1590 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0202736:	18c00593          	li	a1,396
+ffffffffc020273a:	00004517          	auipc	a0,0x4
+ffffffffc020273e:	ebe50513          	addi	a0,a0,-322 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0202742:	d0dfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0202746:	86be                	mv	a3,a5
+ffffffffc0202748:	00004617          	auipc	a2,0x4
+ffffffffc020274c:	d9860613          	addi	a2,a2,-616 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0202750:	07100593          	li	a1,113
+ffffffffc0202754:	00004517          	auipc	a0,0x4
+ffffffffc0202758:	db450513          	addi	a0,a0,-588 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc020275c:	cf3fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0202760:	86ba                	mv	a3,a4
+ffffffffc0202762:	00004617          	auipc	a2,0x4
+ffffffffc0202766:	d7e60613          	addi	a2,a2,-642 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc020276a:	07100593          	li	a1,113
+ffffffffc020276e:	00004517          	auipc	a0,0x4
+ffffffffc0202772:	d9a50513          	addi	a0,a0,-614 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0202776:	cd9fd0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("pa2page called with invalid pa");
-ffffffffc0202792:	00004617          	auipc	a2,0x4
-ffffffffc0202796:	d2e60613          	addi	a2,a2,-722 # ffffffffc02064c0 <default_pmm_manager+0x108>
-ffffffffc020279a:	06900593          	li	a1,105
-ffffffffc020279e:	00004517          	auipc	a0,0x4
-ffffffffc02027a2:	c7a50513          	addi	a0,a0,-902 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc02027a6:	ca9fd0ef          	jal	ra,ffffffffc020044e <__panic>
-        panic("pte2page called with invalid pte");
-ffffffffc02027aa:	00004617          	auipc	a2,0x4
-ffffffffc02027ae:	d3660613          	addi	a2,a2,-714 # ffffffffc02064e0 <default_pmm_manager+0x128>
-ffffffffc02027b2:	07f00593          	li	a1,127
-ffffffffc02027b6:	00004517          	auipc	a0,0x4
-ffffffffc02027ba:	c6250513          	addi	a0,a0,-926 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc02027be:	c91fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020277a:	00004617          	auipc	a2,0x4
+ffffffffc020277e:	e3660613          	addi	a2,a2,-458 # ffffffffc02065b0 <default_pmm_manager+0x108>
+ffffffffc0202782:	06900593          	li	a1,105
+ffffffffc0202786:	00004517          	auipc	a0,0x4
+ffffffffc020278a:	d8250513          	addi	a0,a0,-638 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc020278e:	cc1fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(start % PGSIZE == 0 && end % PGSIZE == 0);
-ffffffffc02027c2:	00004697          	auipc	a3,0x4
-ffffffffc02027c6:	d5668693          	addi	a3,a3,-682 # ffffffffc0206518 <default_pmm_manager+0x160>
-ffffffffc02027ca:	00004617          	auipc	a2,0x4
-ffffffffc02027ce:	83e60613          	addi	a2,a2,-1986 # ffffffffc0206008 <commands+0x748>
-ffffffffc02027d2:	18b00593          	li	a1,395
-ffffffffc02027d6:	00004517          	auipc	a0,0x4
-ffffffffc02027da:	d3250513          	addi	a0,a0,-718 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02027de:	c71fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0202792:	00004697          	auipc	a3,0x4
+ffffffffc0202796:	e7668693          	addi	a3,a3,-394 # ffffffffc0206608 <default_pmm_manager+0x160>
+ffffffffc020279a:	00004617          	auipc	a2,0x4
+ffffffffc020279e:	95e60613          	addi	a2,a2,-1698 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02027a2:	18b00593          	li	a1,395
+ffffffffc02027a6:	00004517          	auipc	a0,0x4
+ffffffffc02027aa:	e5250513          	addi	a0,a0,-430 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02027ae:	ca1fd0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc02027e2 <page_remove>:
+ffffffffc02027b2 <page_remove>:
 {
-ffffffffc02027e2:	1101                	addi	sp,sp,-32
+ffffffffc02027b2:	1101                	addi	sp,sp,-32
     pte_t *ptep = get_pte(pgdir, la, 0);
-ffffffffc02027e4:	4601                	li	a2,0
+ffffffffc02027b4:	4601                	li	a2,0
 {
-ffffffffc02027e6:	e426                	sd	s1,8(sp)
-ffffffffc02027e8:	ec06                	sd	ra,24(sp)
-ffffffffc02027ea:	e822                	sd	s0,16(sp)
-ffffffffc02027ec:	84ae                	mv	s1,a1
+ffffffffc02027b6:	e426                	sd	s1,8(sp)
+ffffffffc02027b8:	ec06                	sd	ra,24(sp)
+ffffffffc02027ba:	e822                	sd	s0,16(sp)
+ffffffffc02027bc:	84ae                	mv	s1,a1
     pte_t *ptep = get_pte(pgdir, la, 0);
-ffffffffc02027ee:	e08ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
+ffffffffc02027be:	e38ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
     if (ptep == NULL || !(*ptep & PTE_V))
-ffffffffc02027f2:	c509                	beqz	a0,ffffffffc02027fc <page_remove+0x1a>
-ffffffffc02027f4:	611c                	ld	a5,0(a0)
-ffffffffc02027f6:	0017f713          	andi	a4,a5,1
-ffffffffc02027fa:	e711                	bnez	a4,ffffffffc0202806 <page_remove+0x24>
+ffffffffc02027c2:	c509                	beqz	a0,ffffffffc02027cc <page_remove+0x1a>
+ffffffffc02027c4:	611c                	ld	a5,0(a0)
+ffffffffc02027c6:	0017f713          	andi	a4,a5,1
+ffffffffc02027ca:	e711                	bnez	a4,ffffffffc02027d6 <page_remove+0x24>
 }
-ffffffffc02027fc:	60e2                	ld	ra,24(sp)
-ffffffffc02027fe:	6442                	ld	s0,16(sp)
-ffffffffc0202800:	64a2                	ld	s1,8(sp)
-ffffffffc0202802:	6105                	addi	sp,sp,32
-ffffffffc0202804:	8082                	ret
+ffffffffc02027cc:	60e2                	ld	ra,24(sp)
+ffffffffc02027ce:	6442                	ld	s0,16(sp)
+ffffffffc02027d0:	64a2                	ld	s1,8(sp)
+ffffffffc02027d2:	6105                	addi	sp,sp,32
+ffffffffc02027d4:	8082                	ret
     return pa2page(PTE_ADDR(pte));
-ffffffffc0202806:	078a                	slli	a5,a5,0x2
-ffffffffc0202808:	83b1                	srli	a5,a5,0xc
+ffffffffc02027d6:	078a                	slli	a5,a5,0x2
+ffffffffc02027d8:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
-ffffffffc020280a:	000a8717          	auipc	a4,0xa8
-ffffffffc020280e:	01673703          	ld	a4,22(a4) # ffffffffc02aa820 <npage>
-ffffffffc0202812:	06e7f463          	bgeu	a5,a4,ffffffffc020287a <page_remove+0x98>
+ffffffffc02027da:	000a8717          	auipc	a4,0xa8
+ffffffffc02027de:	fde73703          	ld	a4,-34(a4) # ffffffffc02aa7b8 <npage>
+ffffffffc02027e2:	06e7f463          	bgeu	a5,a4,ffffffffc020284a <page_remove+0x98>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202816:	fff80737          	lui	a4,0xfff80
-ffffffffc020281a:	97ba                	add	a5,a5,a4
-ffffffffc020281c:	000a8417          	auipc	s0,0xa8
-ffffffffc0202820:	00c43403          	ld	s0,12(s0) # ffffffffc02aa828 <pages>
-ffffffffc0202824:	079a                	slli	a5,a5,0x6
-ffffffffc0202826:	943e                	add	s0,s0,a5
+ffffffffc02027e6:	fff80737          	lui	a4,0xfff80
+ffffffffc02027ea:	97ba                	add	a5,a5,a4
+ffffffffc02027ec:	000a8417          	auipc	s0,0xa8
+ffffffffc02027f0:	fd443403          	ld	s0,-44(s0) # ffffffffc02aa7c0 <pages>
+ffffffffc02027f4:	079a                	slli	a5,a5,0x6
+ffffffffc02027f6:	943e                	add	s0,s0,a5
     *ptep = 0;
-ffffffffc0202828:	00053023          	sd	zero,0(a0)
+ffffffffc02027f8:	00053023          	sd	zero,0(a0)
     asm volatile("sfence.vma %0" : : "r"(la));
-ffffffffc020282c:	12048073          	sfence.vma	s1
+ffffffffc02027fc:	12048073          	sfence.vma	s1
     page->ref -= 1;
-ffffffffc0202830:	401c                	lw	a5,0(s0)
-ffffffffc0202832:	fff7871b          	addiw	a4,a5,-1
-ffffffffc0202836:	c018                	sw	a4,0(s0)
+ffffffffc0202800:	401c                	lw	a5,0(s0)
+ffffffffc0202802:	fff7871b          	addiw	a4,a5,-1
+ffffffffc0202806:	c018                	sw	a4,0(s0)
     if (page_ref_dec(page) == 0)
-ffffffffc0202838:	f371                	bnez	a4,ffffffffc02027fc <page_remove+0x1a>
+ffffffffc0202808:	f371                	bnez	a4,ffffffffc02027cc <page_remove+0x1a>
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020283a:	100027f3          	csrr	a5,sstatus
-ffffffffc020283e:	8b89                	andi	a5,a5,2
-ffffffffc0202840:	ef89                	bnez	a5,ffffffffc020285a <page_remove+0x78>
+ffffffffc020280a:	100027f3          	csrr	a5,sstatus
+ffffffffc020280e:	8b89                	andi	a5,a5,2
+ffffffffc0202810:	ef89                	bnez	a5,ffffffffc020282a <page_remove+0x78>
         pmm_manager->free_pages(base, n);
-ffffffffc0202842:	000a8797          	auipc	a5,0xa8
-ffffffffc0202846:	fee7b783          	ld	a5,-18(a5) # ffffffffc02aa830 <pmm_manager>
-ffffffffc020284a:	8522                	mv	a0,s0
+ffffffffc0202812:	000a8797          	auipc	a5,0xa8
+ffffffffc0202816:	fb67b783          	ld	a5,-74(a5) # ffffffffc02aa7c8 <pmm_manager>
+ffffffffc020281a:	8522                	mv	a0,s0
 }
-ffffffffc020284c:	6442                	ld	s0,16(sp)
-ffffffffc020284e:	60e2                	ld	ra,24(sp)
-ffffffffc0202850:	64a2                	ld	s1,8(sp)
+ffffffffc020281c:	6442                	ld	s0,16(sp)
+ffffffffc020281e:	60e2                	ld	ra,24(sp)
+ffffffffc0202820:	64a2                	ld	s1,8(sp)
         pmm_manager->free_pages(base, n);
-ffffffffc0202852:	739c                	ld	a5,32(a5)
-ffffffffc0202854:	4585                	li	a1,1
+ffffffffc0202822:	739c                	ld	a5,32(a5)
+ffffffffc0202824:	4585                	li	a1,1
 }
-ffffffffc0202856:	6105                	addi	sp,sp,32
+ffffffffc0202826:	6105                	addi	sp,sp,32
         pmm_manager->free_pages(base, n);
-ffffffffc0202858:	8782                	jr	a5
+ffffffffc0202828:	8782                	jr	a5
         intr_disable();
-ffffffffc020285a:	91afe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-ffffffffc020285e:	000a8797          	auipc	a5,0xa8
-ffffffffc0202862:	fd27b783          	ld	a5,-46(a5) # ffffffffc02aa830 <pmm_manager>
-ffffffffc0202866:	739c                	ld	a5,32(a5)
-ffffffffc0202868:	8522                	mv	a0,s0
-ffffffffc020286a:	4585                	li	a1,1
-ffffffffc020286c:	9782                	jalr	a5
+ffffffffc020282a:	94afe0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc020282e:	000a8797          	auipc	a5,0xa8
+ffffffffc0202832:	f9a7b783          	ld	a5,-102(a5) # ffffffffc02aa7c8 <pmm_manager>
+ffffffffc0202836:	739c                	ld	a5,32(a5)
+ffffffffc0202838:	8522                	mv	a0,s0
+ffffffffc020283a:	4585                	li	a1,1
+ffffffffc020283c:	9782                	jalr	a5
 }
-ffffffffc020286e:	6442                	ld	s0,16(sp)
-ffffffffc0202870:	60e2                	ld	ra,24(sp)
-ffffffffc0202872:	64a2                	ld	s1,8(sp)
-ffffffffc0202874:	6105                	addi	sp,sp,32
+ffffffffc020283e:	6442                	ld	s0,16(sp)
+ffffffffc0202840:	60e2                	ld	ra,24(sp)
+ffffffffc0202842:	64a2                	ld	s1,8(sp)
+ffffffffc0202844:	6105                	addi	sp,sp,32
         intr_enable();
-ffffffffc0202876:	8f8fe06f          	j	ffffffffc020096e <intr_enable>
-ffffffffc020287a:	c8cff0ef          	jal	ra,ffffffffc0201d06 <pa2page.part.0>
+ffffffffc0202846:	928fe06f          	j	ffffffffc020096e <intr_enable>
+ffffffffc020284a:	cbcff0ef          	jal	ra,ffffffffc0201d06 <pa2page.part.0>
 
-ffffffffc020287e <pmm_init>:
+ffffffffc020284e <pmm_init>:
     pmm_manager = &default_pmm_manager;
-ffffffffc020287e:	00004797          	auipc	a5,0x4
-ffffffffc0202882:	b3a78793          	addi	a5,a5,-1222 # ffffffffc02063b8 <default_pmm_manager>
+ffffffffc020284e:	00004797          	auipc	a5,0x4
+ffffffffc0202852:	c5a78793          	addi	a5,a5,-934 # ffffffffc02064a8 <default_pmm_manager>
     cprintf("memory management: %s\n", pmm_manager->name);
-ffffffffc0202886:	638c                	ld	a1,0(a5)
+ffffffffc0202856:	638c                	ld	a1,0(a5)
 {
-ffffffffc0202888:	7159                	addi	sp,sp,-112
-ffffffffc020288a:	f85a                	sd	s6,48(sp)
+ffffffffc0202858:	7159                	addi	sp,sp,-112
+ffffffffc020285a:	f85a                	sd	s6,48(sp)
     cprintf("memory management: %s\n", pmm_manager->name);
-ffffffffc020288c:	00004517          	auipc	a0,0x4
-ffffffffc0202890:	cd450513          	addi	a0,a0,-812 # ffffffffc0206560 <default_pmm_manager+0x1a8>
+ffffffffc020285c:	00004517          	auipc	a0,0x4
+ffffffffc0202860:	df450513          	addi	a0,a0,-524 # ffffffffc0206650 <default_pmm_manager+0x1a8>
     pmm_manager = &default_pmm_manager;
-ffffffffc0202894:	000a8b17          	auipc	s6,0xa8
-ffffffffc0202898:	f9cb0b13          	addi	s6,s6,-100 # ffffffffc02aa830 <pmm_manager>
+ffffffffc0202864:	000a8b17          	auipc	s6,0xa8
+ffffffffc0202868:	f64b0b13          	addi	s6,s6,-156 # ffffffffc02aa7c8 <pmm_manager>
 {
-ffffffffc020289c:	f486                	sd	ra,104(sp)
-ffffffffc020289e:	fc56                	sd	s5,56(sp)
-ffffffffc02028a0:	f0a2                	sd	s0,96(sp)
-ffffffffc02028a2:	eca6                	sd	s1,88(sp)
-ffffffffc02028a4:	e8ca                	sd	s2,80(sp)
-ffffffffc02028a6:	e4ce                	sd	s3,72(sp)
-ffffffffc02028a8:	e0d2                	sd	s4,64(sp)
-ffffffffc02028aa:	f45e                	sd	s7,40(sp)
-ffffffffc02028ac:	f062                	sd	s8,32(sp)
-ffffffffc02028ae:	ec66                	sd	s9,24(sp)
+ffffffffc020286c:	f486                	sd	ra,104(sp)
+ffffffffc020286e:	fc56                	sd	s5,56(sp)
+ffffffffc0202870:	f0a2                	sd	s0,96(sp)
+ffffffffc0202872:	eca6                	sd	s1,88(sp)
+ffffffffc0202874:	e8ca                	sd	s2,80(sp)
+ffffffffc0202876:	e4ce                	sd	s3,72(sp)
+ffffffffc0202878:	e0d2                	sd	s4,64(sp)
+ffffffffc020287a:	f45e                	sd	s7,40(sp)
+ffffffffc020287c:	f062                	sd	s8,32(sp)
+ffffffffc020287e:	ec66                	sd	s9,24(sp)
     pmm_manager = &default_pmm_manager;
-ffffffffc02028b0:	00fb3023          	sd	a5,0(s6)
+ffffffffc0202880:	00fb3023          	sd	a5,0(s6)
     cprintf("memory management: %s\n", pmm_manager->name);
-ffffffffc02028b4:	8e1fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0202884:	911fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
     pmm_manager->init();
-ffffffffc02028b8:	000b3783          	ld	a5,0(s6)
-ffffffffc02028bc:	679c                	ld	a5,8(a5)
-ffffffffc02028be:	9782                	jalr	a5
+ffffffffc0202888:	000b3783          	ld	a5,0(s6)
+ffffffffc020288c:	679c                	ld	a5,8(a5)
+ffffffffc020288e:	9782                	jalr	a5
     uint64_t mem_base = get_memory_base();
-ffffffffc02028c0:	89afe0ef          	jal	ra,ffffffffc020095a <get_memory_base>
-ffffffffc02028c4:	8aaa                	mv	s5,a0
+ffffffffc0202890:	8cafe0ef          	jal	ra,ffffffffc020095a <get_memory_base>
+ffffffffc0202894:	8aaa                	mv	s5,a0
     uint64_t mem_size = get_memory_size();
-ffffffffc02028c6:	89efe0ef          	jal	ra,ffffffffc0200964 <get_memory_size>
+ffffffffc0202896:	8cefe0ef          	jal	ra,ffffffffc0200964 <get_memory_size>
     if (mem_base == 0 || mem_size == 0)
-ffffffffc02028ca:	0c0a84e3          	beqz	s5,ffffffffc0203192 <pmm_init+0x914>
-ffffffffc02028ce:	8a2a                	mv	s4,a0
-ffffffffc02028d0:	0c0501e3          	beqz	a0,ffffffffc0203192 <pmm_init+0x914>
+ffffffffc020289a:	0c0a84e3          	beqz	s5,ffffffffc0203162 <pmm_init+0x914>
+ffffffffc020289e:	8a2a                	mv	s4,a0
+ffffffffc02028a0:	0c0501e3          	beqz	a0,ffffffffc0203162 <pmm_init+0x914>
     va_pa_offset = PHYSICAL_MEMORY_OFFSET;
-ffffffffc02028d4:	57f5                	li	a5,-3
-ffffffffc02028d6:	000a8997          	auipc	s3,0xa8
-ffffffffc02028da:	f6a98993          	addi	s3,s3,-150 # ffffffffc02aa840 <va_pa_offset>
-ffffffffc02028de:	07fa                	slli	a5,a5,0x1e
+ffffffffc02028a4:	57f5                	li	a5,-3
+ffffffffc02028a6:	000a8997          	auipc	s3,0xa8
+ffffffffc02028aa:	f3298993          	addi	s3,s3,-206 # ffffffffc02aa7d8 <va_pa_offset>
+ffffffffc02028ae:	07fa                	slli	a5,a5,0x1e
     if (mem_end > (KERNTOP - PHYSICAL_MEMORY_OFFSET))
-ffffffffc02028e0:	4745                	li	a4,17
+ffffffffc02028b0:	4745                	li	a4,17
     va_pa_offset = PHYSICAL_MEMORY_OFFSET;
-ffffffffc02028e2:	00f9b023          	sd	a5,0(s3)
+ffffffffc02028b2:	00f9b023          	sd	a5,0(s3)
     uint64_t mem_end = mem_base + mem_size;
-ffffffffc02028e6:	00aa8c33          	add	s8,s5,a0
+ffffffffc02028b6:	00aa8c33          	add	s8,s5,a0
     if (mem_end > (KERNTOP - PHYSICAL_MEMORY_OFFSET))
-ffffffffc02028ea:	076e                	slli	a4,a4,0x1b
-ffffffffc02028ec:	57876663          	bltu	a4,s8,ffffffffc0202e58 <pmm_init+0x5da>
+ffffffffc02028ba:	076e                	slli	a4,a4,0x1b
+ffffffffc02028bc:	57876663          	bltu	a4,s8,ffffffffc0202e28 <pmm_init+0x5da>
     if (mem_end <= DRAM_BASE)
-ffffffffc02028f0:	4785                	li	a5,1
-ffffffffc02028f2:	07fe                	slli	a5,a5,0x1f
-ffffffffc02028f4:	0b87fbe3          	bgeu	a5,s8,ffffffffc02031aa <pmm_init+0x92c>
+ffffffffc02028c0:	4785                	li	a5,1
+ffffffffc02028c2:	07fe                	slli	a5,a5,0x1f
+ffffffffc02028c4:	0b87fbe3          	bgeu	a5,s8,ffffffffc020317a <pmm_init+0x92c>
     npage = PPN(mem_end);
-ffffffffc02028f8:	777d                	lui	a4,0xfffff
-ffffffffc02028fa:	000a9797          	auipc	a5,0xa9
-ffffffffc02028fe:	f6978793          	addi	a5,a5,-151 # ffffffffc02ab863 <end+0xfff>
-ffffffffc0202902:	8ff9                	and	a5,a5,a4
-ffffffffc0202904:	00cc5893          	srli	a7,s8,0xc
-ffffffffc0202908:	000a8917          	auipc	s2,0xa8
-ffffffffc020290c:	f1890913          	addi	s2,s2,-232 # ffffffffc02aa820 <npage>
+ffffffffc02028c8:	777d                	lui	a4,0xfffff
+ffffffffc02028ca:	000a9797          	auipc	a5,0xa9
+ffffffffc02028ce:	f3178793          	addi	a5,a5,-207 # ffffffffc02ab7fb <end+0xfff>
+ffffffffc02028d2:	8ff9                	and	a5,a5,a4
+ffffffffc02028d4:	00cc5893          	srli	a7,s8,0xc
+ffffffffc02028d8:	000a8917          	auipc	s2,0xa8
+ffffffffc02028dc:	ee090913          	addi	s2,s2,-288 # ffffffffc02aa7b8 <npage>
     pages = (struct Page *)ROUNDUP((uintptr_t)end, PGSIZE);
-ffffffffc0202910:	000a8b97          	auipc	s7,0xa8
-ffffffffc0202914:	f18b8b93          	addi	s7,s7,-232 # ffffffffc02aa828 <pages>
+ffffffffc02028e0:	000a8b97          	auipc	s7,0xa8
+ffffffffc02028e4:	ee0b8b93          	addi	s7,s7,-288 # ffffffffc02aa7c0 <pages>
     size_t nr_pages = npage - nbase;
-ffffffffc0202918:	fff80737          	lui	a4,0xfff80
+ffffffffc02028e8:	fff80737          	lui	a4,0xfff80
     npage = PPN(mem_end);
-ffffffffc020291c:	01193023          	sd	a7,0(s2)
+ffffffffc02028ec:	01193023          	sd	a7,0(s2)
     pages = (struct Page *)ROUNDUP((uintptr_t)end, PGSIZE);
-ffffffffc0202920:	00fbb023          	sd	a5,0(s7)
+ffffffffc02028f0:	00fbb023          	sd	a5,0(s7)
     size_t nr_pages = npage - nbase;
-ffffffffc0202924:	98ba                	add	a7,a7,a4
+ffffffffc02028f4:	98ba                	add	a7,a7,a4
     pages = (struct Page *)ROUNDUP((uintptr_t)end, PGSIZE);
-ffffffffc0202926:	843e                	mv	s0,a5
+ffffffffc02028f6:	843e                	mv	s0,a5
     for (size_t i = 0; i < nr_pages; i++)
-ffffffffc0202928:	84e2                	mv	s1,s8
-ffffffffc020292a:	02088863          	beqz	a7,ffffffffc020295a <pmm_init+0xdc>
-ffffffffc020292e:	4701                	li	a4,0
-ffffffffc0202930:	4685                	li	a3,1
-ffffffffc0202932:	a019                	j	ffffffffc0202938 <pmm_init+0xba>
+ffffffffc02028f8:	84e2                	mv	s1,s8
+ffffffffc02028fa:	02088863          	beqz	a7,ffffffffc020292a <pmm_init+0xdc>
+ffffffffc02028fe:	4701                	li	a4,0
+ffffffffc0202900:	4685                	li	a3,1
+ffffffffc0202902:	a019                	j	ffffffffc0202908 <pmm_init+0xba>
         pages[i].ref = 0;
-ffffffffc0202934:	000bb783          	ld	a5,0(s7)
-ffffffffc0202938:	00671813          	slli	a6,a4,0x6
-ffffffffc020293c:	97c2                	add	a5,a5,a6
-ffffffffc020293e:	0007a023          	sw	zero,0(a5)
+ffffffffc0202904:	000bb783          	ld	a5,0(s7)
+ffffffffc0202908:	00671813          	slli	a6,a4,0x6
+ffffffffc020290c:	97c2                	add	a5,a5,a6
+ffffffffc020290e:	0007a023          	sw	zero,0(a5)
         pages[i].property = 0;
-ffffffffc0202942:	0007a823          	sw	zero,16(a5)
+ffffffffc0202912:	0007a823          	sw	zero,16(a5)
         pages[i].flags = 0;
-ffffffffc0202946:	0007b423          	sd	zero,8(a5)
-ffffffffc020294a:	07a1                	addi	a5,a5,8
-ffffffffc020294c:	40d7b02f          	amoor.d	zero,a3,(a5)
+ffffffffc0202916:	0007b423          	sd	zero,8(a5)
+ffffffffc020291a:	07a1                	addi	a5,a5,8
+ffffffffc020291c:	40d7b02f          	amoor.d	zero,a3,(a5)
     for (size_t i = 0; i < nr_pages; i++)
-ffffffffc0202950:	0705                	addi	a4,a4,1
-ffffffffc0202952:	ff1761e3          	bltu	a4,a7,ffffffffc0202934 <pmm_init+0xb6>
+ffffffffc0202920:	0705                	addi	a4,a4,1
+ffffffffc0202922:	ff1761e3          	bltu	a4,a7,ffffffffc0202904 <pmm_init+0xb6>
     uintptr_t pages_pa = PADDR(pages);
-ffffffffc0202956:	000bb403          	ld	s0,0(s7)
-ffffffffc020295a:	c02007b7          	lui	a5,0xc0200
-ffffffffc020295e:	06f462e3          	bltu	s0,a5,ffffffffc02031c2 <pmm_init+0x944>
+ffffffffc0202926:	000bb403          	ld	s0,0(s7)
+ffffffffc020292a:	c02007b7          	lui	a5,0xc0200
+ffffffffc020292e:	06f462e3          	bltu	s0,a5,ffffffffc0203192 <pmm_init+0x944>
         ROUNDUP(pages_pa + nr_pages * sizeof(struct Page), PGSIZE);
-ffffffffc0202962:	0009b703          	ld	a4,0(s3)
-ffffffffc0202966:	6785                	lui	a5,0x1
-ffffffffc0202968:	17fd                	addi	a5,a5,-1
-ffffffffc020296a:	8f99                	sub	a5,a5,a4
-ffffffffc020296c:	943e                	add	s0,s0,a5
-ffffffffc020296e:	089a                	slli	a7,a7,0x6
-ffffffffc0202970:	9446                	add	s0,s0,a7
-ffffffffc0202972:	77fd                	lui	a5,0xfffff
-ffffffffc0202974:	8c7d                	and	s0,s0,a5
-ffffffffc0202976:	01547363          	bgeu	s0,s5,ffffffffc020297c <pmm_init+0xfe>
-ffffffffc020297a:	8456                	mv	s0,s5
+ffffffffc0202932:	0009b703          	ld	a4,0(s3)
+ffffffffc0202936:	6785                	lui	a5,0x1
+ffffffffc0202938:	17fd                	addi	a5,a5,-1
+ffffffffc020293a:	8f99                	sub	a5,a5,a4
+ffffffffc020293c:	943e                	add	s0,s0,a5
+ffffffffc020293e:	089a                	slli	a7,a7,0x6
+ffffffffc0202940:	9446                	add	s0,s0,a7
+ffffffffc0202942:	77fd                	lui	a5,0xfffff
+ffffffffc0202944:	8c7d                	and	s0,s0,a5
+ffffffffc0202946:	01547363          	bgeu	s0,s5,ffffffffc020294c <pmm_init+0xfe>
+ffffffffc020294a:	8456                	mv	s0,s5
     uintptr_t free_end = ROUNDDOWN(mem_end, PGSIZE);
-ffffffffc020297c:	777d                	lui	a4,0xfffff
+ffffffffc020294c:	777d                	lui	a4,0xfffff
     cprintf("physical memory map:\n");
-ffffffffc020297e:	00004517          	auipc	a0,0x4
-ffffffffc0202982:	c6250513          	addi	a0,a0,-926 # ffffffffc02065e0 <default_pmm_manager+0x228>
+ffffffffc020294e:	00004517          	auipc	a0,0x4
+ffffffffc0202952:	d8250513          	addi	a0,a0,-638 # ffffffffc02066d0 <default_pmm_manager+0x228>
     uintptr_t free_end = ROUNDDOWN(mem_end, PGSIZE);
-ffffffffc0202986:	8cf9                	and	s1,s1,a4
+ffffffffc0202956:	8cf9                	and	s1,s1,a4
     cprintf("physical memory map:\n");
-ffffffffc0202988:	80dfd0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0202958:	83dfd0ef          	jal	ra,ffffffffc0200194 <cprintf>
     cprintf("  memory: 0x%016lx, [0x%016lx, 0x%016lx].\n", mem_size,
-ffffffffc020298c:	fffc0693          	addi	a3,s8,-1
-ffffffffc0202990:	8656                	mv	a2,s5
-ffffffffc0202992:	85d2                	mv	a1,s4
-ffffffffc0202994:	00004517          	auipc	a0,0x4
-ffffffffc0202998:	c6450513          	addi	a0,a0,-924 # ffffffffc02065f8 <default_pmm_manager+0x240>
-ffffffffc020299c:	ff8fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc020295c:	fffc0693          	addi	a3,s8,-1
+ffffffffc0202960:	8656                	mv	a2,s5
+ffffffffc0202962:	85d2                	mv	a1,s4
+ffffffffc0202964:	00004517          	auipc	a0,0x4
+ffffffffc0202968:	d8450513          	addi	a0,a0,-636 # ffffffffc02066e8 <default_pmm_manager+0x240>
+ffffffffc020296c:	829fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
     if (free_end > free_start)
-ffffffffc02029a0:	4e946d63          	bltu	s0,s1,ffffffffc0202e9a <pmm_init+0x61c>
+ffffffffc0202970:	4e946d63          	bltu	s0,s1,ffffffffc0202e6a <pmm_init+0x61c>
     return page;
 }
 
 static void check_alloc_page(void)
 {
     pmm_manager->check();
-ffffffffc02029a4:	000b3783          	ld	a5,0(s6)
+ffffffffc0202974:	000b3783          	ld	a5,0(s6)
     boot_pgdir_va = (pte_t *)boot_page_table_sv39;
-ffffffffc02029a8:	000a8497          	auipc	s1,0xa8
-ffffffffc02029ac:	e7048493          	addi	s1,s1,-400 # ffffffffc02aa818 <boot_pgdir_va>
+ffffffffc0202978:	000a8497          	auipc	s1,0xa8
+ffffffffc020297c:	e3848493          	addi	s1,s1,-456 # ffffffffc02aa7b0 <boot_pgdir_va>
     pmm_manager->check();
-ffffffffc02029b0:	7b9c                	ld	a5,48(a5)
-ffffffffc02029b2:	9782                	jalr	a5
+ffffffffc0202980:	7b9c                	ld	a5,48(a5)
+ffffffffc0202982:	9782                	jalr	a5
     cprintf("check_alloc_page() succeeded!\n");
-ffffffffc02029b4:	00004517          	auipc	a0,0x4
-ffffffffc02029b8:	c7450513          	addi	a0,a0,-908 # ffffffffc0206628 <default_pmm_manager+0x270>
-ffffffffc02029bc:	fd8fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0202984:	00004517          	auipc	a0,0x4
+ffffffffc0202988:	d9450513          	addi	a0,a0,-620 # ffffffffc0206718 <default_pmm_manager+0x270>
+ffffffffc020298c:	809fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
     boot_pgdir_va = (pte_t *)boot_page_table_sv39;
-ffffffffc02029c0:	00007697          	auipc	a3,0x7
-ffffffffc02029c4:	64068693          	addi	a3,a3,1600 # ffffffffc020a000 <boot_page_table_sv39>
-ffffffffc02029c8:	e094                	sd	a3,0(s1)
+ffffffffc0202990:	00007697          	auipc	a3,0x7
+ffffffffc0202994:	67068693          	addi	a3,a3,1648 # ffffffffc020a000 <boot_page_table_sv39>
+ffffffffc0202998:	e094                	sd	a3,0(s1)
     boot_pgdir_pa = PADDR(boot_pgdir_va);
-ffffffffc02029ca:	c02007b7          	lui	a5,0xc0200
-ffffffffc02029ce:	6af6e663          	bltu	a3,a5,ffffffffc020307a <pmm_init+0x7fc>
-ffffffffc02029d2:	0009b783          	ld	a5,0(s3)
-ffffffffc02029d6:	8e9d                	sub	a3,a3,a5
-ffffffffc02029d8:	000a8797          	auipc	a5,0xa8
-ffffffffc02029dc:	e2d7bc23          	sd	a3,-456(a5) # ffffffffc02aa810 <boot_pgdir_pa>
+ffffffffc020299a:	c02007b7          	lui	a5,0xc0200
+ffffffffc020299e:	6af6e663          	bltu	a3,a5,ffffffffc020304a <pmm_init+0x7fc>
+ffffffffc02029a2:	0009b783          	ld	a5,0(s3)
+ffffffffc02029a6:	8e9d                	sub	a3,a3,a5
+ffffffffc02029a8:	000a8797          	auipc	a5,0xa8
+ffffffffc02029ac:	e0d7b023          	sd	a3,-512(a5) # ffffffffc02aa7a8 <boot_pgdir_pa>
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc02029e0:	100027f3          	csrr	a5,sstatus
-ffffffffc02029e4:	8b89                	andi	a5,a5,2
-ffffffffc02029e6:	4a079063          	bnez	a5,ffffffffc0202e86 <pmm_init+0x608>
+ffffffffc02029b0:	100027f3          	csrr	a5,sstatus
+ffffffffc02029b4:	8b89                	andi	a5,a5,2
+ffffffffc02029b6:	4a079063          	bnez	a5,ffffffffc0202e56 <pmm_init+0x608>
         ret = pmm_manager->nr_free_pages();
-ffffffffc02029ea:	000b3783          	ld	a5,0(s6)
-ffffffffc02029ee:	779c                	ld	a5,40(a5)
-ffffffffc02029f0:	9782                	jalr	a5
-ffffffffc02029f2:	842a                	mv	s0,a0
+ffffffffc02029ba:	000b3783          	ld	a5,0(s6)
+ffffffffc02029be:	779c                	ld	a5,40(a5)
+ffffffffc02029c0:	9782                	jalr	a5
+ffffffffc02029c2:	842a                	mv	s0,a0
     // so npage is always larger than KMEMSIZE / PGSIZE
     size_t nr_free_store;
 
     nr_free_store = nr_free_pages();
 
     assert(npage <= KERNTOP / PGSIZE);
-ffffffffc02029f4:	00093703          	ld	a4,0(s2)
-ffffffffc02029f8:	c80007b7          	lui	a5,0xc8000
-ffffffffc02029fc:	83b1                	srli	a5,a5,0xc
-ffffffffc02029fe:	68e7ea63          	bltu	a5,a4,ffffffffc0203092 <pmm_init+0x814>
+ffffffffc02029c4:	00093703          	ld	a4,0(s2)
+ffffffffc02029c8:	c80007b7          	lui	a5,0xc8000
+ffffffffc02029cc:	83b1                	srli	a5,a5,0xc
+ffffffffc02029ce:	68e7ea63          	bltu	a5,a4,ffffffffc0203062 <pmm_init+0x814>
     assert(boot_pgdir_va != NULL && (uint32_t)PGOFF(boot_pgdir_va) == 0);
-ffffffffc0202a02:	6088                	ld	a0,0(s1)
-ffffffffc0202a04:	6a050763          	beqz	a0,ffffffffc02030b2 <pmm_init+0x834>
-ffffffffc0202a08:	03451793          	slli	a5,a0,0x34
-ffffffffc0202a0c:	6a079363          	bnez	a5,ffffffffc02030b2 <pmm_init+0x834>
+ffffffffc02029d2:	6088                	ld	a0,0(s1)
+ffffffffc02029d4:	6a050763          	beqz	a0,ffffffffc0203082 <pmm_init+0x834>
+ffffffffc02029d8:	03451793          	slli	a5,a0,0x34
+ffffffffc02029dc:	6a079363          	bnez	a5,ffffffffc0203082 <pmm_init+0x834>
     assert(get_page(boot_pgdir_va, 0x0, NULL) == NULL);
-ffffffffc0202a10:	4601                	li	a2,0
-ffffffffc0202a12:	4581                	li	a1,0
-ffffffffc0202a14:	e0aff0ef          	jal	ra,ffffffffc020201e <get_page>
-ffffffffc0202a18:	280517e3          	bnez	a0,ffffffffc02034a6 <pmm_init+0xc28>
-ffffffffc0202a1c:	100027f3          	csrr	a5,sstatus
-ffffffffc0202a20:	8b89                	andi	a5,a5,2
-ffffffffc0202a22:	4a079c63          	bnez	a5,ffffffffc0202eda <pmm_init+0x65c>
+ffffffffc02029e0:	4601                	li	a2,0
+ffffffffc02029e2:	4581                	li	a1,0
+ffffffffc02029e4:	e3aff0ef          	jal	ra,ffffffffc020201e <get_page>
+ffffffffc02029e8:	280517e3          	bnez	a0,ffffffffc0203476 <pmm_init+0xc28>
+ffffffffc02029ec:	100027f3          	csrr	a5,sstatus
+ffffffffc02029f0:	8b89                	andi	a5,a5,2
+ffffffffc02029f2:	4a079c63          	bnez	a5,ffffffffc0202eaa <pmm_init+0x65c>
         page = pmm_manager->alloc_pages(n);
-ffffffffc0202a26:	000b3783          	ld	a5,0(s6)
-ffffffffc0202a2a:	4505                	li	a0,1
-ffffffffc0202a2c:	6f9c                	ld	a5,24(a5)
-ffffffffc0202a2e:	9782                	jalr	a5
-ffffffffc0202a30:	8a2a                	mv	s4,a0
+ffffffffc02029f6:	000b3783          	ld	a5,0(s6)
+ffffffffc02029fa:	4505                	li	a0,1
+ffffffffc02029fc:	6f9c                	ld	a5,24(a5)
+ffffffffc02029fe:	9782                	jalr	a5
+ffffffffc0202a00:	8a2a                	mv	s4,a0
 
     struct Page *p1, *p2;
     p1 = alloc_page();
     assert(page_insert(boot_pgdir_va, p1, 0x0, 0) == 0);
-ffffffffc0202a32:	6088                	ld	a0,0(s1)
-ffffffffc0202a34:	4681                	li	a3,0
-ffffffffc0202a36:	4601                	li	a2,0
-ffffffffc0202a38:	85d2                	mv	a1,s4
-ffffffffc0202a3a:	a11ff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0202a3e:	280514e3          	bnez	a0,ffffffffc02034c6 <pmm_init+0xc48>
+ffffffffc0202a02:	6088                	ld	a0,0(s1)
+ffffffffc0202a04:	4681                	li	a3,0
+ffffffffc0202a06:	4601                	li	a2,0
+ffffffffc0202a08:	85d2                	mv	a1,s4
+ffffffffc0202a0a:	a41ff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0202a0e:	280514e3          	bnez	a0,ffffffffc0203496 <pmm_init+0xc48>
 
     pte_t *ptep;
     assert((ptep = get_pte(boot_pgdir_va, 0x0, 0)) != NULL);
-ffffffffc0202a42:	6088                	ld	a0,0(s1)
-ffffffffc0202a44:	4601                	li	a2,0
-ffffffffc0202a46:	4581                	li	a1,0
-ffffffffc0202a48:	baeff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
-ffffffffc0202a4c:	28050de3          	beqz	a0,ffffffffc02034e6 <pmm_init+0xc68>
+ffffffffc0202a12:	6088                	ld	a0,0(s1)
+ffffffffc0202a14:	4601                	li	a2,0
+ffffffffc0202a16:	4581                	li	a1,0
+ffffffffc0202a18:	bdeff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
+ffffffffc0202a1c:	28050de3          	beqz	a0,ffffffffc02034b6 <pmm_init+0xc68>
     assert(pte2page(*ptep) == p1);
-ffffffffc0202a50:	611c                	ld	a5,0(a0)
+ffffffffc0202a20:	611c                	ld	a5,0(a0)
     if (!(pte & PTE_V))
-ffffffffc0202a52:	0017f713          	andi	a4,a5,1
-ffffffffc0202a56:	2a0708e3          	beqz	a4,ffffffffc0203506 <pmm_init+0xc88>
+ffffffffc0202a22:	0017f713          	andi	a4,a5,1
+ffffffffc0202a26:	2a0708e3          	beqz	a4,ffffffffc02034d6 <pmm_init+0xc88>
     if (PPN(pa) >= npage)
-ffffffffc0202a5a:	00093703          	ld	a4,0(s2)
+ffffffffc0202a2a:	00093703          	ld	a4,0(s2)
     return pa2page(PTE_ADDR(pte));
-ffffffffc0202a5e:	078a                	slli	a5,a5,0x2
-ffffffffc0202a60:	83b1                	srli	a5,a5,0xc
+ffffffffc0202a2e:	078a                	slli	a5,a5,0x2
+ffffffffc0202a30:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202a62:	5ce7fa63          	bgeu	a5,a4,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202a32:	5ce7fa63          	bgeu	a5,a4,ffffffffc0203006 <pmm_init+0x7b8>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202a66:	000bb683          	ld	a3,0(s7)
-ffffffffc0202a6a:	fff80637          	lui	a2,0xfff80
-ffffffffc0202a6e:	97b2                	add	a5,a5,a2
-ffffffffc0202a70:	079a                	slli	a5,a5,0x6
-ffffffffc0202a72:	97b6                	add	a5,a5,a3
-ffffffffc0202a74:	00fa10e3          	bne	s4,a5,ffffffffc0203274 <pmm_init+0x9f6>
+ffffffffc0202a36:	000bb683          	ld	a3,0(s7)
+ffffffffc0202a3a:	fff80637          	lui	a2,0xfff80
+ffffffffc0202a3e:	97b2                	add	a5,a5,a2
+ffffffffc0202a40:	079a                	slli	a5,a5,0x6
+ffffffffc0202a42:	97b6                	add	a5,a5,a3
+ffffffffc0202a44:	00fa10e3          	bne	s4,a5,ffffffffc0203244 <pmm_init+0x9f6>
     assert(page_ref(p1) == 1);
-ffffffffc0202a78:	000a2683          	lw	a3,0(s4) # 1000 <_binary_obj___user_faultread_out_size-0x8bc0>
-ffffffffc0202a7c:	4785                	li	a5,1
-ffffffffc0202a7e:	28f696e3          	bne	a3,a5,ffffffffc020350a <pmm_init+0xc8c>
+ffffffffc0202a48:	000a2683          	lw	a3,0(s4)
+ffffffffc0202a4c:	4785                	li	a5,1
+ffffffffc0202a4e:	28f696e3          	bne	a3,a5,ffffffffc02034da <pmm_init+0xc8c>
 
     ptep = (pte_t *)KADDR(PDE_ADDR(boot_pgdir_va[0]));
-ffffffffc0202a82:	6088                	ld	a0,0(s1)
-ffffffffc0202a84:	77fd                	lui	a5,0xfffff
-ffffffffc0202a86:	6114                	ld	a3,0(a0)
-ffffffffc0202a88:	068a                	slli	a3,a3,0x2
-ffffffffc0202a8a:	8efd                	and	a3,a3,a5
-ffffffffc0202a8c:	00c6d613          	srli	a2,a3,0xc
-ffffffffc0202a90:	7ce67663          	bgeu	a2,a4,ffffffffc020325c <pmm_init+0x9de>
-ffffffffc0202a94:	0009bc03          	ld	s8,0(s3)
+ffffffffc0202a52:	6088                	ld	a0,0(s1)
+ffffffffc0202a54:	77fd                	lui	a5,0xfffff
+ffffffffc0202a56:	6114                	ld	a3,0(a0)
+ffffffffc0202a58:	068a                	slli	a3,a3,0x2
+ffffffffc0202a5a:	8efd                	and	a3,a3,a5
+ffffffffc0202a5c:	00c6d613          	srli	a2,a3,0xc
+ffffffffc0202a60:	7ce67663          	bgeu	a2,a4,ffffffffc020322c <pmm_init+0x9de>
+ffffffffc0202a64:	0009bc03          	ld	s8,0(s3)
     ptep = (pte_t *)KADDR(PDE_ADDR(ptep[0])) + 1;
-ffffffffc0202a98:	96e2                	add	a3,a3,s8
-ffffffffc0202a9a:	0006ba83          	ld	s5,0(a3)
-ffffffffc0202a9e:	0a8a                	slli	s5,s5,0x2
-ffffffffc0202aa0:	00fafab3          	and	s5,s5,a5
-ffffffffc0202aa4:	00cad793          	srli	a5,s5,0xc
-ffffffffc0202aa8:	10e7f2e3          	bgeu	a5,a4,ffffffffc02033ac <pmm_init+0xb2e>
+ffffffffc0202a68:	96e2                	add	a3,a3,s8
+ffffffffc0202a6a:	0006ba83          	ld	s5,0(a3)
+ffffffffc0202a6e:	0a8a                	slli	s5,s5,0x2
+ffffffffc0202a70:	00fafab3          	and	s5,s5,a5
+ffffffffc0202a74:	00cad793          	srli	a5,s5,0xc
+ffffffffc0202a78:	10e7f2e3          	bgeu	a5,a4,ffffffffc020337c <pmm_init+0xb2e>
     assert(get_pte(boot_pgdir_va, PGSIZE, 0) == ptep);
-ffffffffc0202aac:	4601                	li	a2,0
-ffffffffc0202aae:	6585                	lui	a1,0x1
+ffffffffc0202a7c:	4601                	li	a2,0
+ffffffffc0202a7e:	6585                	lui	a1,0x1
     ptep = (pte_t *)KADDR(PDE_ADDR(ptep[0])) + 1;
-ffffffffc0202ab0:	9ae2                	add	s5,s5,s8
+ffffffffc0202a80:	9ae2                	add	s5,s5,s8
     assert(get_pte(boot_pgdir_va, PGSIZE, 0) == ptep);
-ffffffffc0202ab2:	b44ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
+ffffffffc0202a82:	b74ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
     ptep = (pte_t *)KADDR(PDE_ADDR(ptep[0])) + 1;
-ffffffffc0202ab6:	0aa1                	addi	s5,s5,8
+ffffffffc0202a86:	0aa1                	addi	s5,s5,8
     assert(get_pte(boot_pgdir_va, PGSIZE, 0) == ptep);
-ffffffffc0202ab8:	115517e3          	bne	a0,s5,ffffffffc02033c6 <pmm_init+0xb48>
-ffffffffc0202abc:	100027f3          	csrr	a5,sstatus
-ffffffffc0202ac0:	8b89                	andi	a5,a5,2
-ffffffffc0202ac2:	40079163          	bnez	a5,ffffffffc0202ec4 <pmm_init+0x646>
+ffffffffc0202a88:	115517e3          	bne	a0,s5,ffffffffc0203396 <pmm_init+0xb48>
+ffffffffc0202a8c:	100027f3          	csrr	a5,sstatus
+ffffffffc0202a90:	8b89                	andi	a5,a5,2
+ffffffffc0202a92:	40079163          	bnez	a5,ffffffffc0202e94 <pmm_init+0x646>
         page = pmm_manager->alloc_pages(n);
-ffffffffc0202ac6:	000b3783          	ld	a5,0(s6)
-ffffffffc0202aca:	4505                	li	a0,1
-ffffffffc0202acc:	6f9c                	ld	a5,24(a5)
-ffffffffc0202ace:	9782                	jalr	a5
-ffffffffc0202ad0:	8c2a                	mv	s8,a0
+ffffffffc0202a96:	000b3783          	ld	a5,0(s6)
+ffffffffc0202a9a:	4505                	li	a0,1
+ffffffffc0202a9c:	6f9c                	ld	a5,24(a5)
+ffffffffc0202a9e:	9782                	jalr	a5
+ffffffffc0202aa0:	8c2a                	mv	s8,a0
 
     p2 = alloc_page();
     assert(page_insert(boot_pgdir_va, p2, PGSIZE, PTE_U | PTE_W) == 0);
-ffffffffc0202ad2:	6088                	ld	a0,0(s1)
-ffffffffc0202ad4:	46d1                	li	a3,20
-ffffffffc0202ad6:	6605                	lui	a2,0x1
-ffffffffc0202ad8:	85e2                	mv	a1,s8
-ffffffffc0202ada:	971ff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0202ade:	100514e3          	bnez	a0,ffffffffc02033e6 <pmm_init+0xb68>
+ffffffffc0202aa2:	6088                	ld	a0,0(s1)
+ffffffffc0202aa4:	46d1                	li	a3,20
+ffffffffc0202aa6:	6605                	lui	a2,0x1
+ffffffffc0202aa8:	85e2                	mv	a1,s8
+ffffffffc0202aaa:	9a1ff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0202aae:	100514e3          	bnez	a0,ffffffffc02033b6 <pmm_init+0xb68>
     assert((ptep = get_pte(boot_pgdir_va, PGSIZE, 0)) != NULL);
-ffffffffc0202ae2:	6088                	ld	a0,0(s1)
-ffffffffc0202ae4:	4601                	li	a2,0
-ffffffffc0202ae6:	6585                	lui	a1,0x1
-ffffffffc0202ae8:	b0eff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
-ffffffffc0202aec:	10050de3          	beqz	a0,ffffffffc0203406 <pmm_init+0xb88>
+ffffffffc0202ab2:	6088                	ld	a0,0(s1)
+ffffffffc0202ab4:	4601                	li	a2,0
+ffffffffc0202ab6:	6585                	lui	a1,0x1
+ffffffffc0202ab8:	b3eff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
+ffffffffc0202abc:	10050de3          	beqz	a0,ffffffffc02033d6 <pmm_init+0xb88>
     assert(*ptep & PTE_U);
-ffffffffc0202af0:	611c                	ld	a5,0(a0)
-ffffffffc0202af2:	0107f713          	andi	a4,a5,16
-ffffffffc0202af6:	120708e3          	beqz	a4,ffffffffc0203426 <pmm_init+0xba8>
+ffffffffc0202ac0:	611c                	ld	a5,0(a0)
+ffffffffc0202ac2:	0107f713          	andi	a4,a5,16
+ffffffffc0202ac6:	120708e3          	beqz	a4,ffffffffc02033f6 <pmm_init+0xba8>
     assert(*ptep & PTE_W);
-ffffffffc0202afa:	8b91                	andi	a5,a5,4
-ffffffffc0202afc:	140785e3          	beqz	a5,ffffffffc0203446 <pmm_init+0xbc8>
+ffffffffc0202aca:	8b91                	andi	a5,a5,4
+ffffffffc0202acc:	140785e3          	beqz	a5,ffffffffc0203416 <pmm_init+0xbc8>
     assert(boot_pgdir_va[0] & PTE_U);
-ffffffffc0202b00:	6088                	ld	a0,0(s1)
-ffffffffc0202b02:	611c                	ld	a5,0(a0)
-ffffffffc0202b04:	8bc1                	andi	a5,a5,16
-ffffffffc0202b06:	160780e3          	beqz	a5,ffffffffc0203466 <pmm_init+0xbe8>
+ffffffffc0202ad0:	6088                	ld	a0,0(s1)
+ffffffffc0202ad2:	611c                	ld	a5,0(a0)
+ffffffffc0202ad4:	8bc1                	andi	a5,a5,16
+ffffffffc0202ad6:	160780e3          	beqz	a5,ffffffffc0203436 <pmm_init+0xbe8>
     assert(page_ref(p2) == 1);
-ffffffffc0202b0a:	000c2703          	lw	a4,0(s8)
-ffffffffc0202b0e:	4785                	li	a5,1
-ffffffffc0202b10:	16f71be3          	bne	a4,a5,ffffffffc0203486 <pmm_init+0xc08>
+ffffffffc0202ada:	000c2703          	lw	a4,0(s8)
+ffffffffc0202ade:	4785                	li	a5,1
+ffffffffc0202ae0:	16f71be3          	bne	a4,a5,ffffffffc0203456 <pmm_init+0xc08>
 
     assert(page_insert(boot_pgdir_va, p1, PGSIZE, 0) == 0);
-ffffffffc0202b14:	4681                	li	a3,0
-ffffffffc0202b16:	6605                	lui	a2,0x1
-ffffffffc0202b18:	85d2                	mv	a1,s4
-ffffffffc0202b1a:	931ff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0202b1e:	78051b63          	bnez	a0,ffffffffc02032b4 <pmm_init+0xa36>
+ffffffffc0202ae4:	4681                	li	a3,0
+ffffffffc0202ae6:	6605                	lui	a2,0x1
+ffffffffc0202ae8:	85d2                	mv	a1,s4
+ffffffffc0202aea:	961ff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0202aee:	78051b63          	bnez	a0,ffffffffc0203284 <pmm_init+0xa36>
     assert(page_ref(p1) == 2);
-ffffffffc0202b22:	000a2703          	lw	a4,0(s4)
-ffffffffc0202b26:	4789                	li	a5,2
-ffffffffc0202b28:	7af71663          	bne	a4,a5,ffffffffc02032d4 <pmm_init+0xa56>
+ffffffffc0202af2:	000a2703          	lw	a4,0(s4)
+ffffffffc0202af6:	4789                	li	a5,2
+ffffffffc0202af8:	7af71663          	bne	a4,a5,ffffffffc02032a4 <pmm_init+0xa56>
     assert(page_ref(p2) == 0);
-ffffffffc0202b2c:	000c2783          	lw	a5,0(s8)
-ffffffffc0202b30:	7c079263          	bnez	a5,ffffffffc02032f4 <pmm_init+0xa76>
+ffffffffc0202afc:	000c2783          	lw	a5,0(s8)
+ffffffffc0202b00:	7c079263          	bnez	a5,ffffffffc02032c4 <pmm_init+0xa76>
     assert((ptep = get_pte(boot_pgdir_va, PGSIZE, 0)) != NULL);
-ffffffffc0202b34:	6088                	ld	a0,0(s1)
-ffffffffc0202b36:	4601                	li	a2,0
-ffffffffc0202b38:	6585                	lui	a1,0x1
-ffffffffc0202b3a:	abcff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
-ffffffffc0202b3e:	7c050b63          	beqz	a0,ffffffffc0203314 <pmm_init+0xa96>
+ffffffffc0202b04:	6088                	ld	a0,0(s1)
+ffffffffc0202b06:	4601                	li	a2,0
+ffffffffc0202b08:	6585                	lui	a1,0x1
+ffffffffc0202b0a:	aecff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
+ffffffffc0202b0e:	7c050b63          	beqz	a0,ffffffffc02032e4 <pmm_init+0xa96>
     assert(pte2page(*ptep) == p1);
-ffffffffc0202b42:	6118                	ld	a4,0(a0)
+ffffffffc0202b12:	6118                	ld	a4,0(a0)
     if (!(pte & PTE_V))
-ffffffffc0202b44:	00177793          	andi	a5,a4,1
-ffffffffc0202b48:	1a078fe3          	beqz	a5,ffffffffc0203506 <pmm_init+0xc88>
+ffffffffc0202b14:	00177793          	andi	a5,a4,1
+ffffffffc0202b18:	1a078fe3          	beqz	a5,ffffffffc02034d6 <pmm_init+0xc88>
     if (PPN(pa) >= npage)
-ffffffffc0202b4c:	00093683          	ld	a3,0(s2)
+ffffffffc0202b1c:	00093683          	ld	a3,0(s2)
     return pa2page(PTE_ADDR(pte));
-ffffffffc0202b50:	00271793          	slli	a5,a4,0x2
-ffffffffc0202b54:	83b1                	srli	a5,a5,0xc
+ffffffffc0202b20:	00271793          	slli	a5,a4,0x2
+ffffffffc0202b24:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202b56:	4ed7f063          	bgeu	a5,a3,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202b26:	4ed7f063          	bgeu	a5,a3,ffffffffc0203006 <pmm_init+0x7b8>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202b5a:	000bb683          	ld	a3,0(s7)
-ffffffffc0202b5e:	fff80ab7          	lui	s5,0xfff80
-ffffffffc0202b62:	97d6                	add	a5,a5,s5
-ffffffffc0202b64:	079a                	slli	a5,a5,0x6
-ffffffffc0202b66:	97b6                	add	a5,a5,a3
-ffffffffc0202b68:	7cfa1663          	bne	s4,a5,ffffffffc0203334 <pmm_init+0xab6>
+ffffffffc0202b2a:	000bb683          	ld	a3,0(s7)
+ffffffffc0202b2e:	fff80ab7          	lui	s5,0xfff80
+ffffffffc0202b32:	97d6                	add	a5,a5,s5
+ffffffffc0202b34:	079a                	slli	a5,a5,0x6
+ffffffffc0202b36:	97b6                	add	a5,a5,a3
+ffffffffc0202b38:	7cfa1663          	bne	s4,a5,ffffffffc0203304 <pmm_init+0xab6>
     assert((*ptep & PTE_U) == 0);
-ffffffffc0202b6c:	8b41                	andi	a4,a4,16
-ffffffffc0202b6e:	66071763          	bnez	a4,ffffffffc02031dc <pmm_init+0x95e>
+ffffffffc0202b3c:	8b41                	andi	a4,a4,16
+ffffffffc0202b3e:	66071763          	bnez	a4,ffffffffc02031ac <pmm_init+0x95e>
 
     page_remove(boot_pgdir_va, 0x0);
-ffffffffc0202b72:	6088                	ld	a0,0(s1)
-ffffffffc0202b74:	4581                	li	a1,0
-ffffffffc0202b76:	c6dff0ef          	jal	ra,ffffffffc02027e2 <page_remove>
+ffffffffc0202b42:	6088                	ld	a0,0(s1)
+ffffffffc0202b44:	4581                	li	a1,0
+ffffffffc0202b46:	c6dff0ef          	jal	ra,ffffffffc02027b2 <page_remove>
     assert(page_ref(p1) == 1);
-ffffffffc0202b7a:	000a2c83          	lw	s9,0(s4)
-ffffffffc0202b7e:	4785                	li	a5,1
-ffffffffc0202b80:	66fc9e63          	bne	s9,a5,ffffffffc02031fc <pmm_init+0x97e>
+ffffffffc0202b4a:	000a2c83          	lw	s9,0(s4)
+ffffffffc0202b4e:	4785                	li	a5,1
+ffffffffc0202b50:	66fc9e63          	bne	s9,a5,ffffffffc02031cc <pmm_init+0x97e>
     assert(page_ref(p2) == 0);
-ffffffffc0202b84:	000c2783          	lw	a5,0(s8)
-ffffffffc0202b88:	68079a63          	bnez	a5,ffffffffc020321c <pmm_init+0x99e>
+ffffffffc0202b54:	000c2783          	lw	a5,0(s8)
+ffffffffc0202b58:	68079a63          	bnez	a5,ffffffffc02031ec <pmm_init+0x99e>
 
     page_remove(boot_pgdir_va, PGSIZE);
-ffffffffc0202b8c:	6088                	ld	a0,0(s1)
-ffffffffc0202b8e:	6585                	lui	a1,0x1
-ffffffffc0202b90:	c53ff0ef          	jal	ra,ffffffffc02027e2 <page_remove>
+ffffffffc0202b5c:	6088                	ld	a0,0(s1)
+ffffffffc0202b5e:	6585                	lui	a1,0x1
+ffffffffc0202b60:	c53ff0ef          	jal	ra,ffffffffc02027b2 <page_remove>
     assert(page_ref(p1) == 0);
-ffffffffc0202b94:	000a2783          	lw	a5,0(s4)
-ffffffffc0202b98:	5a079d63          	bnez	a5,ffffffffc0203152 <pmm_init+0x8d4>
+ffffffffc0202b64:	000a2783          	lw	a5,0(s4)
+ffffffffc0202b68:	5a079d63          	bnez	a5,ffffffffc0203122 <pmm_init+0x8d4>
     assert(page_ref(p2) == 0);
-ffffffffc0202b9c:	000c2783          	lw	a5,0(s8)
-ffffffffc0202ba0:	7a079a63          	bnez	a5,ffffffffc0203354 <pmm_init+0xad6>
+ffffffffc0202b6c:	000c2783          	lw	a5,0(s8)
+ffffffffc0202b70:	7a079a63          	bnez	a5,ffffffffc0203324 <pmm_init+0xad6>
 
     assert(page_ref(pde2page(boot_pgdir_va[0])) == 1);
-ffffffffc0202ba4:	0004ba03          	ld	s4,0(s1)
+ffffffffc0202b74:	0004ba03          	ld	s4,0(s1)
     if (PPN(pa) >= npage)
-ffffffffc0202ba8:	00093703          	ld	a4,0(s2)
+ffffffffc0202b78:	00093703          	ld	a4,0(s2)
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202bac:	000a3683          	ld	a3,0(s4)
-ffffffffc0202bb0:	068a                	slli	a3,a3,0x2
-ffffffffc0202bb2:	82b1                	srli	a3,a3,0xc
+ffffffffc0202b7c:	000a3683          	ld	a3,0(s4)
+ffffffffc0202b80:	068a                	slli	a3,a3,0x2
+ffffffffc0202b82:	82b1                	srli	a3,a3,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202bb4:	48e6f163          	bgeu	a3,a4,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202b84:	48e6f163          	bgeu	a3,a4,ffffffffc0203006 <pmm_init+0x7b8>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202bb8:	000bb503          	ld	a0,0(s7)
-ffffffffc0202bbc:	96d6                	add	a3,a3,s5
-ffffffffc0202bbe:	069a                	slli	a3,a3,0x6
+ffffffffc0202b88:	000bb503          	ld	a0,0(s7)
+ffffffffc0202b8c:	96d6                	add	a3,a3,s5
+ffffffffc0202b8e:	069a                	slli	a3,a3,0x6
     return page->ref;
-ffffffffc0202bc0:	00d507b3          	add	a5,a0,a3
-ffffffffc0202bc4:	439c                	lw	a5,0(a5)
-ffffffffc0202bc6:	7b979763          	bne	a5,s9,ffffffffc0203374 <pmm_init+0xaf6>
+ffffffffc0202b90:	00d507b3          	add	a5,a0,a3
+ffffffffc0202b94:	439c                	lw	a5,0(a5)
+ffffffffc0202b96:	7b979763          	bne	a5,s9,ffffffffc0203344 <pmm_init+0xaf6>
     return page - pages + nbase;
-ffffffffc0202bca:	8699                	srai	a3,a3,0x6
-ffffffffc0202bcc:	000805b7          	lui	a1,0x80
-ffffffffc0202bd0:	96ae                	add	a3,a3,a1
+ffffffffc0202b9a:	8699                	srai	a3,a3,0x6
+ffffffffc0202b9c:	000805b7          	lui	a1,0x80
+ffffffffc0202ba0:	96ae                	add	a3,a3,a1
     return KADDR(page2pa(page));
-ffffffffc0202bd2:	00c69613          	slli	a2,a3,0xc
-ffffffffc0202bd6:	8231                	srli	a2,a2,0xc
+ffffffffc0202ba2:	00c69613          	slli	a2,a3,0xc
+ffffffffc0202ba6:	8231                	srli	a2,a2,0xc
     return page2ppn(page) << PGSHIFT;
-ffffffffc0202bd8:	06b2                	slli	a3,a3,0xc
+ffffffffc0202ba8:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
-ffffffffc0202bda:	7ae67d63          	bgeu	a2,a4,ffffffffc0203394 <pmm_init+0xb16>
+ffffffffc0202baa:	7ae67d63          	bgeu	a2,a4,ffffffffc0203364 <pmm_init+0xb16>
 
     pde_t *pd1 = boot_pgdir_va, *pd0 = page2kva(pde2page(boot_pgdir_va[0]));
     free_page(pde2page(pd0[0]));
-ffffffffc0202bde:	0009b603          	ld	a2,0(s3)
-ffffffffc0202be2:	96b2                	add	a3,a3,a2
+ffffffffc0202bae:	0009b603          	ld	a2,0(s3)
+ffffffffc0202bb2:	96b2                	add	a3,a3,a2
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202be4:	629c                	ld	a5,0(a3)
-ffffffffc0202be6:	078a                	slli	a5,a5,0x2
-ffffffffc0202be8:	83b1                	srli	a5,a5,0xc
+ffffffffc0202bb4:	629c                	ld	a5,0(a3)
+ffffffffc0202bb6:	078a                	slli	a5,a5,0x2
+ffffffffc0202bb8:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202bea:	44e7f663          	bgeu	a5,a4,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202bba:	44e7f663          	bgeu	a5,a4,ffffffffc0203006 <pmm_init+0x7b8>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202bee:	8f8d                	sub	a5,a5,a1
-ffffffffc0202bf0:	079a                	slli	a5,a5,0x6
-ffffffffc0202bf2:	953e                	add	a0,a0,a5
-ffffffffc0202bf4:	100027f3          	csrr	a5,sstatus
-ffffffffc0202bf8:	8b89                	andi	a5,a5,2
-ffffffffc0202bfa:	32079a63          	bnez	a5,ffffffffc0202f2e <pmm_init+0x6b0>
+ffffffffc0202bbe:	8f8d                	sub	a5,a5,a1
+ffffffffc0202bc0:	079a                	slli	a5,a5,0x6
+ffffffffc0202bc2:	953e                	add	a0,a0,a5
+ffffffffc0202bc4:	100027f3          	csrr	a5,sstatus
+ffffffffc0202bc8:	8b89                	andi	a5,a5,2
+ffffffffc0202bca:	32079a63          	bnez	a5,ffffffffc0202efe <pmm_init+0x6b0>
         pmm_manager->free_pages(base, n);
-ffffffffc0202bfe:	000b3783          	ld	a5,0(s6)
-ffffffffc0202c02:	4585                	li	a1,1
-ffffffffc0202c04:	739c                	ld	a5,32(a5)
-ffffffffc0202c06:	9782                	jalr	a5
+ffffffffc0202bce:	000b3783          	ld	a5,0(s6)
+ffffffffc0202bd2:	4585                	li	a1,1
+ffffffffc0202bd4:	739c                	ld	a5,32(a5)
+ffffffffc0202bd6:	9782                	jalr	a5
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202c08:	000a3783          	ld	a5,0(s4)
+ffffffffc0202bd8:	000a3783          	ld	a5,0(s4)
     if (PPN(pa) >= npage)
-ffffffffc0202c0c:	00093703          	ld	a4,0(s2)
+ffffffffc0202bdc:	00093703          	ld	a4,0(s2)
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202c10:	078a                	slli	a5,a5,0x2
-ffffffffc0202c12:	83b1                	srli	a5,a5,0xc
+ffffffffc0202be0:	078a                	slli	a5,a5,0x2
+ffffffffc0202be2:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202c14:	42e7f163          	bgeu	a5,a4,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202be4:	42e7f163          	bgeu	a5,a4,ffffffffc0203006 <pmm_init+0x7b8>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202c18:	000bb503          	ld	a0,0(s7)
-ffffffffc0202c1c:	fff80737          	lui	a4,0xfff80
-ffffffffc0202c20:	97ba                	add	a5,a5,a4
-ffffffffc0202c22:	079a                	slli	a5,a5,0x6
-ffffffffc0202c24:	953e                	add	a0,a0,a5
-ffffffffc0202c26:	100027f3          	csrr	a5,sstatus
-ffffffffc0202c2a:	8b89                	andi	a5,a5,2
-ffffffffc0202c2c:	2c079263          	bnez	a5,ffffffffc0202ef0 <pmm_init+0x672>
-ffffffffc0202c30:	000b3783          	ld	a5,0(s6)
-ffffffffc0202c34:	4585                	li	a1,1
-ffffffffc0202c36:	739c                	ld	a5,32(a5)
-ffffffffc0202c38:	9782                	jalr	a5
+ffffffffc0202be8:	000bb503          	ld	a0,0(s7)
+ffffffffc0202bec:	fff80737          	lui	a4,0xfff80
+ffffffffc0202bf0:	97ba                	add	a5,a5,a4
+ffffffffc0202bf2:	079a                	slli	a5,a5,0x6
+ffffffffc0202bf4:	953e                	add	a0,a0,a5
+ffffffffc0202bf6:	100027f3          	csrr	a5,sstatus
+ffffffffc0202bfa:	8b89                	andi	a5,a5,2
+ffffffffc0202bfc:	2c079263          	bnez	a5,ffffffffc0202ec0 <pmm_init+0x672>
+ffffffffc0202c00:	000b3783          	ld	a5,0(s6)
+ffffffffc0202c04:	4585                	li	a1,1
+ffffffffc0202c06:	739c                	ld	a5,32(a5)
+ffffffffc0202c08:	9782                	jalr	a5
     free_page(pde2page(pd1[0]));
     boot_pgdir_va[0] = 0;
-ffffffffc0202c3a:	609c                	ld	a5,0(s1)
-ffffffffc0202c3c:	0007b023          	sd	zero,0(a5) # fffffffffffff000 <end+0x3fd5479c>
+ffffffffc0202c0a:	609c                	ld	a5,0(s1)
+ffffffffc0202c0c:	0007b023          	sd	zero,0(a5) # fffffffffffff000 <end+0x3fd54804>
     asm volatile("sfence.vma");
-ffffffffc0202c40:	12000073          	sfence.vma
-ffffffffc0202c44:	100027f3          	csrr	a5,sstatus
-ffffffffc0202c48:	8b89                	andi	a5,a5,2
-ffffffffc0202c4a:	2c079863          	bnez	a5,ffffffffc0202f1a <pmm_init+0x69c>
+ffffffffc0202c10:	12000073          	sfence.vma
+ffffffffc0202c14:	100027f3          	csrr	a5,sstatus
+ffffffffc0202c18:	8b89                	andi	a5,a5,2
+ffffffffc0202c1a:	2c079863          	bnez	a5,ffffffffc0202eea <pmm_init+0x69c>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202c4e:	000b3783          	ld	a5,0(s6)
-ffffffffc0202c52:	779c                	ld	a5,40(a5)
-ffffffffc0202c54:	9782                	jalr	a5
-ffffffffc0202c56:	8a2a                	mv	s4,a0
+ffffffffc0202c1e:	000b3783          	ld	a5,0(s6)
+ffffffffc0202c22:	779c                	ld	a5,40(a5)
+ffffffffc0202c24:	9782                	jalr	a5
+ffffffffc0202c26:	8a2a                	mv	s4,a0
     flush_tlb();
 
     assert(nr_free_store == nr_free_pages());
-ffffffffc0202c58:	63441e63          	bne	s0,s4,ffffffffc0203294 <pmm_init+0xa16>
+ffffffffc0202c28:	63441e63          	bne	s0,s4,ffffffffc0203264 <pmm_init+0xa16>
 
     cprintf("check_pgdir() succeeded!\n");
-ffffffffc0202c5c:	00004517          	auipc	a0,0x4
-ffffffffc0202c60:	cf450513          	addi	a0,a0,-780 # ffffffffc0206950 <default_pmm_manager+0x598>
-ffffffffc0202c64:	d30fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
-ffffffffc0202c68:	100027f3          	csrr	a5,sstatus
-ffffffffc0202c6c:	8b89                	andi	a5,a5,2
-ffffffffc0202c6e:	2c079c63          	bnez	a5,ffffffffc0202f46 <pmm_init+0x6c8>
+ffffffffc0202c2c:	00004517          	auipc	a0,0x4
+ffffffffc0202c30:	e1450513          	addi	a0,a0,-492 # ffffffffc0206a40 <default_pmm_manager+0x598>
+ffffffffc0202c34:	d60fd0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0202c38:	100027f3          	csrr	a5,sstatus
+ffffffffc0202c3c:	8b89                	andi	a5,a5,2
+ffffffffc0202c3e:	2c079c63          	bnez	a5,ffffffffc0202f16 <pmm_init+0x6c8>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202c72:	000b3783          	ld	a5,0(s6)
-ffffffffc0202c76:	779c                	ld	a5,40(a5)
-ffffffffc0202c78:	9782                	jalr	a5
-ffffffffc0202c7a:	8c2a                	mv	s8,a0
+ffffffffc0202c42:	000b3783          	ld	a5,0(s6)
+ffffffffc0202c46:	779c                	ld	a5,40(a5)
+ffffffffc0202c48:	9782                	jalr	a5
+ffffffffc0202c4a:	8c2a                	mv	s8,a0
     pte_t *ptep;
     int i;
 
     nr_free_store = nr_free_pages();
 
     for (i = ROUNDDOWN(KERNBASE, PGSIZE); i < npage * PGSIZE; i += PGSIZE)
-ffffffffc0202c7c:	00093703          	ld	a4,0(s2)
-ffffffffc0202c80:	c0200437          	lui	s0,0xc0200
+ffffffffc0202c4c:	00093703          	ld	a4,0(s2)
+ffffffffc0202c50:	c0200437          	lui	s0,0xc0200
     {
         assert((ptep = get_pte(boot_pgdir_va, (uintptr_t)KADDR(i), 0)) != NULL);
         assert(PTE_ADDR(*ptep) == i);
-ffffffffc0202c84:	7afd                	lui	s5,0xfffff
+ffffffffc0202c54:	7afd                	lui	s5,0xfffff
     for (i = ROUNDDOWN(KERNBASE, PGSIZE); i < npage * PGSIZE; i += PGSIZE)
-ffffffffc0202c86:	00c71793          	slli	a5,a4,0xc
-ffffffffc0202c8a:	6a05                	lui	s4,0x1
-ffffffffc0202c8c:	02f47c63          	bgeu	s0,a5,ffffffffc0202cc4 <pmm_init+0x446>
+ffffffffc0202c56:	00c71793          	slli	a5,a4,0xc
+ffffffffc0202c5a:	6a05                	lui	s4,0x1
+ffffffffc0202c5c:	02f47c63          	bgeu	s0,a5,ffffffffc0202c94 <pmm_init+0x446>
         assert((ptep = get_pte(boot_pgdir_va, (uintptr_t)KADDR(i), 0)) != NULL);
-ffffffffc0202c90:	00c45793          	srli	a5,s0,0xc
-ffffffffc0202c94:	6088                	ld	a0,0(s1)
-ffffffffc0202c96:	34e7f363          	bgeu	a5,a4,ffffffffc0202fdc <pmm_init+0x75e>
-ffffffffc0202c9a:	0009b583          	ld	a1,0(s3)
-ffffffffc0202c9e:	4601                	li	a2,0
-ffffffffc0202ca0:	95a2                	add	a1,a1,s0
-ffffffffc0202ca2:	954ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
-ffffffffc0202ca6:	34050863          	beqz	a0,ffffffffc0202ff6 <pmm_init+0x778>
+ffffffffc0202c60:	00c45793          	srli	a5,s0,0xc
+ffffffffc0202c64:	6088                	ld	a0,0(s1)
+ffffffffc0202c66:	34e7f363          	bgeu	a5,a4,ffffffffc0202fac <pmm_init+0x75e>
+ffffffffc0202c6a:	0009b583          	ld	a1,0(s3)
+ffffffffc0202c6e:	4601                	li	a2,0
+ffffffffc0202c70:	95a2                	add	a1,a1,s0
+ffffffffc0202c72:	984ff0ef          	jal	ra,ffffffffc0201df6 <get_pte>
+ffffffffc0202c76:	34050863          	beqz	a0,ffffffffc0202fc6 <pmm_init+0x778>
         assert(PTE_ADDR(*ptep) == i);
-ffffffffc0202caa:	611c                	ld	a5,0(a0)
-ffffffffc0202cac:	078a                	slli	a5,a5,0x2
-ffffffffc0202cae:	0157f7b3          	and	a5,a5,s5
-ffffffffc0202cb2:	36879263          	bne	a5,s0,ffffffffc0203016 <pmm_init+0x798>
+ffffffffc0202c7a:	611c                	ld	a5,0(a0)
+ffffffffc0202c7c:	078a                	slli	a5,a5,0x2
+ffffffffc0202c7e:	0157f7b3          	and	a5,a5,s5
+ffffffffc0202c82:	36879263          	bne	a5,s0,ffffffffc0202fe6 <pmm_init+0x798>
     for (i = ROUNDDOWN(KERNBASE, PGSIZE); i < npage * PGSIZE; i += PGSIZE)
-ffffffffc0202cb6:	00093703          	ld	a4,0(s2)
-ffffffffc0202cba:	9452                	add	s0,s0,s4
-ffffffffc0202cbc:	00c71793          	slli	a5,a4,0xc
-ffffffffc0202cc0:	fcf468e3          	bltu	s0,a5,ffffffffc0202c90 <pmm_init+0x412>
+ffffffffc0202c86:	00093703          	ld	a4,0(s2)
+ffffffffc0202c8a:	9452                	add	s0,s0,s4
+ffffffffc0202c8c:	00c71793          	slli	a5,a4,0xc
+ffffffffc0202c90:	fcf468e3          	bltu	s0,a5,ffffffffc0202c60 <pmm_init+0x412>
     }
 
     assert(boot_pgdir_va[0] == 0);
-ffffffffc0202cc4:	609c                	ld	a5,0(s1)
-ffffffffc0202cc6:	639c                	ld	a5,0(a5)
-ffffffffc0202cc8:	56079a63          	bnez	a5,ffffffffc020323c <pmm_init+0x9be>
-ffffffffc0202ccc:	100027f3          	csrr	a5,sstatus
-ffffffffc0202cd0:	8b89                	andi	a5,a5,2
-ffffffffc0202cd2:	28079463          	bnez	a5,ffffffffc0202f5a <pmm_init+0x6dc>
+ffffffffc0202c94:	609c                	ld	a5,0(s1)
+ffffffffc0202c96:	639c                	ld	a5,0(a5)
+ffffffffc0202c98:	56079a63          	bnez	a5,ffffffffc020320c <pmm_init+0x9be>
+ffffffffc0202c9c:	100027f3          	csrr	a5,sstatus
+ffffffffc0202ca0:	8b89                	andi	a5,a5,2
+ffffffffc0202ca2:	28079463          	bnez	a5,ffffffffc0202f2a <pmm_init+0x6dc>
         page = pmm_manager->alloc_pages(n);
-ffffffffc0202cd6:	000b3783          	ld	a5,0(s6)
-ffffffffc0202cda:	4505                	li	a0,1
-ffffffffc0202cdc:	6f9c                	ld	a5,24(a5)
-ffffffffc0202cde:	9782                	jalr	a5
-ffffffffc0202ce0:	8a2a                	mv	s4,a0
+ffffffffc0202ca6:	000b3783          	ld	a5,0(s6)
+ffffffffc0202caa:	4505                	li	a0,1
+ffffffffc0202cac:	6f9c                	ld	a5,24(a5)
+ffffffffc0202cae:	9782                	jalr	a5
+ffffffffc0202cb0:	8a2a                	mv	s4,a0
 
     struct Page *p;
     p = alloc_page();
     assert(page_insert(boot_pgdir_va, p, 0x100, PTE_W | PTE_R) == 0);
-ffffffffc0202ce2:	6088                	ld	a0,0(s1)
-ffffffffc0202ce4:	4699                	li	a3,6
-ffffffffc0202ce6:	10000613          	li	a2,256
-ffffffffc0202cea:	85d2                	mv	a1,s4
-ffffffffc0202cec:	f5eff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0202cf0:	36051563          	bnez	a0,ffffffffc020305a <pmm_init+0x7dc>
+ffffffffc0202cb2:	6088                	ld	a0,0(s1)
+ffffffffc0202cb4:	4699                	li	a3,6
+ffffffffc0202cb6:	10000613          	li	a2,256
+ffffffffc0202cba:	85d2                	mv	a1,s4
+ffffffffc0202cbc:	f8eff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0202cc0:	36051563          	bnez	a0,ffffffffc020302a <pmm_init+0x7dc>
     assert(page_ref(p) == 1);
-ffffffffc0202cf4:	000a2703          	lw	a4,0(s4) # 1000 <_binary_obj___user_faultread_out_size-0x8bc0>
-ffffffffc0202cf8:	4785                	li	a5,1
-ffffffffc0202cfa:	3cf71c63          	bne	a4,a5,ffffffffc02030d2 <pmm_init+0x854>
+ffffffffc0202cc4:	000a2703          	lw	a4,0(s4) # 1000 <_binary_obj___user_faultread_out_size-0x8bb8>
+ffffffffc0202cc8:	4785                	li	a5,1
+ffffffffc0202cca:	3cf71c63          	bne	a4,a5,ffffffffc02030a2 <pmm_init+0x854>
     assert(page_insert(boot_pgdir_va, p, 0x100 + PGSIZE, PTE_W | PTE_R) == 0);
-ffffffffc0202cfe:	6088                	ld	a0,0(s1)
-ffffffffc0202d00:	6405                	lui	s0,0x1
-ffffffffc0202d02:	4699                	li	a3,6
-ffffffffc0202d04:	10040613          	addi	a2,s0,256 # 1100 <_binary_obj___user_faultread_out_size-0x8ac0>
-ffffffffc0202d08:	85d2                	mv	a1,s4
-ffffffffc0202d0a:	f40ff0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0202d0e:	3e051263          	bnez	a0,ffffffffc02030f2 <pmm_init+0x874>
+ffffffffc0202cce:	6088                	ld	a0,0(s1)
+ffffffffc0202cd0:	6405                	lui	s0,0x1
+ffffffffc0202cd2:	4699                	li	a3,6
+ffffffffc0202cd4:	10040613          	addi	a2,s0,256 # 1100 <_binary_obj___user_faultread_out_size-0x8ab8>
+ffffffffc0202cd8:	85d2                	mv	a1,s4
+ffffffffc0202cda:	f70ff0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0202cde:	3e051263          	bnez	a0,ffffffffc02030c2 <pmm_init+0x874>
     assert(page_ref(p) == 2);
-ffffffffc0202d12:	000a2703          	lw	a4,0(s4)
-ffffffffc0202d16:	4789                	li	a5,2
-ffffffffc0202d18:	3ef71d63          	bne	a4,a5,ffffffffc0203112 <pmm_init+0x894>
+ffffffffc0202ce2:	000a2703          	lw	a4,0(s4)
+ffffffffc0202ce6:	4789                	li	a5,2
+ffffffffc0202ce8:	3ef71d63          	bne	a4,a5,ffffffffc02030e2 <pmm_init+0x894>
 
     const char *str = "ucore: Hello world!!";
     strcpy((void *)0x100, str);
-ffffffffc0202d1c:	00004597          	auipc	a1,0x4
-ffffffffc0202d20:	d7c58593          	addi	a1,a1,-644 # ffffffffc0206a98 <default_pmm_manager+0x6e0>
-ffffffffc0202d24:	10000513          	li	a0,256
-ffffffffc0202d28:	09b020ef          	jal	ra,ffffffffc02055c2 <strcpy>
+ffffffffc0202cec:	00004597          	auipc	a1,0x4
+ffffffffc0202cf0:	e9c58593          	addi	a1,a1,-356 # ffffffffc0206b88 <default_pmm_manager+0x6e0>
+ffffffffc0202cf4:	10000513          	li	a0,256
+ffffffffc0202cf8:	1b7020ef          	jal	ra,ffffffffc02056ae <strcpy>
     assert(strcmp((void *)0x100, (void *)(0x100 + PGSIZE)) == 0);
-ffffffffc0202d2c:	10040593          	addi	a1,s0,256
-ffffffffc0202d30:	10000513          	li	a0,256
-ffffffffc0202d34:	0a1020ef          	jal	ra,ffffffffc02055d4 <strcmp>
-ffffffffc0202d38:	3e051d63          	bnez	a0,ffffffffc0203132 <pmm_init+0x8b4>
+ffffffffc0202cfc:	10040593          	addi	a1,s0,256
+ffffffffc0202d00:	10000513          	li	a0,256
+ffffffffc0202d04:	1bd020ef          	jal	ra,ffffffffc02056c0 <strcmp>
+ffffffffc0202d08:	3e051d63          	bnez	a0,ffffffffc0203102 <pmm_init+0x8b4>
     return page - pages + nbase;
-ffffffffc0202d3c:	000bb683          	ld	a3,0(s7)
-ffffffffc0202d40:	00080737          	lui	a4,0x80
+ffffffffc0202d0c:	000bb683          	ld	a3,0(s7)
+ffffffffc0202d10:	00080737          	lui	a4,0x80
     return KADDR(page2pa(page));
-ffffffffc0202d44:	547d                	li	s0,-1
+ffffffffc0202d14:	547d                	li	s0,-1
     return page - pages + nbase;
-ffffffffc0202d46:	40da06b3          	sub	a3,s4,a3
-ffffffffc0202d4a:	8699                	srai	a3,a3,0x6
+ffffffffc0202d16:	40da06b3          	sub	a3,s4,a3
+ffffffffc0202d1a:	8699                	srai	a3,a3,0x6
     return KADDR(page2pa(page));
-ffffffffc0202d4c:	00093783          	ld	a5,0(s2)
+ffffffffc0202d1c:	00093783          	ld	a5,0(s2)
     return page - pages + nbase;
-ffffffffc0202d50:	96ba                	add	a3,a3,a4
+ffffffffc0202d20:	96ba                	add	a3,a3,a4
     return KADDR(page2pa(page));
-ffffffffc0202d52:	8031                	srli	s0,s0,0xc
-ffffffffc0202d54:	0086f733          	and	a4,a3,s0
+ffffffffc0202d22:	8031                	srli	s0,s0,0xc
+ffffffffc0202d24:	0086f733          	and	a4,a3,s0
     return page2ppn(page) << PGSHIFT;
-ffffffffc0202d58:	06b2                	slli	a3,a3,0xc
+ffffffffc0202d28:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
-ffffffffc0202d5a:	62f77d63          	bgeu	a4,a5,ffffffffc0203394 <pmm_init+0xb16>
+ffffffffc0202d2a:	62f77d63          	bgeu	a4,a5,ffffffffc0203364 <pmm_init+0xb16>
 
     *(char *)(page2kva(p) + 0x100) = '\0';
-ffffffffc0202d5e:	0009b783          	ld	a5,0(s3)
+ffffffffc0202d2e:	0009b783          	ld	a5,0(s3)
     assert(strlen((const char *)0x100) == 0);
-ffffffffc0202d62:	10000513          	li	a0,256
+ffffffffc0202d32:	10000513          	li	a0,256
     *(char *)(page2kva(p) + 0x100) = '\0';
-ffffffffc0202d66:	96be                	add	a3,a3,a5
-ffffffffc0202d68:	10068023          	sb	zero,256(a3)
+ffffffffc0202d36:	96be                	add	a3,a3,a5
+ffffffffc0202d38:	10068023          	sb	zero,256(a3)
     assert(strlen((const char *)0x100) == 0);
-ffffffffc0202d6c:	021020ef          	jal	ra,ffffffffc020558c <strlen>
-ffffffffc0202d70:	2c051563          	bnez	a0,ffffffffc020303a <pmm_init+0x7bc>
+ffffffffc0202d3c:	13d020ef          	jal	ra,ffffffffc0205678 <strlen>
+ffffffffc0202d40:	2c051563          	bnez	a0,ffffffffc020300a <pmm_init+0x7bc>
 
     pde_t *pd1 = boot_pgdir_va, *pd0 = page2kva(pde2page(boot_pgdir_va[0]));
-ffffffffc0202d74:	0004ba83          	ld	s5,0(s1)
+ffffffffc0202d44:	0004ba83          	ld	s5,0(s1)
     if (PPN(pa) >= npage)
-ffffffffc0202d78:	00093783          	ld	a5,0(s2)
+ffffffffc0202d48:	00093783          	ld	a5,0(s2)
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202d7c:	000ab683          	ld	a3,0(s5) # fffffffffffff000 <end+0x3fd5479c>
-ffffffffc0202d80:	068a                	slli	a3,a3,0x2
-ffffffffc0202d82:	82b1                	srli	a3,a3,0xc
+ffffffffc0202d4c:	000ab683          	ld	a3,0(s5) # fffffffffffff000 <end+0x3fd54804>
+ffffffffc0202d50:	068a                	slli	a3,a3,0x2
+ffffffffc0202d52:	82b1                	srli	a3,a3,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202d84:	2af6f963          	bgeu	a3,a5,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202d54:	2af6f963          	bgeu	a3,a5,ffffffffc0203006 <pmm_init+0x7b8>
     return KADDR(page2pa(page));
-ffffffffc0202d88:	8c75                	and	s0,s0,a3
+ffffffffc0202d58:	8c75                	and	s0,s0,a3
     return page2ppn(page) << PGSHIFT;
-ffffffffc0202d8a:	06b2                	slli	a3,a3,0xc
+ffffffffc0202d5a:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
-ffffffffc0202d8c:	60f47463          	bgeu	s0,a5,ffffffffc0203394 <pmm_init+0xb16>
-ffffffffc0202d90:	0009b403          	ld	s0,0(s3)
-ffffffffc0202d94:	9436                	add	s0,s0,a3
-ffffffffc0202d96:	100027f3          	csrr	a5,sstatus
-ffffffffc0202d9a:	8b89                	andi	a5,a5,2
-ffffffffc0202d9c:	1c079a63          	bnez	a5,ffffffffc0202f70 <pmm_init+0x6f2>
+ffffffffc0202d5c:	60f47463          	bgeu	s0,a5,ffffffffc0203364 <pmm_init+0xb16>
+ffffffffc0202d60:	0009b403          	ld	s0,0(s3)
+ffffffffc0202d64:	9436                	add	s0,s0,a3
+ffffffffc0202d66:	100027f3          	csrr	a5,sstatus
+ffffffffc0202d6a:	8b89                	andi	a5,a5,2
+ffffffffc0202d6c:	1c079a63          	bnez	a5,ffffffffc0202f40 <pmm_init+0x6f2>
         pmm_manager->free_pages(base, n);
-ffffffffc0202da0:	000b3783          	ld	a5,0(s6)
-ffffffffc0202da4:	4585                	li	a1,1
-ffffffffc0202da6:	8552                	mv	a0,s4
+ffffffffc0202d70:	000b3783          	ld	a5,0(s6)
+ffffffffc0202d74:	4585                	li	a1,1
+ffffffffc0202d76:	8552                	mv	a0,s4
+ffffffffc0202d78:	739c                	ld	a5,32(a5)
+ffffffffc0202d7a:	9782                	jalr	a5
+    return pa2page(PDE_ADDR(pde));
+ffffffffc0202d7c:	601c                	ld	a5,0(s0)
+    if (PPN(pa) >= npage)
+ffffffffc0202d7e:	00093703          	ld	a4,0(s2)
+    return pa2page(PDE_ADDR(pde));
+ffffffffc0202d82:	078a                	slli	a5,a5,0x2
+ffffffffc0202d84:	83b1                	srli	a5,a5,0xc
+    if (PPN(pa) >= npage)
+ffffffffc0202d86:	28e7f063          	bgeu	a5,a4,ffffffffc0203006 <pmm_init+0x7b8>
+    return &pages[PPN(pa) - nbase];
+ffffffffc0202d8a:	000bb503          	ld	a0,0(s7)
+ffffffffc0202d8e:	fff80737          	lui	a4,0xfff80
+ffffffffc0202d92:	97ba                	add	a5,a5,a4
+ffffffffc0202d94:	079a                	slli	a5,a5,0x6
+ffffffffc0202d96:	953e                	add	a0,a0,a5
+ffffffffc0202d98:	100027f3          	csrr	a5,sstatus
+ffffffffc0202d9c:	8b89                	andi	a5,a5,2
+ffffffffc0202d9e:	1e079b63          	bnez	a5,ffffffffc0202f94 <pmm_init+0x746>
+ffffffffc0202da2:	000b3783          	ld	a5,0(s6)
+ffffffffc0202da6:	4585                	li	a1,1
 ffffffffc0202da8:	739c                	ld	a5,32(a5)
 ffffffffc0202daa:	9782                	jalr	a5
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202dac:	601c                	ld	a5,0(s0)
+ffffffffc0202dac:	000ab783          	ld	a5,0(s5)
     if (PPN(pa) >= npage)
-ffffffffc0202dae:	00093703          	ld	a4,0(s2)
+ffffffffc0202db0:	00093703          	ld	a4,0(s2)
     return pa2page(PDE_ADDR(pde));
-ffffffffc0202db2:	078a                	slli	a5,a5,0x2
-ffffffffc0202db4:	83b1                	srli	a5,a5,0xc
+ffffffffc0202db4:	078a                	slli	a5,a5,0x2
+ffffffffc0202db6:	83b1                	srli	a5,a5,0xc
     if (PPN(pa) >= npage)
-ffffffffc0202db6:	28e7f063          	bgeu	a5,a4,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202db8:	24e7f763          	bgeu	a5,a4,ffffffffc0203006 <pmm_init+0x7b8>
     return &pages[PPN(pa) - nbase];
-ffffffffc0202dba:	000bb503          	ld	a0,0(s7)
-ffffffffc0202dbe:	fff80737          	lui	a4,0xfff80
-ffffffffc0202dc2:	97ba                	add	a5,a5,a4
-ffffffffc0202dc4:	079a                	slli	a5,a5,0x6
-ffffffffc0202dc6:	953e                	add	a0,a0,a5
-ffffffffc0202dc8:	100027f3          	csrr	a5,sstatus
-ffffffffc0202dcc:	8b89                	andi	a5,a5,2
-ffffffffc0202dce:	1e079b63          	bnez	a5,ffffffffc0202fc4 <pmm_init+0x746>
-ffffffffc0202dd2:	000b3783          	ld	a5,0(s6)
-ffffffffc0202dd6:	4585                	li	a1,1
-ffffffffc0202dd8:	739c                	ld	a5,32(a5)
-ffffffffc0202dda:	9782                	jalr	a5
-    return pa2page(PDE_ADDR(pde));
-ffffffffc0202ddc:	000ab783          	ld	a5,0(s5)
-    if (PPN(pa) >= npage)
-ffffffffc0202de0:	00093703          	ld	a4,0(s2)
-    return pa2page(PDE_ADDR(pde));
-ffffffffc0202de4:	078a                	slli	a5,a5,0x2
-ffffffffc0202de6:	83b1                	srli	a5,a5,0xc
-    if (PPN(pa) >= npage)
-ffffffffc0202de8:	24e7f763          	bgeu	a5,a4,ffffffffc0203036 <pmm_init+0x7b8>
-    return &pages[PPN(pa) - nbase];
-ffffffffc0202dec:	000bb503          	ld	a0,0(s7)
-ffffffffc0202df0:	fff80737          	lui	a4,0xfff80
-ffffffffc0202df4:	97ba                	add	a5,a5,a4
-ffffffffc0202df6:	079a                	slli	a5,a5,0x6
-ffffffffc0202df8:	953e                	add	a0,a0,a5
-ffffffffc0202dfa:	100027f3          	csrr	a5,sstatus
-ffffffffc0202dfe:	8b89                	andi	a5,a5,2
-ffffffffc0202e00:	18079363          	bnez	a5,ffffffffc0202f86 <pmm_init+0x708>
-ffffffffc0202e04:	000b3783          	ld	a5,0(s6)
-ffffffffc0202e08:	4585                	li	a1,1
-ffffffffc0202e0a:	739c                	ld	a5,32(a5)
-ffffffffc0202e0c:	9782                	jalr	a5
+ffffffffc0202dbc:	000bb503          	ld	a0,0(s7)
+ffffffffc0202dc0:	fff80737          	lui	a4,0xfff80
+ffffffffc0202dc4:	97ba                	add	a5,a5,a4
+ffffffffc0202dc6:	079a                	slli	a5,a5,0x6
+ffffffffc0202dc8:	953e                	add	a0,a0,a5
+ffffffffc0202dca:	100027f3          	csrr	a5,sstatus
+ffffffffc0202dce:	8b89                	andi	a5,a5,2
+ffffffffc0202dd0:	18079363          	bnez	a5,ffffffffc0202f56 <pmm_init+0x708>
+ffffffffc0202dd4:	000b3783          	ld	a5,0(s6)
+ffffffffc0202dd8:	4585                	li	a1,1
+ffffffffc0202dda:	739c                	ld	a5,32(a5)
+ffffffffc0202ddc:	9782                	jalr	a5
     free_page(p);
     free_page(pde2page(pd0[0]));
     free_page(pde2page(pd1[0]));
     boot_pgdir_va[0] = 0;
-ffffffffc0202e0e:	609c                	ld	a5,0(s1)
-ffffffffc0202e10:	0007b023          	sd	zero,0(a5)
+ffffffffc0202dde:	609c                	ld	a5,0(s1)
+ffffffffc0202de0:	0007b023          	sd	zero,0(a5)
     asm volatile("sfence.vma");
-ffffffffc0202e14:	12000073          	sfence.vma
-ffffffffc0202e18:	100027f3          	csrr	a5,sstatus
-ffffffffc0202e1c:	8b89                	andi	a5,a5,2
-ffffffffc0202e1e:	18079963          	bnez	a5,ffffffffc0202fb0 <pmm_init+0x732>
+ffffffffc0202de4:	12000073          	sfence.vma
+ffffffffc0202de8:	100027f3          	csrr	a5,sstatus
+ffffffffc0202dec:	8b89                	andi	a5,a5,2
+ffffffffc0202dee:	18079963          	bnez	a5,ffffffffc0202f80 <pmm_init+0x732>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202e22:	000b3783          	ld	a5,0(s6)
-ffffffffc0202e26:	779c                	ld	a5,40(a5)
-ffffffffc0202e28:	9782                	jalr	a5
-ffffffffc0202e2a:	842a                	mv	s0,a0
+ffffffffc0202df2:	000b3783          	ld	a5,0(s6)
+ffffffffc0202df6:	779c                	ld	a5,40(a5)
+ffffffffc0202df8:	9782                	jalr	a5
+ffffffffc0202dfa:	842a                	mv	s0,a0
     flush_tlb();
 
     assert(nr_free_store == nr_free_pages());
-ffffffffc0202e2c:	348c1363          	bne	s8,s0,ffffffffc0203172 <pmm_init+0x8f4>
+ffffffffc0202dfc:	348c1363          	bne	s8,s0,ffffffffc0203142 <pmm_init+0x8f4>
 
     cprintf("check_boot_pgdir() succeeded!\n");
-ffffffffc0202e30:	00004517          	auipc	a0,0x4
-ffffffffc0202e34:	ce050513          	addi	a0,a0,-800 # ffffffffc0206b10 <default_pmm_manager+0x758>
-ffffffffc0202e38:	b5cfd0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0202e00:	00004517          	auipc	a0,0x4
+ffffffffc0202e04:	e0050513          	addi	a0,a0,-512 # ffffffffc0206c00 <default_pmm_manager+0x758>
+ffffffffc0202e08:	b8cfd0ef          	jal	ra,ffffffffc0200194 <cprintf>
 }
-ffffffffc0202e3c:	7406                	ld	s0,96(sp)
-ffffffffc0202e3e:	70a6                	ld	ra,104(sp)
-ffffffffc0202e40:	64e6                	ld	s1,88(sp)
-ffffffffc0202e42:	6946                	ld	s2,80(sp)
-ffffffffc0202e44:	69a6                	ld	s3,72(sp)
-ffffffffc0202e46:	6a06                	ld	s4,64(sp)
-ffffffffc0202e48:	7ae2                	ld	s5,56(sp)
-ffffffffc0202e4a:	7b42                	ld	s6,48(sp)
-ffffffffc0202e4c:	7ba2                	ld	s7,40(sp)
-ffffffffc0202e4e:	7c02                	ld	s8,32(sp)
-ffffffffc0202e50:	6ce2                	ld	s9,24(sp)
-ffffffffc0202e52:	6165                	addi	sp,sp,112
+ffffffffc0202e0c:	7406                	ld	s0,96(sp)
+ffffffffc0202e0e:	70a6                	ld	ra,104(sp)
+ffffffffc0202e10:	64e6                	ld	s1,88(sp)
+ffffffffc0202e12:	6946                	ld	s2,80(sp)
+ffffffffc0202e14:	69a6                	ld	s3,72(sp)
+ffffffffc0202e16:	6a06                	ld	s4,64(sp)
+ffffffffc0202e18:	7ae2                	ld	s5,56(sp)
+ffffffffc0202e1a:	7b42                	ld	s6,48(sp)
+ffffffffc0202e1c:	7ba2                	ld	s7,40(sp)
+ffffffffc0202e1e:	7c02                	ld	s8,32(sp)
+ffffffffc0202e20:	6ce2                	ld	s9,24(sp)
+ffffffffc0202e22:	6165                	addi	sp,sp,112
     kmalloc_init();
-ffffffffc0202e54:	cedfe06f          	j	ffffffffc0201b40 <kmalloc_init>
+ffffffffc0202e24:	d1dfe06f          	j	ffffffffc0201b40 <kmalloc_init>
     pages = (struct Page *)ROUNDUP((uintptr_t)end, PGSIZE);
-ffffffffc0202e58:	76fd                	lui	a3,0xfffff
-ffffffffc0202e5a:	000a9797          	auipc	a5,0xa9
-ffffffffc0202e5e:	a0978793          	addi	a5,a5,-1527 # ffffffffc02ab863 <end+0xfff>
-ffffffffc0202e62:	8ff5                	and	a5,a5,a3
+ffffffffc0202e28:	76fd                	lui	a3,0xfffff
+ffffffffc0202e2a:	000a9797          	auipc	a5,0xa9
+ffffffffc0202e2e:	9d178793          	addi	a5,a5,-1583 # ffffffffc02ab7fb <end+0xfff>
+ffffffffc0202e32:	8ff5                	and	a5,a5,a3
     npage = PPN(mem_end);
-ffffffffc0202e64:	000a8917          	auipc	s2,0xa8
-ffffffffc0202e68:	9bc90913          	addi	s2,s2,-1604 # ffffffffc02aa820 <npage>
+ffffffffc0202e34:	000a8917          	auipc	s2,0xa8
+ffffffffc0202e38:	98490913          	addi	s2,s2,-1660 # ffffffffc02aa7b8 <npage>
     pages = (struct Page *)ROUNDUP((uintptr_t)end, PGSIZE);
-ffffffffc0202e6c:	000a8b97          	auipc	s7,0xa8
-ffffffffc0202e70:	9bcb8b93          	addi	s7,s7,-1604 # ffffffffc02aa828 <pages>
+ffffffffc0202e3c:	000a8b97          	auipc	s7,0xa8
+ffffffffc0202e40:	984b8b93          	addi	s7,s7,-1660 # ffffffffc02aa7c0 <pages>
     npage = PPN(mem_end);
-ffffffffc0202e74:	000886b7          	lui	a3,0x88
-ffffffffc0202e78:	00d93023          	sd	a3,0(s2)
+ffffffffc0202e44:	000886b7          	lui	a3,0x88
+ffffffffc0202e48:	00d93023          	sd	a3,0(s2)
     pages = (struct Page *)ROUNDUP((uintptr_t)end, PGSIZE);
-ffffffffc0202e7c:	00fbb023          	sd	a5,0(s7)
+ffffffffc0202e4c:	00fbb023          	sd	a5,0(s7)
     size_t nr_pages = npage - nbase;
-ffffffffc0202e80:	68a1                	lui	a7,0x8
+ffffffffc0202e50:	68a1                	lui	a7,0x8
         mem_end = (KERNTOP - PHYSICAL_MEMORY_OFFSET);
-ffffffffc0202e82:	84ba                	mv	s1,a4
-ffffffffc0202e84:	b46d                	j	ffffffffc020292e <pmm_init+0xb0>
+ffffffffc0202e52:	84ba                	mv	s1,a4
+ffffffffc0202e54:	b46d                	j	ffffffffc02028fe <pmm_init+0xb0>
         intr_disable();
-ffffffffc0202e86:	aeffd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202e56:	b1ffd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202e8a:	000b3783          	ld	a5,0(s6)
-ffffffffc0202e8e:	779c                	ld	a5,40(a5)
-ffffffffc0202e90:	9782                	jalr	a5
-ffffffffc0202e92:	842a                	mv	s0,a0
+ffffffffc0202e5a:	000b3783          	ld	a5,0(s6)
+ffffffffc0202e5e:	779c                	ld	a5,40(a5)
+ffffffffc0202e60:	9782                	jalr	a5
+ffffffffc0202e62:	842a                	mv	s0,a0
         intr_enable();
-ffffffffc0202e94:	adbfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202e98:	beb1                	j	ffffffffc02029f4 <pmm_init+0x176>
+ffffffffc0202e64:	b0bfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202e68:	beb1                	j	ffffffffc02029c4 <pmm_init+0x176>
     if (PPN(pa) >= npage)
-ffffffffc0202e9a:	00093703          	ld	a4,0(s2)
-ffffffffc0202e9e:	00c45793          	srli	a5,s0,0xc
-ffffffffc0202ea2:	18e7fa63          	bgeu	a5,a4,ffffffffc0203036 <pmm_init+0x7b8>
+ffffffffc0202e6a:	00093703          	ld	a4,0(s2)
+ffffffffc0202e6e:	00c45793          	srli	a5,s0,0xc
+ffffffffc0202e72:	18e7fa63          	bgeu	a5,a4,ffffffffc0203006 <pmm_init+0x7b8>
     pmm_manager->init_memmap(base, n);
-ffffffffc0202ea6:	000b3703          	ld	a4,0(s6)
+ffffffffc0202e76:	000b3703          	ld	a4,0(s6)
     return &pages[PPN(pa) - nbase];
-ffffffffc0202eaa:	000bb503          	ld	a0,0(s7)
-ffffffffc0202eae:	fff806b7          	lui	a3,0xfff80
-ffffffffc0202eb2:	97b6                	add	a5,a5,a3
-ffffffffc0202eb4:	6b18                	ld	a4,16(a4)
+ffffffffc0202e7a:	000bb503          	ld	a0,0(s7)
+ffffffffc0202e7e:	fff806b7          	lui	a3,0xfff80
+ffffffffc0202e82:	97b6                	add	a5,a5,a3
+ffffffffc0202e84:	6b18                	ld	a4,16(a4)
         init_memmap(pa2page(free_start), (free_end - free_start) / PGSIZE);
-ffffffffc0202eb6:	408485b3          	sub	a1,s1,s0
-ffffffffc0202eba:	079a                	slli	a5,a5,0x6
+ffffffffc0202e86:	408485b3          	sub	a1,s1,s0
+ffffffffc0202e8a:	079a                	slli	a5,a5,0x6
     pmm_manager->init_memmap(base, n);
-ffffffffc0202ebc:	81b1                	srli	a1,a1,0xc
-ffffffffc0202ebe:	953e                	add	a0,a0,a5
-ffffffffc0202ec0:	9702                	jalr	a4
+ffffffffc0202e8c:	81b1                	srli	a1,a1,0xc
+ffffffffc0202e8e:	953e                	add	a0,a0,a5
+ffffffffc0202e90:	9702                	jalr	a4
 }
-ffffffffc0202ec2:	b4cd                	j	ffffffffc02029a4 <pmm_init+0x126>
+ffffffffc0202e92:	b4cd                	j	ffffffffc0202974 <pmm_init+0x126>
         intr_disable();
-ffffffffc0202ec4:	ab1fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202e94:	ae1fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         page = pmm_manager->alloc_pages(n);
-ffffffffc0202ec8:	000b3783          	ld	a5,0(s6)
-ffffffffc0202ecc:	4505                	li	a0,1
-ffffffffc0202ece:	6f9c                	ld	a5,24(a5)
+ffffffffc0202e98:	000b3783          	ld	a5,0(s6)
+ffffffffc0202e9c:	4505                	li	a0,1
+ffffffffc0202e9e:	6f9c                	ld	a5,24(a5)
+ffffffffc0202ea0:	9782                	jalr	a5
+ffffffffc0202ea2:	8c2a                	mv	s8,a0
+        intr_enable();
+ffffffffc0202ea4:	acbfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202ea8:	beed                	j	ffffffffc0202aa2 <pmm_init+0x254>
+        intr_disable();
+ffffffffc0202eaa:	acbfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202eae:	000b3783          	ld	a5,0(s6)
+ffffffffc0202eb2:	4505                	li	a0,1
+ffffffffc0202eb4:	6f9c                	ld	a5,24(a5)
+ffffffffc0202eb6:	9782                	jalr	a5
+ffffffffc0202eb8:	8a2a                	mv	s4,a0
+        intr_enable();
+ffffffffc0202eba:	ab5fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202ebe:	b691                	j	ffffffffc0202a02 <pmm_init+0x1b4>
+ffffffffc0202ec0:	e42a                	sd	a0,8(sp)
+        intr_disable();
+ffffffffc0202ec2:	ab3fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+        pmm_manager->free_pages(base, n);
+ffffffffc0202ec6:	000b3783          	ld	a5,0(s6)
+ffffffffc0202eca:	6522                	ld	a0,8(sp)
+ffffffffc0202ecc:	4585                	li	a1,1
+ffffffffc0202ece:	739c                	ld	a5,32(a5)
 ffffffffc0202ed0:	9782                	jalr	a5
-ffffffffc0202ed2:	8c2a                	mv	s8,a0
         intr_enable();
-ffffffffc0202ed4:	a9bfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202ed8:	beed                	j	ffffffffc0202ad2 <pmm_init+0x254>
-        intr_disable();
-ffffffffc0202eda:	a9bfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-ffffffffc0202ede:	000b3783          	ld	a5,0(s6)
-ffffffffc0202ee2:	4505                	li	a0,1
-ffffffffc0202ee4:	6f9c                	ld	a5,24(a5)
-ffffffffc0202ee6:	9782                	jalr	a5
-ffffffffc0202ee8:	8a2a                	mv	s4,a0
-        intr_enable();
-ffffffffc0202eea:	a85fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202eee:	b691                	j	ffffffffc0202a32 <pmm_init+0x1b4>
-ffffffffc0202ef0:	e42a                	sd	a0,8(sp)
-        intr_disable();
-ffffffffc0202ef2:	a83fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-        pmm_manager->free_pages(base, n);
-ffffffffc0202ef6:	000b3783          	ld	a5,0(s6)
-ffffffffc0202efa:	6522                	ld	a0,8(sp)
-ffffffffc0202efc:	4585                	li	a1,1
-ffffffffc0202efe:	739c                	ld	a5,32(a5)
-ffffffffc0202f00:	9782                	jalr	a5
-        intr_enable();
-ffffffffc0202f02:	a6dfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202ed2:	a9dfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
     boot_pgdir_va[0] = 0;
-ffffffffc0202f06:	609c                	ld	a5,0(s1)
-ffffffffc0202f08:	0007b023          	sd	zero,0(a5)
+ffffffffc0202ed6:	609c                	ld	a5,0(s1)
+ffffffffc0202ed8:	0007b023          	sd	zero,0(a5)
     asm volatile("sfence.vma");
-ffffffffc0202f0c:	12000073          	sfence.vma
+ffffffffc0202edc:	12000073          	sfence.vma
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0202f10:	100027f3          	csrr	a5,sstatus
-ffffffffc0202f14:	8b89                	andi	a5,a5,2
-ffffffffc0202f16:	d2078ce3          	beqz	a5,ffffffffc0202c4e <pmm_init+0x3d0>
+ffffffffc0202ee0:	100027f3          	csrr	a5,sstatus
+ffffffffc0202ee4:	8b89                	andi	a5,a5,2
+ffffffffc0202ee6:	d2078ce3          	beqz	a5,ffffffffc0202c1e <pmm_init+0x3d0>
         intr_disable();
-ffffffffc0202f1a:	a5bfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202eea:	a8bfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202f1e:	000b3783          	ld	a5,0(s6)
-ffffffffc0202f22:	779c                	ld	a5,40(a5)
-ffffffffc0202f24:	9782                	jalr	a5
-ffffffffc0202f26:	8a2a                	mv	s4,a0
+ffffffffc0202eee:	000b3783          	ld	a5,0(s6)
+ffffffffc0202ef2:	779c                	ld	a5,40(a5)
+ffffffffc0202ef4:	9782                	jalr	a5
+ffffffffc0202ef6:	8a2a                	mv	s4,a0
         intr_enable();
-ffffffffc0202f28:	a47fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202f2c:	b335                	j	ffffffffc0202c58 <pmm_init+0x3da>
-ffffffffc0202f2e:	e42a                	sd	a0,8(sp)
+ffffffffc0202ef8:	a77fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202efc:	b335                	j	ffffffffc0202c28 <pmm_init+0x3da>
+ffffffffc0202efe:	e42a                	sd	a0,8(sp)
         intr_disable();
-ffffffffc0202f30:	a45fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202f00:	a75fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         pmm_manager->free_pages(base, n);
-ffffffffc0202f34:	000b3783          	ld	a5,0(s6)
-ffffffffc0202f38:	6522                	ld	a0,8(sp)
-ffffffffc0202f3a:	4585                	li	a1,1
-ffffffffc0202f3c:	739c                	ld	a5,32(a5)
-ffffffffc0202f3e:	9782                	jalr	a5
+ffffffffc0202f04:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f08:	6522                	ld	a0,8(sp)
+ffffffffc0202f0a:	4585                	li	a1,1
+ffffffffc0202f0c:	739c                	ld	a5,32(a5)
+ffffffffc0202f0e:	9782                	jalr	a5
         intr_enable();
-ffffffffc0202f40:	a2ffd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202f44:	b1d1                	j	ffffffffc0202c08 <pmm_init+0x38a>
+ffffffffc0202f10:	a5ffd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202f14:	b1d1                	j	ffffffffc0202bd8 <pmm_init+0x38a>
         intr_disable();
-ffffffffc0202f46:	a2ffd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202f16:	a5ffd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202f4a:	000b3783          	ld	a5,0(s6)
-ffffffffc0202f4e:	779c                	ld	a5,40(a5)
-ffffffffc0202f50:	9782                	jalr	a5
-ffffffffc0202f52:	8c2a                	mv	s8,a0
+ffffffffc0202f1a:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f1e:	779c                	ld	a5,40(a5)
+ffffffffc0202f20:	9782                	jalr	a5
+ffffffffc0202f22:	8c2a                	mv	s8,a0
         intr_enable();
-ffffffffc0202f54:	a1bfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202f58:	b315                	j	ffffffffc0202c7c <pmm_init+0x3fe>
+ffffffffc0202f24:	a4bfd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202f28:	b315                	j	ffffffffc0202c4c <pmm_init+0x3fe>
         intr_disable();
-ffffffffc0202f5a:	a1bfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202f2a:	a4bfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         page = pmm_manager->alloc_pages(n);
-ffffffffc0202f5e:	000b3783          	ld	a5,0(s6)
-ffffffffc0202f62:	4505                	li	a0,1
-ffffffffc0202f64:	6f9c                	ld	a5,24(a5)
+ffffffffc0202f2e:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f32:	4505                	li	a0,1
+ffffffffc0202f34:	6f9c                	ld	a5,24(a5)
+ffffffffc0202f36:	9782                	jalr	a5
+ffffffffc0202f38:	8a2a                	mv	s4,a0
+        intr_enable();
+ffffffffc0202f3a:	a35fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202f3e:	bb95                	j	ffffffffc0202cb2 <pmm_init+0x464>
+        intr_disable();
+ffffffffc0202f40:	a35fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+        pmm_manager->free_pages(base, n);
+ffffffffc0202f44:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f48:	4585                	li	a1,1
+ffffffffc0202f4a:	8552                	mv	a0,s4
+ffffffffc0202f4c:	739c                	ld	a5,32(a5)
+ffffffffc0202f4e:	9782                	jalr	a5
+        intr_enable();
+ffffffffc0202f50:	a1ffd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202f54:	b525                	j	ffffffffc0202d7c <pmm_init+0x52e>
+ffffffffc0202f56:	e42a                	sd	a0,8(sp)
+        intr_disable();
+ffffffffc0202f58:	a1dfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202f5c:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f60:	6522                	ld	a0,8(sp)
+ffffffffc0202f62:	4585                	li	a1,1
+ffffffffc0202f64:	739c                	ld	a5,32(a5)
 ffffffffc0202f66:	9782                	jalr	a5
-ffffffffc0202f68:	8a2a                	mv	s4,a0
         intr_enable();
-ffffffffc0202f6a:	a05fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202f6e:	bb95                	j	ffffffffc0202ce2 <pmm_init+0x464>
-        intr_disable();
-ffffffffc0202f70:	a05fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-        pmm_manager->free_pages(base, n);
-ffffffffc0202f74:	000b3783          	ld	a5,0(s6)
-ffffffffc0202f78:	4585                	li	a1,1
-ffffffffc0202f7a:	8552                	mv	a0,s4
-ffffffffc0202f7c:	739c                	ld	a5,32(a5)
-ffffffffc0202f7e:	9782                	jalr	a5
-        intr_enable();
-ffffffffc0202f80:	9effd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202f84:	b525                	j	ffffffffc0202dac <pmm_init+0x52e>
-ffffffffc0202f86:	e42a                	sd	a0,8(sp)
-        intr_disable();
-ffffffffc0202f88:	9edfd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-ffffffffc0202f8c:	000b3783          	ld	a5,0(s6)
-ffffffffc0202f90:	6522                	ld	a0,8(sp)
-ffffffffc0202f92:	4585                	li	a1,1
-ffffffffc0202f94:	739c                	ld	a5,32(a5)
-ffffffffc0202f96:	9782                	jalr	a5
-        intr_enable();
-ffffffffc0202f98:	9d7fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202f68:	a07fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
     boot_pgdir_va[0] = 0;
-ffffffffc0202f9c:	609c                	ld	a5,0(s1)
-ffffffffc0202f9e:	0007b023          	sd	zero,0(a5)
-ffffffffc0202fa2:	12000073          	sfence.vma
+ffffffffc0202f6c:	609c                	ld	a5,0(s1)
+ffffffffc0202f6e:	0007b023          	sd	zero,0(a5)
+ffffffffc0202f72:	12000073          	sfence.vma
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0202fa6:	100027f3          	csrr	a5,sstatus
-ffffffffc0202faa:	8b89                	andi	a5,a5,2
-ffffffffc0202fac:	e6078be3          	beqz	a5,ffffffffc0202e22 <pmm_init+0x5a4>
+ffffffffc0202f76:	100027f3          	csrr	a5,sstatus
+ffffffffc0202f7a:	8b89                	andi	a5,a5,2
+ffffffffc0202f7c:	e6078be3          	beqz	a5,ffffffffc0202df2 <pmm_init+0x5a4>
         intr_disable();
-ffffffffc0202fb0:	9c5fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202f80:	9f5fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         ret = pmm_manager->nr_free_pages();
-ffffffffc0202fb4:	000b3783          	ld	a5,0(s6)
-ffffffffc0202fb8:	779c                	ld	a5,40(a5)
-ffffffffc0202fba:	9782                	jalr	a5
-ffffffffc0202fbc:	842a                	mv	s0,a0
+ffffffffc0202f84:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f88:	779c                	ld	a5,40(a5)
+ffffffffc0202f8a:	9782                	jalr	a5
+ffffffffc0202f8c:	842a                	mv	s0,a0
         intr_enable();
-ffffffffc0202fbe:	9b1fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202fc2:	b5ad                	j	ffffffffc0202e2c <pmm_init+0x5ae>
-ffffffffc0202fc4:	e42a                	sd	a0,8(sp)
+ffffffffc0202f8e:	9e1fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202f92:	b5ad                	j	ffffffffc0202dfc <pmm_init+0x5ae>
+ffffffffc0202f94:	e42a                	sd	a0,8(sp)
         intr_disable();
-ffffffffc0202fc6:	9affd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0202f96:	9dffd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         pmm_manager->free_pages(base, n);
-ffffffffc0202fca:	000b3783          	ld	a5,0(s6)
-ffffffffc0202fce:	6522                	ld	a0,8(sp)
-ffffffffc0202fd0:	4585                	li	a1,1
-ffffffffc0202fd2:	739c                	ld	a5,32(a5)
-ffffffffc0202fd4:	9782                	jalr	a5
+ffffffffc0202f9a:	000b3783          	ld	a5,0(s6)
+ffffffffc0202f9e:	6522                	ld	a0,8(sp)
+ffffffffc0202fa0:	4585                	li	a1,1
+ffffffffc0202fa2:	739c                	ld	a5,32(a5)
+ffffffffc0202fa4:	9782                	jalr	a5
         intr_enable();
-ffffffffc0202fd6:	999fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0202fda:	b509                	j	ffffffffc0202ddc <pmm_init+0x55e>
+ffffffffc0202fa6:	9c9fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0202faa:	b509                	j	ffffffffc0202dac <pmm_init+0x55e>
         assert((ptep = get_pte(boot_pgdir_va, (uintptr_t)KADDR(i), 0)) != NULL);
-ffffffffc0202fdc:	86a2                	mv	a3,s0
-ffffffffc0202fde:	00003617          	auipc	a2,0x3
-ffffffffc0202fe2:	41260613          	addi	a2,a2,1042 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc0202fe6:	26500593          	li	a1,613
-ffffffffc0202fea:	00003517          	auipc	a0,0x3
-ffffffffc0202fee:	51e50513          	addi	a0,a0,1310 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0202ff2:	c5cfd0ef          	jal	ra,ffffffffc020044e <__panic>
-ffffffffc0202ff6:	00004697          	auipc	a3,0x4
-ffffffffc0202ffa:	97a68693          	addi	a3,a3,-1670 # ffffffffc0206970 <default_pmm_manager+0x5b8>
-ffffffffc0202ffe:	00003617          	auipc	a2,0x3
-ffffffffc0203002:	00a60613          	addi	a2,a2,10 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203006:	26500593          	li	a1,613
-ffffffffc020300a:	00003517          	auipc	a0,0x3
-ffffffffc020300e:	4fe50513          	addi	a0,a0,1278 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203012:	c3cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0202fac:	86a2                	mv	a3,s0
+ffffffffc0202fae:	00003617          	auipc	a2,0x3
+ffffffffc0202fb2:	53260613          	addi	a2,a2,1330 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0202fb6:	26100593          	li	a1,609
+ffffffffc0202fba:	00003517          	auipc	a0,0x3
+ffffffffc0202fbe:	63e50513          	addi	a0,a0,1598 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0202fc2:	c8cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0202fc6:	00004697          	auipc	a3,0x4
+ffffffffc0202fca:	a9a68693          	addi	a3,a3,-1382 # ffffffffc0206a60 <default_pmm_manager+0x5b8>
+ffffffffc0202fce:	00003617          	auipc	a2,0x3
+ffffffffc0202fd2:	12a60613          	addi	a2,a2,298 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0202fd6:	26100593          	li	a1,609
+ffffffffc0202fda:	00003517          	auipc	a0,0x3
+ffffffffc0202fde:	61e50513          	addi	a0,a0,1566 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0202fe2:	c6cfd0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(PTE_ADDR(*ptep) == i);
-ffffffffc0203016:	00004697          	auipc	a3,0x4
-ffffffffc020301a:	99a68693          	addi	a3,a3,-1638 # ffffffffc02069b0 <default_pmm_manager+0x5f8>
-ffffffffc020301e:	00003617          	auipc	a2,0x3
-ffffffffc0203022:	fea60613          	addi	a2,a2,-22 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203026:	26600593          	li	a1,614
-ffffffffc020302a:	00003517          	auipc	a0,0x3
-ffffffffc020302e:	4de50513          	addi	a0,a0,1246 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203032:	c1cfd0ef          	jal	ra,ffffffffc020044e <__panic>
-ffffffffc0203036:	cd1fe0ef          	jal	ra,ffffffffc0201d06 <pa2page.part.0>
+ffffffffc0202fe6:	00004697          	auipc	a3,0x4
+ffffffffc0202fea:	aba68693          	addi	a3,a3,-1350 # ffffffffc0206aa0 <default_pmm_manager+0x5f8>
+ffffffffc0202fee:	00003617          	auipc	a2,0x3
+ffffffffc0202ff2:	10a60613          	addi	a2,a2,266 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0202ff6:	26200593          	li	a1,610
+ffffffffc0202ffa:	00003517          	auipc	a0,0x3
+ffffffffc0202ffe:	5fe50513          	addi	a0,a0,1534 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203002:	c4cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203006:	d01fe0ef          	jal	ra,ffffffffc0201d06 <pa2page.part.0>
     assert(strlen((const char *)0x100) == 0);
-ffffffffc020303a:	00004697          	auipc	a3,0x4
-ffffffffc020303e:	aae68693          	addi	a3,a3,-1362 # ffffffffc0206ae8 <default_pmm_manager+0x730>
-ffffffffc0203042:	00003617          	auipc	a2,0x3
-ffffffffc0203046:	fc660613          	addi	a2,a2,-58 # ffffffffc0206008 <commands+0x748>
-ffffffffc020304a:	27700593          	li	a1,631
-ffffffffc020304e:	00003517          	auipc	a0,0x3
-ffffffffc0203052:	4ba50513          	addi	a0,a0,1210 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203056:	bf8fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020300a:	00004697          	auipc	a3,0x4
+ffffffffc020300e:	bce68693          	addi	a3,a3,-1074 # ffffffffc0206bd8 <default_pmm_manager+0x730>
+ffffffffc0203012:	00003617          	auipc	a2,0x3
+ffffffffc0203016:	0e660613          	addi	a2,a2,230 # ffffffffc02060f8 <commands+0x748>
+ffffffffc020301a:	27300593          	li	a1,627
+ffffffffc020301e:	00003517          	auipc	a0,0x3
+ffffffffc0203022:	5da50513          	addi	a0,a0,1498 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203026:	c28fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_insert(boot_pgdir_va, p, 0x100, PTE_W | PTE_R) == 0);
-ffffffffc020305a:	00004697          	auipc	a3,0x4
-ffffffffc020305e:	98668693          	addi	a3,a3,-1658 # ffffffffc02069e0 <default_pmm_manager+0x628>
-ffffffffc0203062:	00003617          	auipc	a2,0x3
-ffffffffc0203066:	fa660613          	addi	a2,a2,-90 # ffffffffc0206008 <commands+0x748>
-ffffffffc020306a:	26d00593          	li	a1,621
-ffffffffc020306e:	00003517          	auipc	a0,0x3
-ffffffffc0203072:	49a50513          	addi	a0,a0,1178 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203076:	bd8fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020302a:	00004697          	auipc	a3,0x4
+ffffffffc020302e:	aa668693          	addi	a3,a3,-1370 # ffffffffc0206ad0 <default_pmm_manager+0x628>
+ffffffffc0203032:	00003617          	auipc	a2,0x3
+ffffffffc0203036:	0c660613          	addi	a2,a2,198 # ffffffffc02060f8 <commands+0x748>
+ffffffffc020303a:	26900593          	li	a1,617
+ffffffffc020303e:	00003517          	auipc	a0,0x3
+ffffffffc0203042:	5ba50513          	addi	a0,a0,1466 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203046:	c08fd0ef          	jal	ra,ffffffffc020044e <__panic>
     boot_pgdir_pa = PADDR(boot_pgdir_va);
-ffffffffc020307a:	00003617          	auipc	a2,0x3
-ffffffffc020307e:	41e60613          	addi	a2,a2,1054 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc0203082:	0de00593          	li	a1,222
-ffffffffc0203086:	00003517          	auipc	a0,0x3
-ffffffffc020308a:	48250513          	addi	a0,a0,1154 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020308e:	bc0fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020304a:	00003617          	auipc	a2,0x3
+ffffffffc020304e:	53e60613          	addi	a2,a2,1342 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc0203052:	0de00593          	li	a1,222
+ffffffffc0203056:	00003517          	auipc	a0,0x3
+ffffffffc020305a:	5a250513          	addi	a0,a0,1442 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020305e:	bf0fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(npage <= KERNTOP / PGSIZE);
-ffffffffc0203092:	00003697          	auipc	a3,0x3
-ffffffffc0203096:	5b668693          	addi	a3,a3,1462 # ffffffffc0206648 <default_pmm_manager+0x290>
-ffffffffc020309a:	00003617          	auipc	a2,0x3
-ffffffffc020309e:	f6e60613          	addi	a2,a2,-146 # ffffffffc0206008 <commands+0x748>
-ffffffffc02030a2:	22600593          	li	a1,550
-ffffffffc02030a6:	00003517          	auipc	a0,0x3
-ffffffffc02030aa:	46250513          	addi	a0,a0,1122 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02030ae:	ba0fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203062:	00003697          	auipc	a3,0x3
+ffffffffc0203066:	6d668693          	addi	a3,a3,1750 # ffffffffc0206738 <default_pmm_manager+0x290>
+ffffffffc020306a:	00003617          	auipc	a2,0x3
+ffffffffc020306e:	08e60613          	addi	a2,a2,142 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203072:	22200593          	li	a1,546
+ffffffffc0203076:	00003517          	auipc	a0,0x3
+ffffffffc020307a:	58250513          	addi	a0,a0,1410 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020307e:	bd0fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(boot_pgdir_va != NULL && (uint32_t)PGOFF(boot_pgdir_va) == 0);
-ffffffffc02030b2:	00003697          	auipc	a3,0x3
-ffffffffc02030b6:	5b668693          	addi	a3,a3,1462 # ffffffffc0206668 <default_pmm_manager+0x2b0>
-ffffffffc02030ba:	00003617          	auipc	a2,0x3
-ffffffffc02030be:	f4e60613          	addi	a2,a2,-178 # ffffffffc0206008 <commands+0x748>
-ffffffffc02030c2:	22700593          	li	a1,551
-ffffffffc02030c6:	00003517          	auipc	a0,0x3
-ffffffffc02030ca:	44250513          	addi	a0,a0,1090 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02030ce:	b80fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203082:	00003697          	auipc	a3,0x3
+ffffffffc0203086:	6d668693          	addi	a3,a3,1750 # ffffffffc0206758 <default_pmm_manager+0x2b0>
+ffffffffc020308a:	00003617          	auipc	a2,0x3
+ffffffffc020308e:	06e60613          	addi	a2,a2,110 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203092:	22300593          	li	a1,547
+ffffffffc0203096:	00003517          	auipc	a0,0x3
+ffffffffc020309a:	56250513          	addi	a0,a0,1378 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020309e:	bb0fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p) == 1);
-ffffffffc02030d2:	00004697          	auipc	a3,0x4
-ffffffffc02030d6:	94e68693          	addi	a3,a3,-1714 # ffffffffc0206a20 <default_pmm_manager+0x668>
-ffffffffc02030da:	00003617          	auipc	a2,0x3
-ffffffffc02030de:	f2e60613          	addi	a2,a2,-210 # ffffffffc0206008 <commands+0x748>
-ffffffffc02030e2:	26e00593          	li	a1,622
-ffffffffc02030e6:	00003517          	auipc	a0,0x3
-ffffffffc02030ea:	42250513          	addi	a0,a0,1058 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02030ee:	b60fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02030a2:	00004697          	auipc	a3,0x4
+ffffffffc02030a6:	a6e68693          	addi	a3,a3,-1426 # ffffffffc0206b10 <default_pmm_manager+0x668>
+ffffffffc02030aa:	00003617          	auipc	a2,0x3
+ffffffffc02030ae:	04e60613          	addi	a2,a2,78 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02030b2:	26a00593          	li	a1,618
+ffffffffc02030b6:	00003517          	auipc	a0,0x3
+ffffffffc02030ba:	54250513          	addi	a0,a0,1346 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02030be:	b90fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_insert(boot_pgdir_va, p, 0x100 + PGSIZE, PTE_W | PTE_R) == 0);
-ffffffffc02030f2:	00004697          	auipc	a3,0x4
-ffffffffc02030f6:	94668693          	addi	a3,a3,-1722 # ffffffffc0206a38 <default_pmm_manager+0x680>
-ffffffffc02030fa:	00003617          	auipc	a2,0x3
-ffffffffc02030fe:	f0e60613          	addi	a2,a2,-242 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203102:	26f00593          	li	a1,623
-ffffffffc0203106:	00003517          	auipc	a0,0x3
-ffffffffc020310a:	40250513          	addi	a0,a0,1026 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020310e:	b40fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02030c2:	00004697          	auipc	a3,0x4
+ffffffffc02030c6:	a6668693          	addi	a3,a3,-1434 # ffffffffc0206b28 <default_pmm_manager+0x680>
+ffffffffc02030ca:	00003617          	auipc	a2,0x3
+ffffffffc02030ce:	02e60613          	addi	a2,a2,46 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02030d2:	26b00593          	li	a1,619
+ffffffffc02030d6:	00003517          	auipc	a0,0x3
+ffffffffc02030da:	52250513          	addi	a0,a0,1314 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02030de:	b70fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p) == 2);
-ffffffffc0203112:	00004697          	auipc	a3,0x4
-ffffffffc0203116:	96e68693          	addi	a3,a3,-1682 # ffffffffc0206a80 <default_pmm_manager+0x6c8>
-ffffffffc020311a:	00003617          	auipc	a2,0x3
-ffffffffc020311e:	eee60613          	addi	a2,a2,-274 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203122:	27000593          	li	a1,624
-ffffffffc0203126:	00003517          	auipc	a0,0x3
-ffffffffc020312a:	3e250513          	addi	a0,a0,994 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020312e:	b20fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02030e2:	00004697          	auipc	a3,0x4
+ffffffffc02030e6:	a8e68693          	addi	a3,a3,-1394 # ffffffffc0206b70 <default_pmm_manager+0x6c8>
+ffffffffc02030ea:	00003617          	auipc	a2,0x3
+ffffffffc02030ee:	00e60613          	addi	a2,a2,14 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02030f2:	26c00593          	li	a1,620
+ffffffffc02030f6:	00003517          	auipc	a0,0x3
+ffffffffc02030fa:	50250513          	addi	a0,a0,1282 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02030fe:	b50fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(strcmp((void *)0x100, (void *)(0x100 + PGSIZE)) == 0);
-ffffffffc0203132:	00004697          	auipc	a3,0x4
-ffffffffc0203136:	97e68693          	addi	a3,a3,-1666 # ffffffffc0206ab0 <default_pmm_manager+0x6f8>
-ffffffffc020313a:	00003617          	auipc	a2,0x3
-ffffffffc020313e:	ece60613          	addi	a2,a2,-306 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203142:	27400593          	li	a1,628
-ffffffffc0203146:	00003517          	auipc	a0,0x3
-ffffffffc020314a:	3c250513          	addi	a0,a0,962 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020314e:	b00fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203102:	00004697          	auipc	a3,0x4
+ffffffffc0203106:	a9e68693          	addi	a3,a3,-1378 # ffffffffc0206ba0 <default_pmm_manager+0x6f8>
+ffffffffc020310a:	00003617          	auipc	a2,0x3
+ffffffffc020310e:	fee60613          	addi	a2,a2,-18 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203112:	27000593          	li	a1,624
+ffffffffc0203116:	00003517          	auipc	a0,0x3
+ffffffffc020311a:	4e250513          	addi	a0,a0,1250 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020311e:	b30fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p1) == 0);
-ffffffffc0203152:	00003697          	auipc	a3,0x3
-ffffffffc0203156:	78e68693          	addi	a3,a3,1934 # ffffffffc02068e0 <default_pmm_manager+0x528>
-ffffffffc020315a:	00003617          	auipc	a2,0x3
-ffffffffc020315e:	eae60613          	addi	a2,a2,-338 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203162:	24b00593          	li	a1,587
-ffffffffc0203166:	00003517          	auipc	a0,0x3
-ffffffffc020316a:	3a250513          	addi	a0,a0,930 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020316e:	ae0fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203122:	00004697          	auipc	a3,0x4
+ffffffffc0203126:	8ae68693          	addi	a3,a3,-1874 # ffffffffc02069d0 <default_pmm_manager+0x528>
+ffffffffc020312a:	00003617          	auipc	a2,0x3
+ffffffffc020312e:	fce60613          	addi	a2,a2,-50 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203132:	24700593          	li	a1,583
+ffffffffc0203136:	00003517          	auipc	a0,0x3
+ffffffffc020313a:	4c250513          	addi	a0,a0,1218 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020313e:	b10fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(nr_free_store == nr_free_pages());
-ffffffffc0203172:	00003697          	auipc	a3,0x3
-ffffffffc0203176:	7b668693          	addi	a3,a3,1974 # ffffffffc0206928 <default_pmm_manager+0x570>
-ffffffffc020317a:	00003617          	auipc	a2,0x3
-ffffffffc020317e:	e8e60613          	addi	a2,a2,-370 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203182:	28000593          	li	a1,640
-ffffffffc0203186:	00003517          	auipc	a0,0x3
-ffffffffc020318a:	38250513          	addi	a0,a0,898 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc020318e:	ac0fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203142:	00004697          	auipc	a3,0x4
+ffffffffc0203146:	8d668693          	addi	a3,a3,-1834 # ffffffffc0206a18 <default_pmm_manager+0x570>
+ffffffffc020314a:	00003617          	auipc	a2,0x3
+ffffffffc020314e:	fae60613          	addi	a2,a2,-82 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203152:	27c00593          	li	a1,636
+ffffffffc0203156:	00003517          	auipc	a0,0x3
+ffffffffc020315a:	4a250513          	addi	a0,a0,1186 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020315e:	af0fd0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("page_init: invalid physical memory info from DTB");
-ffffffffc0203192:	00003617          	auipc	a2,0x3
-ffffffffc0203196:	3e660613          	addi	a2,a2,998 # ffffffffc0206578 <default_pmm_manager+0x1c0>
-ffffffffc020319a:	06400593          	li	a1,100
-ffffffffc020319e:	00003517          	auipc	a0,0x3
-ffffffffc02031a2:	36a50513          	addi	a0,a0,874 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02031a6:	aa8fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203162:	00003617          	auipc	a2,0x3
+ffffffffc0203166:	50660613          	addi	a2,a2,1286 # ffffffffc0206668 <default_pmm_manager+0x1c0>
+ffffffffc020316a:	06400593          	li	a1,100
+ffffffffc020316e:	00003517          	auipc	a0,0x3
+ffffffffc0203172:	48a50513          	addi	a0,a0,1162 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203176:	ad8fd0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("page_init: physical memory range is invalid");
-ffffffffc02031aa:	00003617          	auipc	a2,0x3
-ffffffffc02031ae:	40660613          	addi	a2,a2,1030 # ffffffffc02065b0 <default_pmm_manager+0x1f8>
-ffffffffc02031b2:	07200593          	li	a1,114
-ffffffffc02031b6:	00003517          	auipc	a0,0x3
-ffffffffc02031ba:	35250513          	addi	a0,a0,850 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02031be:	a90fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020317a:	00003617          	auipc	a2,0x3
+ffffffffc020317e:	52660613          	addi	a2,a2,1318 # ffffffffc02066a0 <default_pmm_manager+0x1f8>
+ffffffffc0203182:	07200593          	li	a1,114
+ffffffffc0203186:	00003517          	auipc	a0,0x3
+ffffffffc020318a:	47250513          	addi	a0,a0,1138 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc020318e:	ac0fd0ef          	jal	ra,ffffffffc020044e <__panic>
     uintptr_t pages_pa = PADDR(pages);
-ffffffffc02031c2:	86a2                	mv	a3,s0
-ffffffffc02031c4:	00003617          	auipc	a2,0x3
-ffffffffc02031c8:	2d460613          	addi	a2,a2,724 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc02031cc:	08700593          	li	a1,135
-ffffffffc02031d0:	00003517          	auipc	a0,0x3
-ffffffffc02031d4:	33850513          	addi	a0,a0,824 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02031d8:	a76fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203192:	86a2                	mv	a3,s0
+ffffffffc0203194:	00003617          	auipc	a2,0x3
+ffffffffc0203198:	3f460613          	addi	a2,a2,1012 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc020319c:	08700593          	li	a1,135
+ffffffffc02031a0:	00003517          	auipc	a0,0x3
+ffffffffc02031a4:	45850513          	addi	a0,a0,1112 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02031a8:	aa6fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((*ptep & PTE_U) == 0);
-ffffffffc02031dc:	00003697          	auipc	a3,0x3
-ffffffffc02031e0:	6ec68693          	addi	a3,a3,1772 # ffffffffc02068c8 <default_pmm_manager+0x510>
-ffffffffc02031e4:	00003617          	auipc	a2,0x3
-ffffffffc02031e8:	e2460613          	addi	a2,a2,-476 # ffffffffc0206008 <commands+0x748>
-ffffffffc02031ec:	24400593          	li	a1,580
-ffffffffc02031f0:	00003517          	auipc	a0,0x3
-ffffffffc02031f4:	31850513          	addi	a0,a0,792 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02031f8:	a56fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02031ac:	00004697          	auipc	a3,0x4
+ffffffffc02031b0:	80c68693          	addi	a3,a3,-2036 # ffffffffc02069b8 <default_pmm_manager+0x510>
+ffffffffc02031b4:	00003617          	auipc	a2,0x3
+ffffffffc02031b8:	f4460613          	addi	a2,a2,-188 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02031bc:	24000593          	li	a1,576
+ffffffffc02031c0:	00003517          	auipc	a0,0x3
+ffffffffc02031c4:	43850513          	addi	a0,a0,1080 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02031c8:	a86fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p1) == 1);
-ffffffffc02031fc:	00003697          	auipc	a3,0x3
-ffffffffc0203200:	55468693          	addi	a3,a3,1364 # ffffffffc0206750 <default_pmm_manager+0x398>
-ffffffffc0203204:	00003617          	auipc	a2,0x3
-ffffffffc0203208:	e0460613          	addi	a2,a2,-508 # ffffffffc0206008 <commands+0x748>
-ffffffffc020320c:	24700593          	li	a1,583
-ffffffffc0203210:	00003517          	auipc	a0,0x3
-ffffffffc0203214:	2f850513          	addi	a0,a0,760 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203218:	a36fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02031cc:	00003697          	auipc	a3,0x3
+ffffffffc02031d0:	67468693          	addi	a3,a3,1652 # ffffffffc0206840 <default_pmm_manager+0x398>
+ffffffffc02031d4:	00003617          	auipc	a2,0x3
+ffffffffc02031d8:	f2460613          	addi	a2,a2,-220 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02031dc:	24300593          	li	a1,579
+ffffffffc02031e0:	00003517          	auipc	a0,0x3
+ffffffffc02031e4:	41850513          	addi	a0,a0,1048 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02031e8:	a66fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p2) == 0);
-ffffffffc020321c:	00003697          	auipc	a3,0x3
-ffffffffc0203220:	69468693          	addi	a3,a3,1684 # ffffffffc02068b0 <default_pmm_manager+0x4f8>
-ffffffffc0203224:	00003617          	auipc	a2,0x3
-ffffffffc0203228:	de460613          	addi	a2,a2,-540 # ffffffffc0206008 <commands+0x748>
-ffffffffc020322c:	24800593          	li	a1,584
-ffffffffc0203230:	00003517          	auipc	a0,0x3
-ffffffffc0203234:	2d850513          	addi	a0,a0,728 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203238:	a16fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02031ec:	00003697          	auipc	a3,0x3
+ffffffffc02031f0:	7b468693          	addi	a3,a3,1972 # ffffffffc02069a0 <default_pmm_manager+0x4f8>
+ffffffffc02031f4:	00003617          	auipc	a2,0x3
+ffffffffc02031f8:	f0460613          	addi	a2,a2,-252 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02031fc:	24400593          	li	a1,580
+ffffffffc0203200:	00003517          	auipc	a0,0x3
+ffffffffc0203204:	3f850513          	addi	a0,a0,1016 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203208:	a46fd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(boot_pgdir_va[0] == 0);
-ffffffffc020323c:	00003697          	auipc	a3,0x3
-ffffffffc0203240:	78c68693          	addi	a3,a3,1932 # ffffffffc02069c8 <default_pmm_manager+0x610>
-ffffffffc0203244:	00003617          	auipc	a2,0x3
-ffffffffc0203248:	dc460613          	addi	a2,a2,-572 # ffffffffc0206008 <commands+0x748>
-ffffffffc020324c:	26900593          	li	a1,617
-ffffffffc0203250:	00003517          	auipc	a0,0x3
-ffffffffc0203254:	2b850513          	addi	a0,a0,696 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203258:	9f6fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020320c:	00004697          	auipc	a3,0x4
+ffffffffc0203210:	8ac68693          	addi	a3,a3,-1876 # ffffffffc0206ab8 <default_pmm_manager+0x610>
+ffffffffc0203214:	00003617          	auipc	a2,0x3
+ffffffffc0203218:	ee460613          	addi	a2,a2,-284 # ffffffffc02060f8 <commands+0x748>
+ffffffffc020321c:	26500593          	li	a1,613
+ffffffffc0203220:	00003517          	auipc	a0,0x3
+ffffffffc0203224:	3d850513          	addi	a0,a0,984 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203228:	a26fd0ef          	jal	ra,ffffffffc020044e <__panic>
     ptep = (pte_t *)KADDR(PDE_ADDR(boot_pgdir_va[0]));
-ffffffffc020325c:	00003617          	auipc	a2,0x3
-ffffffffc0203260:	19460613          	addi	a2,a2,404 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc0203264:	23300593          	li	a1,563
-ffffffffc0203268:	00003517          	auipc	a0,0x3
-ffffffffc020326c:	2a050513          	addi	a0,a0,672 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203270:	9defd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020322c:	00003617          	auipc	a2,0x3
+ffffffffc0203230:	2b460613          	addi	a2,a2,692 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0203234:	22f00593          	li	a1,559
+ffffffffc0203238:	00003517          	auipc	a0,0x3
+ffffffffc020323c:	3c050513          	addi	a0,a0,960 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203240:	a0efd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(pte2page(*ptep) == p1);
-ffffffffc0203274:	00003697          	auipc	a3,0x3
-ffffffffc0203278:	4c468693          	addi	a3,a3,1220 # ffffffffc0206738 <default_pmm_manager+0x380>
-ffffffffc020327c:	00003617          	auipc	a2,0x3
-ffffffffc0203280:	d8c60613          	addi	a2,a2,-628 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203284:	23000593          	li	a1,560
-ffffffffc0203288:	00003517          	auipc	a0,0x3
-ffffffffc020328c:	28050513          	addi	a0,a0,640 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203290:	9befd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203244:	00003697          	auipc	a3,0x3
+ffffffffc0203248:	5e468693          	addi	a3,a3,1508 # ffffffffc0206828 <default_pmm_manager+0x380>
+ffffffffc020324c:	00003617          	auipc	a2,0x3
+ffffffffc0203250:	eac60613          	addi	a2,a2,-340 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203254:	22c00593          	li	a1,556
+ffffffffc0203258:	00003517          	auipc	a0,0x3
+ffffffffc020325c:	3a050513          	addi	a0,a0,928 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203260:	9eefd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(nr_free_store == nr_free_pages());
-ffffffffc0203294:	00003697          	auipc	a3,0x3
-ffffffffc0203298:	69468693          	addi	a3,a3,1684 # ffffffffc0206928 <default_pmm_manager+0x570>
-ffffffffc020329c:	00003617          	auipc	a2,0x3
-ffffffffc02032a0:	d6c60613          	addi	a2,a2,-660 # ffffffffc0206008 <commands+0x748>
-ffffffffc02032a4:	25600593          	li	a1,598
-ffffffffc02032a8:	00003517          	auipc	a0,0x3
-ffffffffc02032ac:	26050513          	addi	a0,a0,608 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02032b0:	99efd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203264:	00003697          	auipc	a3,0x3
+ffffffffc0203268:	7b468693          	addi	a3,a3,1972 # ffffffffc0206a18 <default_pmm_manager+0x570>
+ffffffffc020326c:	00003617          	auipc	a2,0x3
+ffffffffc0203270:	e8c60613          	addi	a2,a2,-372 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203274:	25200593          	li	a1,594
+ffffffffc0203278:	00003517          	auipc	a0,0x3
+ffffffffc020327c:	38050513          	addi	a0,a0,896 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203280:	9cefd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_insert(boot_pgdir_va, p1, PGSIZE, 0) == 0);
-ffffffffc02032b4:	00003697          	auipc	a3,0x3
-ffffffffc02032b8:	5b468693          	addi	a3,a3,1460 # ffffffffc0206868 <default_pmm_manager+0x4b0>
-ffffffffc02032bc:	00003617          	auipc	a2,0x3
-ffffffffc02032c0:	d4c60613          	addi	a2,a2,-692 # ffffffffc0206008 <commands+0x748>
-ffffffffc02032c4:	23f00593          	li	a1,575
-ffffffffc02032c8:	00003517          	auipc	a0,0x3
-ffffffffc02032cc:	24050513          	addi	a0,a0,576 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02032d0:	97efd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203284:	00003697          	auipc	a3,0x3
+ffffffffc0203288:	6d468693          	addi	a3,a3,1748 # ffffffffc0206958 <default_pmm_manager+0x4b0>
+ffffffffc020328c:	00003617          	auipc	a2,0x3
+ffffffffc0203290:	e6c60613          	addi	a2,a2,-404 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203294:	23b00593          	li	a1,571
+ffffffffc0203298:	00003517          	auipc	a0,0x3
+ffffffffc020329c:	36050513          	addi	a0,a0,864 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02032a0:	9aefd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p1) == 2);
-ffffffffc02032d4:	00003697          	auipc	a3,0x3
-ffffffffc02032d8:	5c468693          	addi	a3,a3,1476 # ffffffffc0206898 <default_pmm_manager+0x4e0>
-ffffffffc02032dc:	00003617          	auipc	a2,0x3
-ffffffffc02032e0:	d2c60613          	addi	a2,a2,-724 # ffffffffc0206008 <commands+0x748>
-ffffffffc02032e4:	24000593          	li	a1,576
-ffffffffc02032e8:	00003517          	auipc	a0,0x3
-ffffffffc02032ec:	22050513          	addi	a0,a0,544 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02032f0:	95efd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02032a4:	00003697          	auipc	a3,0x3
+ffffffffc02032a8:	6e468693          	addi	a3,a3,1764 # ffffffffc0206988 <default_pmm_manager+0x4e0>
+ffffffffc02032ac:	00003617          	auipc	a2,0x3
+ffffffffc02032b0:	e4c60613          	addi	a2,a2,-436 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02032b4:	23c00593          	li	a1,572
+ffffffffc02032b8:	00003517          	auipc	a0,0x3
+ffffffffc02032bc:	34050513          	addi	a0,a0,832 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02032c0:	98efd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p2) == 0);
-ffffffffc02032f4:	00003697          	auipc	a3,0x3
-ffffffffc02032f8:	5bc68693          	addi	a3,a3,1468 # ffffffffc02068b0 <default_pmm_manager+0x4f8>
-ffffffffc02032fc:	00003617          	auipc	a2,0x3
-ffffffffc0203300:	d0c60613          	addi	a2,a2,-756 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203304:	24100593          	li	a1,577
-ffffffffc0203308:	00003517          	auipc	a0,0x3
-ffffffffc020330c:	20050513          	addi	a0,a0,512 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203310:	93efd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02032c4:	00003697          	auipc	a3,0x3
+ffffffffc02032c8:	6dc68693          	addi	a3,a3,1756 # ffffffffc02069a0 <default_pmm_manager+0x4f8>
+ffffffffc02032cc:	00003617          	auipc	a2,0x3
+ffffffffc02032d0:	e2c60613          	addi	a2,a2,-468 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02032d4:	23d00593          	li	a1,573
+ffffffffc02032d8:	00003517          	auipc	a0,0x3
+ffffffffc02032dc:	32050513          	addi	a0,a0,800 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02032e0:	96efd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((ptep = get_pte(boot_pgdir_va, PGSIZE, 0)) != NULL);
-ffffffffc0203314:	00003697          	auipc	a3,0x3
-ffffffffc0203318:	4c468693          	addi	a3,a3,1220 # ffffffffc02067d8 <default_pmm_manager+0x420>
-ffffffffc020331c:	00003617          	auipc	a2,0x3
-ffffffffc0203320:	cec60613          	addi	a2,a2,-788 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203324:	24200593          	li	a1,578
-ffffffffc0203328:	00003517          	auipc	a0,0x3
-ffffffffc020332c:	1e050513          	addi	a0,a0,480 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203330:	91efd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02032e4:	00003697          	auipc	a3,0x3
+ffffffffc02032e8:	5e468693          	addi	a3,a3,1508 # ffffffffc02068c8 <default_pmm_manager+0x420>
+ffffffffc02032ec:	00003617          	auipc	a2,0x3
+ffffffffc02032f0:	e0c60613          	addi	a2,a2,-500 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02032f4:	23e00593          	li	a1,574
+ffffffffc02032f8:	00003517          	auipc	a0,0x3
+ffffffffc02032fc:	30050513          	addi	a0,a0,768 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203300:	94efd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(pte2page(*ptep) == p1);
-ffffffffc0203334:	00003697          	auipc	a3,0x3
-ffffffffc0203338:	40468693          	addi	a3,a3,1028 # ffffffffc0206738 <default_pmm_manager+0x380>
-ffffffffc020333c:	00003617          	auipc	a2,0x3
-ffffffffc0203340:	ccc60613          	addi	a2,a2,-820 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203344:	24300593          	li	a1,579
-ffffffffc0203348:	00003517          	auipc	a0,0x3
-ffffffffc020334c:	1c050513          	addi	a0,a0,448 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203350:	8fefd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203304:	00003697          	auipc	a3,0x3
+ffffffffc0203308:	52468693          	addi	a3,a3,1316 # ffffffffc0206828 <default_pmm_manager+0x380>
+ffffffffc020330c:	00003617          	auipc	a2,0x3
+ffffffffc0203310:	dec60613          	addi	a2,a2,-532 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203314:	23f00593          	li	a1,575
+ffffffffc0203318:	00003517          	auipc	a0,0x3
+ffffffffc020331c:	2e050513          	addi	a0,a0,736 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203320:	92efd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p2) == 0);
-ffffffffc0203354:	00003697          	auipc	a3,0x3
-ffffffffc0203358:	55c68693          	addi	a3,a3,1372 # ffffffffc02068b0 <default_pmm_manager+0x4f8>
-ffffffffc020335c:	00003617          	auipc	a2,0x3
-ffffffffc0203360:	cac60613          	addi	a2,a2,-852 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203364:	24c00593          	li	a1,588
-ffffffffc0203368:	00003517          	auipc	a0,0x3
-ffffffffc020336c:	1a050513          	addi	a0,a0,416 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203370:	8defd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203324:	00003697          	auipc	a3,0x3
+ffffffffc0203328:	67c68693          	addi	a3,a3,1660 # ffffffffc02069a0 <default_pmm_manager+0x4f8>
+ffffffffc020332c:	00003617          	auipc	a2,0x3
+ffffffffc0203330:	dcc60613          	addi	a2,a2,-564 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203334:	24800593          	li	a1,584
+ffffffffc0203338:	00003517          	auipc	a0,0x3
+ffffffffc020333c:	2c050513          	addi	a0,a0,704 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203340:	90efd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(pde2page(boot_pgdir_va[0])) == 1);
-ffffffffc0203374:	00003697          	auipc	a3,0x3
-ffffffffc0203378:	58468693          	addi	a3,a3,1412 # ffffffffc02068f8 <default_pmm_manager+0x540>
-ffffffffc020337c:	00003617          	auipc	a2,0x3
-ffffffffc0203380:	c8c60613          	addi	a2,a2,-884 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203384:	24e00593          	li	a1,590
-ffffffffc0203388:	00003517          	auipc	a0,0x3
-ffffffffc020338c:	18050513          	addi	a0,a0,384 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203390:	8befd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203344:	00003697          	auipc	a3,0x3
+ffffffffc0203348:	6a468693          	addi	a3,a3,1700 # ffffffffc02069e8 <default_pmm_manager+0x540>
+ffffffffc020334c:	00003617          	auipc	a2,0x3
+ffffffffc0203350:	dac60613          	addi	a2,a2,-596 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203354:	24a00593          	li	a1,586
+ffffffffc0203358:	00003517          	auipc	a0,0x3
+ffffffffc020335c:	2a050513          	addi	a0,a0,672 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203360:	8eefd0ef          	jal	ra,ffffffffc020044e <__panic>
     return KADDR(page2pa(page));
-ffffffffc0203394:	00003617          	auipc	a2,0x3
-ffffffffc0203398:	05c60613          	addi	a2,a2,92 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc020339c:	07100593          	li	a1,113
-ffffffffc02033a0:	00003517          	auipc	a0,0x3
-ffffffffc02033a4:	07850513          	addi	a0,a0,120 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc02033a8:	8a6fd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203364:	00003617          	auipc	a2,0x3
+ffffffffc0203368:	17c60613          	addi	a2,a2,380 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc020336c:	07100593          	li	a1,113
+ffffffffc0203370:	00003517          	auipc	a0,0x3
+ffffffffc0203374:	19850513          	addi	a0,a0,408 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0203378:	8d6fd0ef          	jal	ra,ffffffffc020044e <__panic>
     ptep = (pte_t *)KADDR(PDE_ADDR(ptep[0])) + 1;
-ffffffffc02033ac:	86d6                	mv	a3,s5
-ffffffffc02033ae:	00003617          	auipc	a2,0x3
-ffffffffc02033b2:	04260613          	addi	a2,a2,66 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc02033b6:	23400593          	li	a1,564
-ffffffffc02033ba:	00003517          	auipc	a0,0x3
-ffffffffc02033be:	14e50513          	addi	a0,a0,334 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02033c2:	88cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020337c:	86d6                	mv	a3,s5
+ffffffffc020337e:	00003617          	auipc	a2,0x3
+ffffffffc0203382:	16260613          	addi	a2,a2,354 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0203386:	23000593          	li	a1,560
+ffffffffc020338a:	00003517          	auipc	a0,0x3
+ffffffffc020338e:	26e50513          	addi	a0,a0,622 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203392:	8bcfd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(get_pte(boot_pgdir_va, PGSIZE, 0) == ptep);
-ffffffffc02033c6:	00003697          	auipc	a3,0x3
-ffffffffc02033ca:	3a268693          	addi	a3,a3,930 # ffffffffc0206768 <default_pmm_manager+0x3b0>
-ffffffffc02033ce:	00003617          	auipc	a2,0x3
-ffffffffc02033d2:	c3a60613          	addi	a2,a2,-966 # ffffffffc0206008 <commands+0x748>
-ffffffffc02033d6:	23500593          	li	a1,565
-ffffffffc02033da:	00003517          	auipc	a0,0x3
-ffffffffc02033de:	12e50513          	addi	a0,a0,302 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02033e2:	86cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203396:	00003697          	auipc	a3,0x3
+ffffffffc020339a:	4c268693          	addi	a3,a3,1218 # ffffffffc0206858 <default_pmm_manager+0x3b0>
+ffffffffc020339e:	00003617          	auipc	a2,0x3
+ffffffffc02033a2:	d5a60613          	addi	a2,a2,-678 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02033a6:	23100593          	li	a1,561
+ffffffffc02033aa:	00003517          	auipc	a0,0x3
+ffffffffc02033ae:	24e50513          	addi	a0,a0,590 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02033b2:	89cfd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_insert(boot_pgdir_va, p2, PGSIZE, PTE_U | PTE_W) == 0);
-ffffffffc02033e6:	00003697          	auipc	a3,0x3
-ffffffffc02033ea:	3b268693          	addi	a3,a3,946 # ffffffffc0206798 <default_pmm_manager+0x3e0>
-ffffffffc02033ee:	00003617          	auipc	a2,0x3
-ffffffffc02033f2:	c1a60613          	addi	a2,a2,-998 # ffffffffc0206008 <commands+0x748>
-ffffffffc02033f6:	23800593          	li	a1,568
-ffffffffc02033fa:	00003517          	auipc	a0,0x3
-ffffffffc02033fe:	10e50513          	addi	a0,a0,270 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203402:	84cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02033b6:	00003697          	auipc	a3,0x3
+ffffffffc02033ba:	4d268693          	addi	a3,a3,1234 # ffffffffc0206888 <default_pmm_manager+0x3e0>
+ffffffffc02033be:	00003617          	auipc	a2,0x3
+ffffffffc02033c2:	d3a60613          	addi	a2,a2,-710 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02033c6:	23400593          	li	a1,564
+ffffffffc02033ca:	00003517          	auipc	a0,0x3
+ffffffffc02033ce:	22e50513          	addi	a0,a0,558 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02033d2:	87cfd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((ptep = get_pte(boot_pgdir_va, PGSIZE, 0)) != NULL);
-ffffffffc0203406:	00003697          	auipc	a3,0x3
-ffffffffc020340a:	3d268693          	addi	a3,a3,978 # ffffffffc02067d8 <default_pmm_manager+0x420>
-ffffffffc020340e:	00003617          	auipc	a2,0x3
-ffffffffc0203412:	bfa60613          	addi	a2,a2,-1030 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203416:	23900593          	li	a1,569
-ffffffffc020341a:	00003517          	auipc	a0,0x3
-ffffffffc020341e:	0ee50513          	addi	a0,a0,238 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203422:	82cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02033d6:	00003697          	auipc	a3,0x3
+ffffffffc02033da:	4f268693          	addi	a3,a3,1266 # ffffffffc02068c8 <default_pmm_manager+0x420>
+ffffffffc02033de:	00003617          	auipc	a2,0x3
+ffffffffc02033e2:	d1a60613          	addi	a2,a2,-742 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02033e6:	23500593          	li	a1,565
+ffffffffc02033ea:	00003517          	auipc	a0,0x3
+ffffffffc02033ee:	20e50513          	addi	a0,a0,526 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02033f2:	85cfd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(*ptep & PTE_U);
-ffffffffc0203426:	00003697          	auipc	a3,0x3
-ffffffffc020342a:	3ea68693          	addi	a3,a3,1002 # ffffffffc0206810 <default_pmm_manager+0x458>
-ffffffffc020342e:	00003617          	auipc	a2,0x3
-ffffffffc0203432:	bda60613          	addi	a2,a2,-1062 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203436:	23a00593          	li	a1,570
-ffffffffc020343a:	00003517          	auipc	a0,0x3
-ffffffffc020343e:	0ce50513          	addi	a0,a0,206 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203442:	80cfd0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02033f6:	00003697          	auipc	a3,0x3
+ffffffffc02033fa:	50a68693          	addi	a3,a3,1290 # ffffffffc0206900 <default_pmm_manager+0x458>
+ffffffffc02033fe:	00003617          	auipc	a2,0x3
+ffffffffc0203402:	cfa60613          	addi	a2,a2,-774 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203406:	23600593          	li	a1,566
+ffffffffc020340a:	00003517          	auipc	a0,0x3
+ffffffffc020340e:	1ee50513          	addi	a0,a0,494 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203412:	83cfd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(*ptep & PTE_W);
-ffffffffc0203446:	00003697          	auipc	a3,0x3
-ffffffffc020344a:	3da68693          	addi	a3,a3,986 # ffffffffc0206820 <default_pmm_manager+0x468>
-ffffffffc020344e:	00003617          	auipc	a2,0x3
-ffffffffc0203452:	bba60613          	addi	a2,a2,-1094 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203456:	23b00593          	li	a1,571
-ffffffffc020345a:	00003517          	auipc	a0,0x3
-ffffffffc020345e:	0ae50513          	addi	a0,a0,174 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203462:	fedfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203416:	00003697          	auipc	a3,0x3
+ffffffffc020341a:	4fa68693          	addi	a3,a3,1274 # ffffffffc0206910 <default_pmm_manager+0x468>
+ffffffffc020341e:	00003617          	auipc	a2,0x3
+ffffffffc0203422:	cda60613          	addi	a2,a2,-806 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203426:	23700593          	li	a1,567
+ffffffffc020342a:	00003517          	auipc	a0,0x3
+ffffffffc020342e:	1ce50513          	addi	a0,a0,462 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203432:	81cfd0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(boot_pgdir_va[0] & PTE_U);
-ffffffffc0203466:	00003697          	auipc	a3,0x3
-ffffffffc020346a:	3ca68693          	addi	a3,a3,970 # ffffffffc0206830 <default_pmm_manager+0x478>
-ffffffffc020346e:	00003617          	auipc	a2,0x3
-ffffffffc0203472:	b9a60613          	addi	a2,a2,-1126 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203476:	23c00593          	li	a1,572
-ffffffffc020347a:	00003517          	auipc	a0,0x3
-ffffffffc020347e:	08e50513          	addi	a0,a0,142 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203482:	fcdfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203436:	00003697          	auipc	a3,0x3
+ffffffffc020343a:	4ea68693          	addi	a3,a3,1258 # ffffffffc0206920 <default_pmm_manager+0x478>
+ffffffffc020343e:	00003617          	auipc	a2,0x3
+ffffffffc0203442:	cba60613          	addi	a2,a2,-838 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203446:	23800593          	li	a1,568
+ffffffffc020344a:	00003517          	auipc	a0,0x3
+ffffffffc020344e:	1ae50513          	addi	a0,a0,430 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203452:	ffdfc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_ref(p2) == 1);
-ffffffffc0203486:	00003697          	auipc	a3,0x3
-ffffffffc020348a:	3ca68693          	addi	a3,a3,970 # ffffffffc0206850 <default_pmm_manager+0x498>
-ffffffffc020348e:	00003617          	auipc	a2,0x3
-ffffffffc0203492:	b7a60613          	addi	a2,a2,-1158 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203496:	23d00593          	li	a1,573
-ffffffffc020349a:	00003517          	auipc	a0,0x3
-ffffffffc020349e:	06e50513          	addi	a0,a0,110 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02034a2:	fadfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203456:	00003697          	auipc	a3,0x3
+ffffffffc020345a:	4ea68693          	addi	a3,a3,1258 # ffffffffc0206940 <default_pmm_manager+0x498>
+ffffffffc020345e:	00003617          	auipc	a2,0x3
+ffffffffc0203462:	c9a60613          	addi	a2,a2,-870 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203466:	23900593          	li	a1,569
+ffffffffc020346a:	00003517          	auipc	a0,0x3
+ffffffffc020346e:	18e50513          	addi	a0,a0,398 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203472:	fddfc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(get_page(boot_pgdir_va, 0x0, NULL) == NULL);
-ffffffffc02034a6:	00003697          	auipc	a3,0x3
-ffffffffc02034aa:	20268693          	addi	a3,a3,514 # ffffffffc02066a8 <default_pmm_manager+0x2f0>
-ffffffffc02034ae:	00003617          	auipc	a2,0x3
-ffffffffc02034b2:	b5a60613          	addi	a2,a2,-1190 # ffffffffc0206008 <commands+0x748>
-ffffffffc02034b6:	22800593          	li	a1,552
-ffffffffc02034ba:	00003517          	auipc	a0,0x3
-ffffffffc02034be:	04e50513          	addi	a0,a0,78 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02034c2:	f8dfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203476:	00003697          	auipc	a3,0x3
+ffffffffc020347a:	32268693          	addi	a3,a3,802 # ffffffffc0206798 <default_pmm_manager+0x2f0>
+ffffffffc020347e:	00003617          	auipc	a2,0x3
+ffffffffc0203482:	c7a60613          	addi	a2,a2,-902 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203486:	22400593          	li	a1,548
+ffffffffc020348a:	00003517          	auipc	a0,0x3
+ffffffffc020348e:	16e50513          	addi	a0,a0,366 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203492:	fbdfc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(page_insert(boot_pgdir_va, p1, 0x0, 0) == 0);
-ffffffffc02034c6:	00003697          	auipc	a3,0x3
-ffffffffc02034ca:	21268693          	addi	a3,a3,530 # ffffffffc02066d8 <default_pmm_manager+0x320>
-ffffffffc02034ce:	00003617          	auipc	a2,0x3
-ffffffffc02034d2:	b3a60613          	addi	a2,a2,-1222 # ffffffffc0206008 <commands+0x748>
-ffffffffc02034d6:	22c00593          	li	a1,556
-ffffffffc02034da:	00003517          	auipc	a0,0x3
-ffffffffc02034de:	02e50513          	addi	a0,a0,46 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02034e2:	f6dfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203496:	00003697          	auipc	a3,0x3
+ffffffffc020349a:	33268693          	addi	a3,a3,818 # ffffffffc02067c8 <default_pmm_manager+0x320>
+ffffffffc020349e:	00003617          	auipc	a2,0x3
+ffffffffc02034a2:	c5a60613          	addi	a2,a2,-934 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02034a6:	22800593          	li	a1,552
+ffffffffc02034aa:	00003517          	auipc	a0,0x3
+ffffffffc02034ae:	14e50513          	addi	a0,a0,334 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02034b2:	f9dfc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert((ptep = get_pte(boot_pgdir_va, 0x0, 0)) != NULL);
-ffffffffc02034e6:	00003697          	auipc	a3,0x3
-ffffffffc02034ea:	22268693          	addi	a3,a3,546 # ffffffffc0206708 <default_pmm_manager+0x350>
-ffffffffc02034ee:	00003617          	auipc	a2,0x3
-ffffffffc02034f2:	b1a60613          	addi	a2,a2,-1254 # ffffffffc0206008 <commands+0x748>
-ffffffffc02034f6:	22f00593          	li	a1,559
-ffffffffc02034fa:	00003517          	auipc	a0,0x3
-ffffffffc02034fe:	00e50513          	addi	a0,a0,14 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203502:	f4dfc0ef          	jal	ra,ffffffffc020044e <__panic>
-ffffffffc0203506:	81dfe0ef          	jal	ra,ffffffffc0201d22 <pte2page.part.0>
+ffffffffc02034b6:	00003697          	auipc	a3,0x3
+ffffffffc02034ba:	34268693          	addi	a3,a3,834 # ffffffffc02067f8 <default_pmm_manager+0x350>
+ffffffffc02034be:	00003617          	auipc	a2,0x3
+ffffffffc02034c2:	c3a60613          	addi	a2,a2,-966 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02034c6:	22b00593          	li	a1,555
+ffffffffc02034ca:	00003517          	auipc	a0,0x3
+ffffffffc02034ce:	12e50513          	addi	a0,a0,302 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02034d2:	f7dfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02034d6:	84dfe0ef          	jal	ra,ffffffffc0201d22 <pte2page.part.0>
     assert(page_ref(p1) == 1);
-ffffffffc020350a:	00003697          	auipc	a3,0x3
-ffffffffc020350e:	24668693          	addi	a3,a3,582 # ffffffffc0206750 <default_pmm_manager+0x398>
-ffffffffc0203512:	00003617          	auipc	a2,0x3
-ffffffffc0203516:	af660613          	addi	a2,a2,-1290 # ffffffffc0206008 <commands+0x748>
-ffffffffc020351a:	23100593          	li	a1,561
-ffffffffc020351e:	00003517          	auipc	a0,0x3
-ffffffffc0203522:	fea50513          	addi	a0,a0,-22 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc0203526:	f29fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02034da:	00003697          	auipc	a3,0x3
+ffffffffc02034de:	36668693          	addi	a3,a3,870 # ffffffffc0206840 <default_pmm_manager+0x398>
+ffffffffc02034e2:	00003617          	auipc	a2,0x3
+ffffffffc02034e6:	c1660613          	addi	a2,a2,-1002 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02034ea:	22d00593          	li	a1,557
+ffffffffc02034ee:	00003517          	auipc	a0,0x3
+ffffffffc02034f2:	10a50513          	addi	a0,a0,266 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02034f6:	f59fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc020352a <pgdir_alloc_page>:
+ffffffffc02034fa <pgdir_alloc_page>:
 {
-ffffffffc020352a:	7179                	addi	sp,sp,-48
-ffffffffc020352c:	ec26                	sd	s1,24(sp)
-ffffffffc020352e:	e84a                	sd	s2,16(sp)
-ffffffffc0203530:	e052                	sd	s4,0(sp)
-ffffffffc0203532:	f406                	sd	ra,40(sp)
-ffffffffc0203534:	f022                	sd	s0,32(sp)
-ffffffffc0203536:	e44e                	sd	s3,8(sp)
-ffffffffc0203538:	8a2a                	mv	s4,a0
-ffffffffc020353a:	84ae                	mv	s1,a1
-ffffffffc020353c:	8932                	mv	s2,a2
+ffffffffc02034fa:	7179                	addi	sp,sp,-48
+ffffffffc02034fc:	ec26                	sd	s1,24(sp)
+ffffffffc02034fe:	e84a                	sd	s2,16(sp)
+ffffffffc0203500:	e052                	sd	s4,0(sp)
+ffffffffc0203502:	f406                	sd	ra,40(sp)
+ffffffffc0203504:	f022                	sd	s0,32(sp)
+ffffffffc0203506:	e44e                	sd	s3,8(sp)
+ffffffffc0203508:	8a2a                	mv	s4,a0
+ffffffffc020350a:	84ae                	mv	s1,a1
+ffffffffc020350c:	8932                	mv	s2,a2
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020353e:	100027f3          	csrr	a5,sstatus
-ffffffffc0203542:	8b89                	andi	a5,a5,2
+ffffffffc020350e:	100027f3          	csrr	a5,sstatus
+ffffffffc0203512:	8b89                	andi	a5,a5,2
         page = pmm_manager->alloc_pages(n);
-ffffffffc0203544:	000a7997          	auipc	s3,0xa7
-ffffffffc0203548:	2ec98993          	addi	s3,s3,748 # ffffffffc02aa830 <pmm_manager>
-ffffffffc020354c:	ef8d                	bnez	a5,ffffffffc0203586 <pgdir_alloc_page+0x5c>
-ffffffffc020354e:	0009b783          	ld	a5,0(s3)
-ffffffffc0203552:	4505                	li	a0,1
-ffffffffc0203554:	6f9c                	ld	a5,24(a5)
-ffffffffc0203556:	9782                	jalr	a5
-ffffffffc0203558:	842a                	mv	s0,a0
+ffffffffc0203514:	000a7997          	auipc	s3,0xa7
+ffffffffc0203518:	2b498993          	addi	s3,s3,692 # ffffffffc02aa7c8 <pmm_manager>
+ffffffffc020351c:	ef8d                	bnez	a5,ffffffffc0203556 <pgdir_alloc_page+0x5c>
+ffffffffc020351e:	0009b783          	ld	a5,0(s3)
+ffffffffc0203522:	4505                	li	a0,1
+ffffffffc0203524:	6f9c                	ld	a5,24(a5)
+ffffffffc0203526:	9782                	jalr	a5
+ffffffffc0203528:	842a                	mv	s0,a0
     if (page != NULL)
-ffffffffc020355a:	cc09                	beqz	s0,ffffffffc0203574 <pgdir_alloc_page+0x4a>
+ffffffffc020352a:	cc09                	beqz	s0,ffffffffc0203544 <pgdir_alloc_page+0x4a>
         if (page_insert(pgdir, page, la, perm) != 0)
-ffffffffc020355c:	86ca                	mv	a3,s2
-ffffffffc020355e:	8626                	mv	a2,s1
-ffffffffc0203560:	85a2                	mv	a1,s0
-ffffffffc0203562:	8552                	mv	a0,s4
-ffffffffc0203564:	ee7fe0ef          	jal	ra,ffffffffc020244a <page_insert>
-ffffffffc0203568:	e915                	bnez	a0,ffffffffc020359c <pgdir_alloc_page+0x72>
+ffffffffc020352c:	86ca                	mv	a3,s2
+ffffffffc020352e:	8626                	mv	a2,s1
+ffffffffc0203530:	85a2                	mv	a1,s0
+ffffffffc0203532:	8552                	mv	a0,s4
+ffffffffc0203534:	f17fe0ef          	jal	ra,ffffffffc020244a <page_insert>
+ffffffffc0203538:	e915                	bnez	a0,ffffffffc020356c <pgdir_alloc_page+0x72>
         assert(page_ref(page) == 1);
-ffffffffc020356a:	4018                	lw	a4,0(s0)
+ffffffffc020353a:	4018                	lw	a4,0(s0)
         page->pra_vaddr = la;
-ffffffffc020356c:	fc04                	sd	s1,56(s0)
+ffffffffc020353c:	fc04                	sd	s1,56(s0)
         assert(page_ref(page) == 1);
-ffffffffc020356e:	4785                	li	a5,1
-ffffffffc0203570:	04f71e63          	bne	a4,a5,ffffffffc02035cc <pgdir_alloc_page+0xa2>
+ffffffffc020353e:	4785                	li	a5,1
+ffffffffc0203540:	04f71e63          	bne	a4,a5,ffffffffc020359c <pgdir_alloc_page+0xa2>
 }
-ffffffffc0203574:	70a2                	ld	ra,40(sp)
-ffffffffc0203576:	8522                	mv	a0,s0
-ffffffffc0203578:	7402                	ld	s0,32(sp)
-ffffffffc020357a:	64e2                	ld	s1,24(sp)
-ffffffffc020357c:	6942                	ld	s2,16(sp)
-ffffffffc020357e:	69a2                	ld	s3,8(sp)
-ffffffffc0203580:	6a02                	ld	s4,0(sp)
-ffffffffc0203582:	6145                	addi	sp,sp,48
-ffffffffc0203584:	8082                	ret
+ffffffffc0203544:	70a2                	ld	ra,40(sp)
+ffffffffc0203546:	8522                	mv	a0,s0
+ffffffffc0203548:	7402                	ld	s0,32(sp)
+ffffffffc020354a:	64e2                	ld	s1,24(sp)
+ffffffffc020354c:	6942                	ld	s2,16(sp)
+ffffffffc020354e:	69a2                	ld	s3,8(sp)
+ffffffffc0203550:	6a02                	ld	s4,0(sp)
+ffffffffc0203552:	6145                	addi	sp,sp,48
+ffffffffc0203554:	8082                	ret
         intr_disable();
-ffffffffc0203586:	beefd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0203556:	c1efd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         page = pmm_manager->alloc_pages(n);
-ffffffffc020358a:	0009b783          	ld	a5,0(s3)
-ffffffffc020358e:	4505                	li	a0,1
-ffffffffc0203590:	6f9c                	ld	a5,24(a5)
-ffffffffc0203592:	9782                	jalr	a5
-ffffffffc0203594:	842a                	mv	s0,a0
+ffffffffc020355a:	0009b783          	ld	a5,0(s3)
+ffffffffc020355e:	4505                	li	a0,1
+ffffffffc0203560:	6f9c                	ld	a5,24(a5)
+ffffffffc0203562:	9782                	jalr	a5
+ffffffffc0203564:	842a                	mv	s0,a0
+        intr_enable();
+ffffffffc0203566:	c08fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc020356a:	b7c1                	j	ffffffffc020352a <pgdir_alloc_page+0x30>
+    if (read_csr(sstatus) & SSTATUS_SIE)
+ffffffffc020356c:	100027f3          	csrr	a5,sstatus
+ffffffffc0203570:	8b89                	andi	a5,a5,2
+ffffffffc0203572:	eb89                	bnez	a5,ffffffffc0203584 <pgdir_alloc_page+0x8a>
+        pmm_manager->free_pages(base, n);
+ffffffffc0203574:	0009b783          	ld	a5,0(s3)
+ffffffffc0203578:	8522                	mv	a0,s0
+ffffffffc020357a:	4585                	li	a1,1
+ffffffffc020357c:	739c                	ld	a5,32(a5)
+            return NULL;
+ffffffffc020357e:	4401                	li	s0,0
+        pmm_manager->free_pages(base, n);
+ffffffffc0203580:	9782                	jalr	a5
+    if (flag)
+ffffffffc0203582:	b7c9                	j	ffffffffc0203544 <pgdir_alloc_page+0x4a>
+        intr_disable();
+ffffffffc0203584:	bf0fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0203588:	0009b783          	ld	a5,0(s3)
+ffffffffc020358c:	8522                	mv	a0,s0
+ffffffffc020358e:	4585                	li	a1,1
+ffffffffc0203590:	739c                	ld	a5,32(a5)
+            return NULL;
+ffffffffc0203592:	4401                	li	s0,0
+        pmm_manager->free_pages(base, n);
+ffffffffc0203594:	9782                	jalr	a5
         intr_enable();
 ffffffffc0203596:	bd8fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc020359a:	b7c1                	j	ffffffffc020355a <pgdir_alloc_page+0x30>
-    if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020359c:	100027f3          	csrr	a5,sstatus
-ffffffffc02035a0:	8b89                	andi	a5,a5,2
-ffffffffc02035a2:	eb89                	bnez	a5,ffffffffc02035b4 <pgdir_alloc_page+0x8a>
-        pmm_manager->free_pages(base, n);
-ffffffffc02035a4:	0009b783          	ld	a5,0(s3)
-ffffffffc02035a8:	8522                	mv	a0,s0
-ffffffffc02035aa:	4585                	li	a1,1
-ffffffffc02035ac:	739c                	ld	a5,32(a5)
-            return NULL;
-ffffffffc02035ae:	4401                	li	s0,0
-        pmm_manager->free_pages(base, n);
-ffffffffc02035b0:	9782                	jalr	a5
-    if (flag)
-ffffffffc02035b2:	b7c9                	j	ffffffffc0203574 <pgdir_alloc_page+0x4a>
-        intr_disable();
-ffffffffc02035b4:	bc0fd0ef          	jal	ra,ffffffffc0200974 <intr_disable>
-ffffffffc02035b8:	0009b783          	ld	a5,0(s3)
-ffffffffc02035bc:	8522                	mv	a0,s0
-ffffffffc02035be:	4585                	li	a1,1
-ffffffffc02035c0:	739c                	ld	a5,32(a5)
-            return NULL;
-ffffffffc02035c2:	4401                	li	s0,0
-        pmm_manager->free_pages(base, n);
-ffffffffc02035c4:	9782                	jalr	a5
-        intr_enable();
-ffffffffc02035c6:	ba8fd0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc02035ca:	b76d                	j	ffffffffc0203574 <pgdir_alloc_page+0x4a>
+ffffffffc020359a:	b76d                	j	ffffffffc0203544 <pgdir_alloc_page+0x4a>
         assert(page_ref(page) == 1);
-ffffffffc02035cc:	00003697          	auipc	a3,0x3
-ffffffffc02035d0:	56468693          	addi	a3,a3,1380 # ffffffffc0206b30 <default_pmm_manager+0x778>
-ffffffffc02035d4:	00003617          	auipc	a2,0x3
-ffffffffc02035d8:	a3460613          	addi	a2,a2,-1484 # ffffffffc0206008 <commands+0x748>
-ffffffffc02035dc:	20d00593          	li	a1,525
-ffffffffc02035e0:	00003517          	auipc	a0,0x3
-ffffffffc02035e4:	f2850513          	addi	a0,a0,-216 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02035e8:	e67fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020359c:	00003697          	auipc	a3,0x3
+ffffffffc02035a0:	68468693          	addi	a3,a3,1668 # ffffffffc0206c20 <default_pmm_manager+0x778>
+ffffffffc02035a4:	00003617          	auipc	a2,0x3
+ffffffffc02035a8:	b5460613          	addi	a2,a2,-1196 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02035ac:	20900593          	li	a1,521
+ffffffffc02035b0:	00003517          	auipc	a0,0x3
+ffffffffc02035b4:	04850513          	addi	a0,a0,72 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc02035b8:	e97fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc02035ec <print_pgdir>:
+ffffffffc02035bc <print_pgdir>:
     return 0;
 }
 
 // print_pgdir - 打印当前地址空间的有效映射区间与权限。
 void print_pgdir(void)
 {
-ffffffffc02035ec:	711d                	addi	sp,sp,-96
+ffffffffc02035bc:	711d                	addi	sp,sp,-96
     cprintf("-------------------- BEGIN --------------------\n");
-ffffffffc02035ee:	00003517          	auipc	a0,0x3
-ffffffffc02035f2:	55a50513          	addi	a0,a0,1370 # ffffffffc0206b48 <default_pmm_manager+0x790>
+ffffffffc02035be:	00003517          	auipc	a0,0x3
+ffffffffc02035c2:	67a50513          	addi	a0,a0,1658 # ffffffffc0206c38 <default_pmm_manager+0x790>
 {
-ffffffffc02035f6:	f852                	sd	s4,48(sp)
-ffffffffc02035f8:	ec86                	sd	ra,88(sp)
-ffffffffc02035fa:	e8a2                	sd	s0,80(sp)
-ffffffffc02035fc:	e4a6                	sd	s1,72(sp)
-ffffffffc02035fe:	e0ca                	sd	s2,64(sp)
-ffffffffc0203600:	fc4e                	sd	s3,56(sp)
-ffffffffc0203602:	f456                	sd	s5,40(sp)
-ffffffffc0203604:	f05a                	sd	s6,32(sp)
-ffffffffc0203606:	ec5e                	sd	s7,24(sp)
-ffffffffc0203608:	e862                	sd	s8,16(sp)
-ffffffffc020360a:	e466                	sd	s9,8(sp)
-ffffffffc020360c:	e06a                	sd	s10,0(sp)
+ffffffffc02035c6:	f852                	sd	s4,48(sp)
+ffffffffc02035c8:	ec86                	sd	ra,88(sp)
+ffffffffc02035ca:	e8a2                	sd	s0,80(sp)
+ffffffffc02035cc:	e4a6                	sd	s1,72(sp)
+ffffffffc02035ce:	e0ca                	sd	s2,64(sp)
+ffffffffc02035d0:	fc4e                	sd	s3,56(sp)
+ffffffffc02035d2:	f456                	sd	s5,40(sp)
+ffffffffc02035d4:	f05a                	sd	s6,32(sp)
+ffffffffc02035d6:	ec5e                	sd	s7,24(sp)
+ffffffffc02035d8:	e862                	sd	s8,16(sp)
+ffffffffc02035da:	e466                	sd	s9,8(sp)
+ffffffffc02035dc:	e06a                	sd	s10,0(sp)
     cprintf("-------------------- BEGIN --------------------\n");
-ffffffffc020360e:	b87fc0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc02035de:	bb7fc0ef          	jal	ra,ffffffffc0200194 <cprintf>
 
     pde_t *pgdir = boot_pgdir_va;
     if (current != NULL && current->mm != NULL)
-ffffffffc0203612:	000a7797          	auipc	a5,0xa7
-ffffffffc0203616:	2367b783          	ld	a5,566(a5) # ffffffffc02aa848 <current>
+ffffffffc02035e2:	000a7797          	auipc	a5,0xa7
+ffffffffc02035e6:	1fe7b783          	ld	a5,510(a5) # ffffffffc02aa7e0 <current>
     pde_t *pgdir = boot_pgdir_va;
-ffffffffc020361a:	000a7a17          	auipc	s4,0xa7
-ffffffffc020361e:	1fea3a03          	ld	s4,510(s4) # ffffffffc02aa818 <boot_pgdir_va>
+ffffffffc02035ea:	000a7a17          	auipc	s4,0xa7
+ffffffffc02035ee:	1c6a3a03          	ld	s4,454(s4) # ffffffffc02aa7b0 <boot_pgdir_va>
     if (current != NULL && current->mm != NULL)
-ffffffffc0203622:	c789                	beqz	a5,ffffffffc020362c <print_pgdir+0x40>
-ffffffffc0203624:	779c                	ld	a5,40(a5)
-ffffffffc0203626:	c399                	beqz	a5,ffffffffc020362c <print_pgdir+0x40>
+ffffffffc02035f2:	c789                	beqz	a5,ffffffffc02035fc <print_pgdir+0x40>
+ffffffffc02035f4:	779c                	ld	a5,40(a5)
+ffffffffc02035f6:	c399                	beqz	a5,ffffffffc02035fc <print_pgdir+0x40>
     {
         pgdir = current->mm->pgdir;
-ffffffffc0203628:	0187ba03          	ld	s4,24(a5)
+ffffffffc02035f8:	0187ba03          	ld	s4,24(a5)
     }
 
     size_t left, right;
     for (size_t i = 0; i < NPDEENTRY; i++)
-ffffffffc020362c:	20100b13          	li	s6,513
+ffffffffc02035fc:	20100b13          	li	s6,513
 {
-ffffffffc0203630:	400009b7          	lui	s3,0x40000
+ffffffffc0203600:	400009b7          	lui	s3,0x40000
     {
         if (!(pgdir[i] & PTE_V))
         {
             continue;
         }
         uintptr_t base = (uintptr_t)i << PDX1SHIFT;
-ffffffffc0203634:	c0000bb7          	lui	s7,0xc0000
+ffffffffc0203604:	c0000bb7          	lui	s7,0xc0000
     for (size_t i = 0; i < NPDEENTRY; i++)
-ffffffffc0203638:	0b7a                	slli	s6,s6,0x1e
+ffffffffc0203608:	0b7a                	slli	s6,s6,0x1e
 {
-ffffffffc020363a:	19fd                	addi	s3,s3,-1
+ffffffffc020360a:	19fd                	addi	s3,s3,-1
         uintptr_t base = (uintptr_t)i << PDX1SHIFT;
-ffffffffc020363c:	0b85                	addi	s7,s7,1
+ffffffffc020360c:	0b85                	addi	s7,s7,1
         while (start < right && (table[start] & PTE_USER) == perm)
-ffffffffc020363e:	20000913          	li	s2,512
+ffffffffc020360e:	20000913          	li	s2,512
     for (size_t i = 0; i < NPDEENTRY; i++)
-ffffffffc0203642:	1b7d                	addi	s6,s6,-1
-ffffffffc0203644:	a08d                	j	ffffffffc02036a6 <print_pgdir+0xba>
+ffffffffc0203612:	1b7d                	addi	s6,s6,-1
+ffffffffc0203614:	a08d                	j	ffffffffc0203676 <print_pgdir+0xba>
     str[0] = (perm & PTE_U) ? 'u' : '-';
-ffffffffc0203646:	0107f713          	andi	a4,a5,16
-ffffffffc020364a:	07500693          	li	a3,117
+ffffffffc0203616:	0107f713          	andi	a4,a5,16
+ffffffffc020361a:	07500693          	li	a3,117
         if (!PTE_TABLE(pgdir[i]))
         {
             // 一级页表项直接作为 1GB 大页使用。
             cprintf("  PDE %p-%p %s\n", base, base + PDSIZE - 1,
                     perm2str(pgdir[i] & PTE_USER));
-ffffffffc020364e:	2781                	sext.w	a5,a5
+ffffffffc020361e:	2781                	sext.w	a5,a5
     str[0] = (perm & PTE_U) ? 'u' : '-';
-ffffffffc0203650:	e319                	bnez	a4,ffffffffc0203656 <print_pgdir+0x6a>
-ffffffffc0203652:	02d00693          	li	a3,45
-ffffffffc0203656:	000a7717          	auipc	a4,0xa7
-ffffffffc020365a:	1e270713          	addi	a4,a4,482 # ffffffffc02aa838 <str.0>
-ffffffffc020365e:	00d70023          	sb	a3,0(a4)
+ffffffffc0203620:	e319                	bnez	a4,ffffffffc0203626 <print_pgdir+0x6a>
+ffffffffc0203622:	02d00693          	li	a3,45
+ffffffffc0203626:	000a7717          	auipc	a4,0xa7
+ffffffffc020362a:	1aa70713          	addi	a4,a4,426 # ffffffffc02aa7d0 <str.0>
+ffffffffc020362e:	00d70023          	sb	a3,0(a4)
     str[1] = 'r';
-ffffffffc0203662:	07200693          	li	a3,114
-ffffffffc0203666:	00d700a3          	sb	a3,1(a4)
+ffffffffc0203632:	07200693          	li	a3,114
+ffffffffc0203636:	00d700a3          	sb	a3,1(a4)
     str[2] = (perm & PTE_W) ? 'w' : '-';
-ffffffffc020366a:	8b91                	andi	a5,a5,4
-ffffffffc020366c:	07700813          	li	a6,119
-ffffffffc0203670:	e399                	bnez	a5,ffffffffc0203676 <print_pgdir+0x8a>
-ffffffffc0203672:	02d00813          	li	a6,45
+ffffffffc020363a:	8b91                	andi	a5,a5,4
+ffffffffc020363c:	07700813          	li	a6,119
+ffffffffc0203640:	e399                	bnez	a5,ffffffffc0203646 <print_pgdir+0x8a>
+ffffffffc0203642:	02d00813          	li	a6,45
             cprintf("  PDE %p-%p %s\n", base, base + PDSIZE - 1,
-ffffffffc0203676:	000a7697          	auipc	a3,0xa7
-ffffffffc020367a:	1c268693          	addi	a3,a3,450 # ffffffffc02aa838 <str.0>
-ffffffffc020367e:	864e                	mv	a2,s3
-ffffffffc0203680:	85e6                	mv	a1,s9
-ffffffffc0203682:	00003517          	auipc	a0,0x3
-ffffffffc0203686:	4fe50513          	addi	a0,a0,1278 # ffffffffc0206b80 <default_pmm_manager+0x7c8>
+ffffffffc0203646:	000a7697          	auipc	a3,0xa7
+ffffffffc020364a:	18a68693          	addi	a3,a3,394 # ffffffffc02aa7d0 <str.0>
+ffffffffc020364e:	864e                	mv	a2,s3
+ffffffffc0203650:	85e6                	mv	a1,s9
+ffffffffc0203652:	00003517          	auipc	a0,0x3
+ffffffffc0203656:	61e50513          	addi	a0,a0,1566 # ffffffffc0206c70 <default_pmm_manager+0x7c8>
     str[2] = (perm & PTE_W) ? 'w' : '-';
-ffffffffc020368a:	01070123          	sb	a6,2(a4)
+ffffffffc020365a:	01070123          	sb	a6,2(a4)
     str[3] = '\0';
-ffffffffc020368e:	000a7797          	auipc	a5,0xa7
-ffffffffc0203692:	1a0786a3          	sb	zero,429(a5) # ffffffffc02aa83b <str.0+0x3>
+ffffffffc020365e:	000a7797          	auipc	a5,0xa7
+ffffffffc0203662:	16078aa3          	sb	zero,373(a5) # ffffffffc02aa7d3 <str.0+0x3>
             cprintf("  PDE %p-%p %s\n", base, base + PDSIZE - 1,
-ffffffffc0203696:	afffc0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0203666:	b2ffc0ef          	jal	ra,ffffffffc0200194 <cprintf>
     for (size_t i = 0; i < NPDEENTRY; i++)
-ffffffffc020369a:	400007b7          	lui	a5,0x40000
-ffffffffc020369e:	99be                	add	s3,s3,a5
-ffffffffc02036a0:	0a21                	addi	s4,s4,8
-ffffffffc02036a2:	0f698463          	beq	s3,s6,ffffffffc020378a <print_pgdir+0x19e>
+ffffffffc020366a:	400007b7          	lui	a5,0x40000
+ffffffffc020366e:	99be                	add	s3,s3,a5
+ffffffffc0203670:	0a21                	addi	s4,s4,8
+ffffffffc0203672:	0f698463          	beq	s3,s6,ffffffffc020375a <print_pgdir+0x19e>
         if (!(pgdir[i] & PTE_V))
-ffffffffc02036a6:	000a3783          	ld	a5,0(s4)
-ffffffffc02036aa:	0017f713          	andi	a4,a5,1
-ffffffffc02036ae:	d775                	beqz	a4,ffffffffc020369a <print_pgdir+0xae>
+ffffffffc0203676:	000a3783          	ld	a5,0(s4)
+ffffffffc020367a:	0017f713          	andi	a4,a5,1
+ffffffffc020367e:	d775                	beqz	a4,ffffffffc020366a <print_pgdir+0xae>
         if (!PTE_TABLE(pgdir[i]))
-ffffffffc02036b0:	00f7f713          	andi	a4,a5,15
-ffffffffc02036b4:	4685                	li	a3,1
+ffffffffc0203680:	00f7f713          	andi	a4,a5,15
+ffffffffc0203684:	4685                	li	a3,1
         uintptr_t base = (uintptr_t)i << PDX1SHIFT;
-ffffffffc02036b6:	01798cb3          	add	s9,s3,s7
+ffffffffc0203686:	01798cb3          	add	s9,s3,s7
         if (!PTE_TABLE(pgdir[i]))
-ffffffffc02036ba:	f8d716e3          	bne	a4,a3,ffffffffc0203646 <print_pgdir+0x5a>
+ffffffffc020368a:	f8d716e3          	bne	a4,a3,ffffffffc0203616 <print_pgdir+0x5a>
             continue;
         }
         pte_t *pt = (pte_t *)KADDR(PDE_ADDR(pgdir[i]));
-ffffffffc02036be:	078a                	slli	a5,a5,0x2
-ffffffffc02036c0:	76fd                	lui	a3,0xfffff
-ffffffffc02036c2:	8efd                	and	a3,a3,a5
-ffffffffc02036c4:	00c6d793          	srli	a5,a3,0xc
-ffffffffc02036c8:	000a7717          	auipc	a4,0xa7
-ffffffffc02036cc:	15873703          	ld	a4,344(a4) # ffffffffc02aa820 <npage>
-ffffffffc02036d0:	0ee7f063          	bgeu	a5,a4,ffffffffc02037b0 <print_pgdir+0x1c4>
-ffffffffc02036d4:	000a7497          	auipc	s1,0xa7
-ffffffffc02036d8:	16c4b483          	ld	s1,364(s1) # ffffffffc02aa840 <va_pa_offset>
-ffffffffc02036dc:	94b6                	add	s1,s1,a3
+ffffffffc020368e:	078a                	slli	a5,a5,0x2
+ffffffffc0203690:	76fd                	lui	a3,0xfffff
+ffffffffc0203692:	8efd                	and	a3,a3,a5
+ffffffffc0203694:	00c6d793          	srli	a5,a3,0xc
+ffffffffc0203698:	000a7717          	auipc	a4,0xa7
+ffffffffc020369c:	12073703          	ld	a4,288(a4) # ffffffffc02aa7b8 <npage>
+ffffffffc02036a0:	0ee7f063          	bgeu	a5,a4,ffffffffc0203780 <print_pgdir+0x1c4>
+ffffffffc02036a4:	000a7497          	auipc	s1,0xa7
+ffffffffc02036a8:	1344b483          	ld	s1,308(s1) # ffffffffc02aa7d8 <va_pa_offset>
+ffffffffc02036ac:	94b6                	add	s1,s1,a3
         size_t j = 0;
-ffffffffc02036de:	4401                	li	s0,0
+ffffffffc02036ae:	4401                	li	s0,0
     while (start < right && !(table[start] & PTE_V))
-ffffffffc02036e0:	1ff00c13          	li	s8,511
+ffffffffc02036b0:	1ff00c13          	li	s8,511
     str[0] = (perm & PTE_U) ? 'u' : '-';
-ffffffffc02036e4:	000a7d17          	auipc	s10,0xa7
-ffffffffc02036e8:	154d0d13          	addi	s10,s10,340 # ffffffffc02aa838 <str.0>
+ffffffffc02036b4:	000a7d17          	auipc	s10,0xa7
+ffffffffc02036b8:	11cd0d13          	addi	s10,s10,284 # ffffffffc02aa7d0 <str.0>
     str[1] = 'r';
-ffffffffc02036ec:	07200a93          	li	s5,114
+ffffffffc02036bc:	07200a93          	li	s5,114
     while (start < right && !(table[start] & PTE_V))
-ffffffffc02036f0:	00341793          	slli	a5,s0,0x3
-ffffffffc02036f4:	97a6                	add	a5,a5,s1
-ffffffffc02036f6:	a021                	j	ffffffffc02036fe <print_pgdir+0x112>
-ffffffffc02036f8:	07a1                	addi	a5,a5,8
-ffffffffc02036fa:	fa8c60e3          	bltu	s8,s0,ffffffffc020369a <print_pgdir+0xae>
-ffffffffc02036fe:	6398                	ld	a4,0(a5)
-ffffffffc0203700:	85a2                	mv	a1,s0
+ffffffffc02036c0:	00341793          	slli	a5,s0,0x3
+ffffffffc02036c4:	97a6                	add	a5,a5,s1
+ffffffffc02036c6:	a021                	j	ffffffffc02036ce <print_pgdir+0x112>
+ffffffffc02036c8:	07a1                	addi	a5,a5,8
+ffffffffc02036ca:	fa8c60e3          	bltu	s8,s0,ffffffffc020366a <print_pgdir+0xae>
+ffffffffc02036ce:	6398                	ld	a4,0(a5)
+ffffffffc02036d0:	85a2                	mv	a1,s0
         start++;
-ffffffffc0203702:	0405                	addi	s0,s0,1
+ffffffffc02036d2:	0405                	addi	s0,s0,1
     while (start < right && !(table[start] & PTE_V))
-ffffffffc0203704:	00177613          	andi	a2,a4,1
-ffffffffc0203708:	da65                	beqz	a2,ffffffffc02036f8 <print_pgdir+0x10c>
+ffffffffc02036d4:	00177613          	andi	a2,a4,1
+ffffffffc02036d8:	da65                	beqz	a2,ffffffffc02036c8 <print_pgdir+0x10c>
         int perm = (table[start++] & PTE_USER);
-ffffffffc020370a:	0007051b          	sext.w	a0,a4
-ffffffffc020370e:	8b7d                	andi	a4,a4,31
+ffffffffc02036da:	0007051b          	sext.w	a0,a4
+ffffffffc02036de:	8b7d                	andi	a4,a4,31
         while (start < right && (table[start] & PTE_USER) == perm)
-ffffffffc0203710:	008c6e63          	bltu	s8,s0,ffffffffc020372c <print_pgdir+0x140>
-ffffffffc0203714:	00341693          	slli	a3,s0,0x3
-ffffffffc0203718:	96a6                	add	a3,a3,s1
-ffffffffc020371a:	a029                	j	ffffffffc0203724 <print_pgdir+0x138>
+ffffffffc02036e0:	008c6e63          	bltu	s8,s0,ffffffffc02036fc <print_pgdir+0x140>
+ffffffffc02036e4:	00341693          	slli	a3,s0,0x3
+ffffffffc02036e8:	96a6                	add	a3,a3,s1
+ffffffffc02036ea:	a029                	j	ffffffffc02036f4 <print_pgdir+0x138>
             start++;
-ffffffffc020371c:	0405                	addi	s0,s0,1
+ffffffffc02036ec:	0405                	addi	s0,s0,1
         while (start < right && (table[start] & PTE_USER) == perm)
-ffffffffc020371e:	06a1                	addi	a3,a3,8
-ffffffffc0203720:	01240663          	beq	s0,s2,ffffffffc020372c <print_pgdir+0x140>
-ffffffffc0203724:	629c                	ld	a5,0(a3)
-ffffffffc0203726:	8bfd                	andi	a5,a5,31
-ffffffffc0203728:	fee78ae3          	beq	a5,a4,ffffffffc020371c <print_pgdir+0x130>
+ffffffffc02036ee:	06a1                	addi	a3,a3,8
+ffffffffc02036f0:	01240663          	beq	s0,s2,ffffffffc02036fc <print_pgdir+0x140>
+ffffffffc02036f4:	629c                	ld	a5,0(a3)
+ffffffffc02036f6:	8bfd                	andi	a5,a5,31
+ffffffffc02036f8:	fee78ae3          	beq	a5,a4,ffffffffc02036ec <print_pgdir+0x130>
         while (j < NPTEENTRY)
         {
             int perm = get_pgtable_items(0, NPTEENTRY, j, pt, &left, &right);
             if (perm == 0)
-ffffffffc020372c:	d73d                	beqz	a4,ffffffffc020369a <print_pgdir+0xae>
+ffffffffc02036fc:	d73d                	beqz	a4,ffffffffc020366a <print_pgdir+0xae>
             {
                 break;
             }
             uintptr_t start = base | (left << PTXSHIFT);
             uintptr_t end = base | (right << PTXSHIFT);
-ffffffffc020372e:	00c41613          	slli	a2,s0,0xc
+ffffffffc02036fe:	00c41613          	slli	a2,s0,0xc
             uintptr_t start = base | (left << PTXSHIFT);
-ffffffffc0203732:	05b2                	slli	a1,a1,0xc
+ffffffffc0203702:	05b2                	slli	a1,a1,0xc
             uintptr_t end = base | (right << PTXSHIFT);
-ffffffffc0203734:	01966633          	or	a2,a2,s9
+ffffffffc0203704:	01966633          	or	a2,a2,s9
     str[0] = (perm & PTE_U) ? 'u' : '-';
-ffffffffc0203738:	01057793          	andi	a5,a0,16
+ffffffffc0203708:	01057793          	andi	a5,a0,16
             uintptr_t start = base | (left << PTXSHIFT);
-ffffffffc020373c:	0195e5b3          	or	a1,a1,s9
+ffffffffc020370c:	0195e5b3          	or	a1,a1,s9
             cprintf("  PTE %p-%p %s\n", start, end - 1, perm2str(perm));
-ffffffffc0203740:	167d                	addi	a2,a2,-1
+ffffffffc0203710:	167d                	addi	a2,a2,-1
     str[0] = (perm & PTE_U) ? 'u' : '-';
-ffffffffc0203742:	07500713          	li	a4,117
-ffffffffc0203746:	e399                	bnez	a5,ffffffffc020374c <print_pgdir+0x160>
-ffffffffc0203748:	02d00713          	li	a4,45
-ffffffffc020374c:	00ed0023          	sb	a4,0(s10)
+ffffffffc0203712:	07500713          	li	a4,117
+ffffffffc0203716:	e399                	bnez	a5,ffffffffc020371c <print_pgdir+0x160>
+ffffffffc0203718:	02d00713          	li	a4,45
+ffffffffc020371c:	00ed0023          	sb	a4,0(s10)
     str[1] = 'r';
-ffffffffc0203750:	015d00a3          	sb	s5,1(s10)
+ffffffffc0203720:	015d00a3          	sb	s5,1(s10)
     str[2] = (perm & PTE_W) ? 'w' : '-';
-ffffffffc0203754:	8911                	andi	a0,a0,4
-ffffffffc0203756:	07700793          	li	a5,119
-ffffffffc020375a:	e119                	bnez	a0,ffffffffc0203760 <print_pgdir+0x174>
-ffffffffc020375c:	02d00793          	li	a5,45
+ffffffffc0203724:	8911                	andi	a0,a0,4
+ffffffffc0203726:	07700793          	li	a5,119
+ffffffffc020372a:	e119                	bnez	a0,ffffffffc0203730 <print_pgdir+0x174>
+ffffffffc020372c:	02d00793          	li	a5,45
             cprintf("  PTE %p-%p %s\n", start, end - 1, perm2str(perm));
-ffffffffc0203760:	86ea                	mv	a3,s10
-ffffffffc0203762:	00003517          	auipc	a0,0x3
-ffffffffc0203766:	42e50513          	addi	a0,a0,1070 # ffffffffc0206b90 <default_pmm_manager+0x7d8>
+ffffffffc0203730:	86ea                	mv	a3,s10
+ffffffffc0203732:	00003517          	auipc	a0,0x3
+ffffffffc0203736:	54e50513          	addi	a0,a0,1358 # ffffffffc0206c80 <default_pmm_manager+0x7d8>
     str[2] = (perm & PTE_W) ? 'w' : '-';
-ffffffffc020376a:	00fd0123          	sb	a5,2(s10)
+ffffffffc020373a:	00fd0123          	sb	a5,2(s10)
     str[3] = '\0';
-ffffffffc020376e:	000a7797          	auipc	a5,0xa7
-ffffffffc0203772:	0c0786a3          	sb	zero,205(a5) # ffffffffc02aa83b <str.0+0x3>
+ffffffffc020373e:	000a7797          	auipc	a5,0xa7
+ffffffffc0203742:	08078aa3          	sb	zero,149(a5) # ffffffffc02aa7d3 <str.0+0x3>
             cprintf("  PTE %p-%p %s\n", start, end - 1, perm2str(perm));
-ffffffffc0203776:	a1ffc0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0203746:	a4ffc0ef          	jal	ra,ffffffffc0200194 <cprintf>
         while (j < NPTEENTRY)
-ffffffffc020377a:	f68c7be3          	bgeu	s8,s0,ffffffffc02036f0 <print_pgdir+0x104>
+ffffffffc020374a:	f68c7be3          	bgeu	s8,s0,ffffffffc02036c0 <print_pgdir+0x104>
     for (size_t i = 0; i < NPDEENTRY; i++)
-ffffffffc020377e:	400007b7          	lui	a5,0x40000
-ffffffffc0203782:	99be                	add	s3,s3,a5
-ffffffffc0203784:	0a21                	addi	s4,s4,8
-ffffffffc0203786:	f36990e3          	bne	s3,s6,ffffffffc02036a6 <print_pgdir+0xba>
+ffffffffc020374e:	400007b7          	lui	a5,0x40000
+ffffffffc0203752:	99be                	add	s3,s3,a5
+ffffffffc0203754:	0a21                	addi	s4,s4,8
+ffffffffc0203756:	f36990e3          	bne	s3,s6,ffffffffc0203676 <print_pgdir+0xba>
             j = right;
         }
     }
     cprintf("-------------------- END --------------------\n");
 }
-ffffffffc020378a:	6446                	ld	s0,80(sp)
-ffffffffc020378c:	60e6                	ld	ra,88(sp)
-ffffffffc020378e:	64a6                	ld	s1,72(sp)
-ffffffffc0203790:	6906                	ld	s2,64(sp)
-ffffffffc0203792:	79e2                	ld	s3,56(sp)
-ffffffffc0203794:	7a42                	ld	s4,48(sp)
-ffffffffc0203796:	7aa2                	ld	s5,40(sp)
-ffffffffc0203798:	7b02                	ld	s6,32(sp)
-ffffffffc020379a:	6be2                	ld	s7,24(sp)
-ffffffffc020379c:	6c42                	ld	s8,16(sp)
-ffffffffc020379e:	6ca2                	ld	s9,8(sp)
-ffffffffc02037a0:	6d02                	ld	s10,0(sp)
+ffffffffc020375a:	6446                	ld	s0,80(sp)
+ffffffffc020375c:	60e6                	ld	ra,88(sp)
+ffffffffc020375e:	64a6                	ld	s1,72(sp)
+ffffffffc0203760:	6906                	ld	s2,64(sp)
+ffffffffc0203762:	79e2                	ld	s3,56(sp)
+ffffffffc0203764:	7a42                	ld	s4,48(sp)
+ffffffffc0203766:	7aa2                	ld	s5,40(sp)
+ffffffffc0203768:	7b02                	ld	s6,32(sp)
+ffffffffc020376a:	6be2                	ld	s7,24(sp)
+ffffffffc020376c:	6c42                	ld	s8,16(sp)
+ffffffffc020376e:	6ca2                	ld	s9,8(sp)
+ffffffffc0203770:	6d02                	ld	s10,0(sp)
     cprintf("-------------------- END --------------------\n");
-ffffffffc02037a2:	00003517          	auipc	a0,0x3
-ffffffffc02037a6:	3fe50513          	addi	a0,a0,1022 # ffffffffc0206ba0 <default_pmm_manager+0x7e8>
+ffffffffc0203772:	00003517          	auipc	a0,0x3
+ffffffffc0203776:	51e50513          	addi	a0,a0,1310 # ffffffffc0206c90 <default_pmm_manager+0x7e8>
 }
-ffffffffc02037aa:	6125                	addi	sp,sp,96
+ffffffffc020377a:	6125                	addi	sp,sp,96
     cprintf("-------------------- END --------------------\n");
-ffffffffc02037ac:	9e9fc06f          	j	ffffffffc0200194 <cprintf>
+ffffffffc020377c:	a19fc06f          	j	ffffffffc0200194 <cprintf>
         pte_t *pt = (pte_t *)KADDR(PDE_ADDR(pgdir[i]));
-ffffffffc02037b0:	00003617          	auipc	a2,0x3
-ffffffffc02037b4:	c4060613          	addi	a2,a2,-960 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc02037b8:	2d700593          	li	a1,727
-ffffffffc02037bc:	00003517          	auipc	a0,0x3
-ffffffffc02037c0:	d4c50513          	addi	a0,a0,-692 # ffffffffc0206508 <default_pmm_manager+0x150>
-ffffffffc02037c4:	c8bfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203780:	00003617          	auipc	a2,0x3
+ffffffffc0203784:	d6060613          	addi	a2,a2,-672 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0203788:	2d300593          	li	a1,723
+ffffffffc020378c:	00003517          	auipc	a0,0x3
+ffffffffc0203790:	e6c50513          	addi	a0,a0,-404 # ffffffffc02065f8 <default_pmm_manager+0x150>
+ffffffffc0203794:	cbbfc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc02037c8 <check_vma_overlap.part.0>:
+ffffffffc0203798 <check_vma_overlap.part.0>:
     return vma;
 }
 
 // check_vma_overlap - check if vma1 overlaps vma2 ?
 static inline void
 check_vma_overlap(struct vma_struct *prev, struct vma_struct *next)
-ffffffffc02037c8:	1141                	addi	sp,sp,-16
+ffffffffc0203798:	1141                	addi	sp,sp,-16
 {
     assert(prev->vm_start < prev->vm_end);
     assert(prev->vm_end <= next->vm_start);
     assert(next->vm_start < next->vm_end);
-ffffffffc02037ca:	00003697          	auipc	a3,0x3
-ffffffffc02037ce:	40668693          	addi	a3,a3,1030 # ffffffffc0206bd0 <default_pmm_manager+0x818>
-ffffffffc02037d2:	00003617          	auipc	a2,0x3
-ffffffffc02037d6:	83660613          	addi	a2,a2,-1994 # ffffffffc0206008 <commands+0x748>
-ffffffffc02037da:	07400593          	li	a1,116
-ffffffffc02037de:	00003517          	auipc	a0,0x3
-ffffffffc02037e2:	41250513          	addi	a0,a0,1042 # ffffffffc0206bf0 <default_pmm_manager+0x838>
+ffffffffc020379a:	00003697          	auipc	a3,0x3
+ffffffffc020379e:	52668693          	addi	a3,a3,1318 # ffffffffc0206cc0 <default_pmm_manager+0x818>
+ffffffffc02037a2:	00003617          	auipc	a2,0x3
+ffffffffc02037a6:	95660613          	addi	a2,a2,-1706 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02037aa:	07400593          	li	a1,116
+ffffffffc02037ae:	00003517          	auipc	a0,0x3
+ffffffffc02037b2:	53250513          	addi	a0,a0,1330 # ffffffffc0206ce0 <default_pmm_manager+0x838>
 check_vma_overlap(struct vma_struct *prev, struct vma_struct *next)
-ffffffffc02037e6:	e406                	sd	ra,8(sp)
+ffffffffc02037b6:	e406                	sd	ra,8(sp)
     assert(next->vm_start < next->vm_end);
-ffffffffc02037e8:	c67fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02037b8:	c97fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc02037ec <mm_create>:
+ffffffffc02037bc <mm_create>:
 {
-ffffffffc02037ec:	1141                	addi	sp,sp,-16
+ffffffffc02037bc:	1141                	addi	sp,sp,-16
     struct mm_struct *mm = kmalloc(sizeof(struct mm_struct));
-ffffffffc02037ee:	04000513          	li	a0,64
+ffffffffc02037be:	04000513          	li	a0,64
 {
-ffffffffc02037f2:	e406                	sd	ra,8(sp)
+ffffffffc02037c2:	e406                	sd	ra,8(sp)
     struct mm_struct *mm = kmalloc(sizeof(struct mm_struct));
-ffffffffc02037f4:	b6cfe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc02037c4:	b9cfe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
     if (mm != NULL)
-ffffffffc02037f8:	cd19                	beqz	a0,ffffffffc0203816 <mm_create+0x2a>
+ffffffffc02037c8:	cd19                	beqz	a0,ffffffffc02037e6 <mm_create+0x2a>
     elm->prev = elm->next = elm;
-ffffffffc02037fa:	e508                	sd	a0,8(a0)
-ffffffffc02037fc:	e108                	sd	a0,0(a0)
+ffffffffc02037ca:	e508                	sd	a0,8(a0)
+ffffffffc02037cc:	e108                	sd	a0,0(a0)
         mm->mmap_cache = NULL;
-ffffffffc02037fe:	00053823          	sd	zero,16(a0)
+ffffffffc02037ce:	00053823          	sd	zero,16(a0)
         mm->pgdir = NULL;
-ffffffffc0203802:	00053c23          	sd	zero,24(a0)
+ffffffffc02037d2:	00053c23          	sd	zero,24(a0)
         mm->map_count = 0;
-ffffffffc0203806:	02052023          	sw	zero,32(a0)
+ffffffffc02037d6:	02052023          	sw	zero,32(a0)
         mm->sm_priv = NULL;
-ffffffffc020380a:	02053423          	sd	zero,40(a0)
+ffffffffc02037da:	02053423          	sd	zero,40(a0)
 }
 
 static inline void
 set_mm_count(struct mm_struct *mm, int val)
 {
     mm->mm_count = val;
-ffffffffc020380e:	02052823          	sw	zero,48(a0)
+ffffffffc02037de:	02052823          	sw	zero,48(a0)
 typedef volatile bool lock_t;
 
 static inline void
 lock_init(lock_t *lock)
 {
     *lock = 0;
-ffffffffc0203812:	02053c23          	sd	zero,56(a0)
+ffffffffc02037e2:	02053c23          	sd	zero,56(a0)
 }
-ffffffffc0203816:	60a2                	ld	ra,8(sp)
-ffffffffc0203818:	0141                	addi	sp,sp,16
-ffffffffc020381a:	8082                	ret
+ffffffffc02037e6:	60a2                	ld	ra,8(sp)
+ffffffffc02037e8:	0141                	addi	sp,sp,16
+ffffffffc02037ea:	8082                	ret
 
-ffffffffc020381c <find_vma>:
+ffffffffc02037ec <find_vma>:
 {
-ffffffffc020381c:	86aa                	mv	a3,a0
+ffffffffc02037ec:	86aa                	mv	a3,a0
     if (mm != NULL)
-ffffffffc020381e:	c505                	beqz	a0,ffffffffc0203846 <find_vma+0x2a>
+ffffffffc02037ee:	c505                	beqz	a0,ffffffffc0203816 <find_vma+0x2a>
         vma = mm->mmap_cache;
-ffffffffc0203820:	6908                	ld	a0,16(a0)
+ffffffffc02037f0:	6908                	ld	a0,16(a0)
         if (!(vma != NULL && vma->vm_start <= addr && vma->vm_end > addr))
-ffffffffc0203822:	c501                	beqz	a0,ffffffffc020382a <find_vma+0xe>
-ffffffffc0203824:	651c                	ld	a5,8(a0)
-ffffffffc0203826:	02f5f263          	bgeu	a1,a5,ffffffffc020384a <find_vma+0x2e>
+ffffffffc02037f2:	c501                	beqz	a0,ffffffffc02037fa <find_vma+0xe>
+ffffffffc02037f4:	651c                	ld	a5,8(a0)
+ffffffffc02037f6:	02f5f263          	bgeu	a1,a5,ffffffffc020381a <find_vma+0x2e>
     return listelm->next;
-ffffffffc020382a:	669c                	ld	a5,8(a3)
+ffffffffc02037fa:	669c                	ld	a5,8(a3)
             while ((le = list_next(le)) != list)
-ffffffffc020382c:	00f68d63          	beq	a3,a5,ffffffffc0203846 <find_vma+0x2a>
+ffffffffc02037fc:	00f68d63          	beq	a3,a5,ffffffffc0203816 <find_vma+0x2a>
                 if (vma->vm_start <= addr && addr < vma->vm_end)
-ffffffffc0203830:	fe87b703          	ld	a4,-24(a5) # 3fffffe8 <_binary_obj___user_exit_out_size+0x3fff4eb8>
-ffffffffc0203834:	00e5e663          	bltu	a1,a4,ffffffffc0203840 <find_vma+0x24>
-ffffffffc0203838:	ff07b703          	ld	a4,-16(a5)
-ffffffffc020383c:	00e5ec63          	bltu	a1,a4,ffffffffc0203854 <find_vma+0x38>
-ffffffffc0203840:	679c                	ld	a5,8(a5)
+ffffffffc0203800:	fe87b703          	ld	a4,-24(a5) # 3fffffe8 <_binary_obj___user_exit_out_size+0x3fff4eb8>
+ffffffffc0203804:	00e5e663          	bltu	a1,a4,ffffffffc0203810 <find_vma+0x24>
+ffffffffc0203808:	ff07b703          	ld	a4,-16(a5)
+ffffffffc020380c:	00e5ec63          	bltu	a1,a4,ffffffffc0203824 <find_vma+0x38>
+ffffffffc0203810:	679c                	ld	a5,8(a5)
             while ((le = list_next(le)) != list)
-ffffffffc0203842:	fef697e3          	bne	a3,a5,ffffffffc0203830 <find_vma+0x14>
+ffffffffc0203812:	fef697e3          	bne	a3,a5,ffffffffc0203800 <find_vma+0x14>
     struct vma_struct *vma = NULL;
-ffffffffc0203846:	4501                	li	a0,0
+ffffffffc0203816:	4501                	li	a0,0
 }
-ffffffffc0203848:	8082                	ret
+ffffffffc0203818:	8082                	ret
         if (!(vma != NULL && vma->vm_start <= addr && vma->vm_end > addr))
-ffffffffc020384a:	691c                	ld	a5,16(a0)
-ffffffffc020384c:	fcf5ffe3          	bgeu	a1,a5,ffffffffc020382a <find_vma+0xe>
+ffffffffc020381a:	691c                	ld	a5,16(a0)
+ffffffffc020381c:	fcf5ffe3          	bgeu	a1,a5,ffffffffc02037fa <find_vma+0xe>
             mm->mmap_cache = vma;
-ffffffffc0203850:	ea88                	sd	a0,16(a3)
-ffffffffc0203852:	8082                	ret
+ffffffffc0203820:	ea88                	sd	a0,16(a3)
+ffffffffc0203822:	8082                	ret
                 vma = le2vma(le, list_link);
-ffffffffc0203854:	fe078513          	addi	a0,a5,-32
+ffffffffc0203824:	fe078513          	addi	a0,a5,-32
             mm->mmap_cache = vma;
-ffffffffc0203858:	ea88                	sd	a0,16(a3)
-ffffffffc020385a:	8082                	ret
+ffffffffc0203828:	ea88                	sd	a0,16(a3)
+ffffffffc020382a:	8082                	ret
 
-ffffffffc020385c <insert_vma_struct>:
+ffffffffc020382c <insert_vma_struct>:
 }
 
 // insert_vma_struct -insert vma in mm's list link
 void insert_vma_struct(struct mm_struct *mm, struct vma_struct *vma)
 {
     assert(vma->vm_start < vma->vm_end);
-ffffffffc020385c:	6590                	ld	a2,8(a1)
-ffffffffc020385e:	0105b803          	ld	a6,16(a1)
+ffffffffc020382c:	6590                	ld	a2,8(a1)
+ffffffffc020382e:	0105b803          	ld	a6,16(a1)
 {
-ffffffffc0203862:	1141                	addi	sp,sp,-16
-ffffffffc0203864:	e406                	sd	ra,8(sp)
-ffffffffc0203866:	87aa                	mv	a5,a0
+ffffffffc0203832:	1141                	addi	sp,sp,-16
+ffffffffc0203834:	e406                	sd	ra,8(sp)
+ffffffffc0203836:	87aa                	mv	a5,a0
     assert(vma->vm_start < vma->vm_end);
-ffffffffc0203868:	01066763          	bltu	a2,a6,ffffffffc0203876 <insert_vma_struct+0x1a>
-ffffffffc020386c:	a085                	j	ffffffffc02038cc <insert_vma_struct+0x70>
+ffffffffc0203838:	01066763          	bltu	a2,a6,ffffffffc0203846 <insert_vma_struct+0x1a>
+ffffffffc020383c:	a085                	j	ffffffffc020389c <insert_vma_struct+0x70>
 
     list_entry_t *le = list;
     while ((le = list_next(le)) != list)
     {
         struct vma_struct *mmap_prev = le2vma(le, list_link);
         if (mmap_prev->vm_start > vma->vm_start)
-ffffffffc020386e:	fe87b703          	ld	a4,-24(a5)
-ffffffffc0203872:	04e66863          	bltu	a2,a4,ffffffffc02038c2 <insert_vma_struct+0x66>
-ffffffffc0203876:	86be                	mv	a3,a5
-ffffffffc0203878:	679c                	ld	a5,8(a5)
+ffffffffc020383e:	fe87b703          	ld	a4,-24(a5)
+ffffffffc0203842:	04e66863          	bltu	a2,a4,ffffffffc0203892 <insert_vma_struct+0x66>
+ffffffffc0203846:	86be                	mv	a3,a5
+ffffffffc0203848:	679c                	ld	a5,8(a5)
     while ((le = list_next(le)) != list)
-ffffffffc020387a:	fef51ae3          	bne	a0,a5,ffffffffc020386e <insert_vma_struct+0x12>
+ffffffffc020384a:	fef51ae3          	bne	a0,a5,ffffffffc020383e <insert_vma_struct+0x12>
     }
 
     le_next = list_next(le_prev);
 
     /* check overlap */
     if (le_prev != list)
-ffffffffc020387e:	02a68463          	beq	a3,a0,ffffffffc02038a6 <insert_vma_struct+0x4a>
+ffffffffc020384e:	02a68463          	beq	a3,a0,ffffffffc0203876 <insert_vma_struct+0x4a>
     {
         check_vma_overlap(le2vma(le_prev, list_link), vma);
-ffffffffc0203882:	ff06b703          	ld	a4,-16(a3)
+ffffffffc0203852:	ff06b703          	ld	a4,-16(a3)
     assert(prev->vm_start < prev->vm_end);
-ffffffffc0203886:	fe86b883          	ld	a7,-24(a3)
-ffffffffc020388a:	08e8f163          	bgeu	a7,a4,ffffffffc020390c <insert_vma_struct+0xb0>
+ffffffffc0203856:	fe86b883          	ld	a7,-24(a3)
+ffffffffc020385a:	08e8f163          	bgeu	a7,a4,ffffffffc02038dc <insert_vma_struct+0xb0>
     assert(prev->vm_end <= next->vm_start);
-ffffffffc020388e:	04e66f63          	bltu	a2,a4,ffffffffc02038ec <insert_vma_struct+0x90>
+ffffffffc020385e:	04e66f63          	bltu	a2,a4,ffffffffc02038bc <insert_vma_struct+0x90>
     }
     if (le_next != list)
-ffffffffc0203892:	00f50a63          	beq	a0,a5,ffffffffc02038a6 <insert_vma_struct+0x4a>
+ffffffffc0203862:	00f50a63          	beq	a0,a5,ffffffffc0203876 <insert_vma_struct+0x4a>
         if (mmap_prev->vm_start > vma->vm_start)
-ffffffffc0203896:	fe87b703          	ld	a4,-24(a5)
+ffffffffc0203866:	fe87b703          	ld	a4,-24(a5)
     assert(prev->vm_end <= next->vm_start);
-ffffffffc020389a:	05076963          	bltu	a4,a6,ffffffffc02038ec <insert_vma_struct+0x90>
+ffffffffc020386a:	05076963          	bltu	a4,a6,ffffffffc02038bc <insert_vma_struct+0x90>
     assert(next->vm_start < next->vm_end);
-ffffffffc020389e:	ff07b603          	ld	a2,-16(a5)
-ffffffffc02038a2:	02c77363          	bgeu	a4,a2,ffffffffc02038c8 <insert_vma_struct+0x6c>
+ffffffffc020386e:	ff07b603          	ld	a2,-16(a5)
+ffffffffc0203872:	02c77363          	bgeu	a4,a2,ffffffffc0203898 <insert_vma_struct+0x6c>
     }
 
     vma->vm_mm = mm;
     list_add_after(le_prev, &(vma->list_link));
 
     mm->map_count++;
-ffffffffc02038a6:	5118                	lw	a4,32(a0)
+ffffffffc0203876:	5118                	lw	a4,32(a0)
     vma->vm_mm = mm;
-ffffffffc02038a8:	e188                	sd	a0,0(a1)
+ffffffffc0203878:	e188                	sd	a0,0(a1)
     list_add_after(le_prev, &(vma->list_link));
-ffffffffc02038aa:	02058613          	addi	a2,a1,32
+ffffffffc020387a:	02058613          	addi	a2,a1,32
     prev->next = next->prev = elm;
-ffffffffc02038ae:	e390                	sd	a2,0(a5)
-ffffffffc02038b0:	e690                	sd	a2,8(a3)
+ffffffffc020387e:	e390                	sd	a2,0(a5)
+ffffffffc0203880:	e690                	sd	a2,8(a3)
 }
-ffffffffc02038b2:	60a2                	ld	ra,8(sp)
+ffffffffc0203882:	60a2                	ld	ra,8(sp)
     elm->next = next;
-ffffffffc02038b4:	f59c                	sd	a5,40(a1)
+ffffffffc0203884:	f59c                	sd	a5,40(a1)
     elm->prev = prev;
-ffffffffc02038b6:	f194                	sd	a3,32(a1)
+ffffffffc0203886:	f194                	sd	a3,32(a1)
     mm->map_count++;
-ffffffffc02038b8:	0017079b          	addiw	a5,a4,1
-ffffffffc02038bc:	d11c                	sw	a5,32(a0)
+ffffffffc0203888:	0017079b          	addiw	a5,a4,1
+ffffffffc020388c:	d11c                	sw	a5,32(a0)
 }
-ffffffffc02038be:	0141                	addi	sp,sp,16
-ffffffffc02038c0:	8082                	ret
+ffffffffc020388e:	0141                	addi	sp,sp,16
+ffffffffc0203890:	8082                	ret
     if (le_prev != list)
-ffffffffc02038c2:	fca690e3          	bne	a3,a0,ffffffffc0203882 <insert_vma_struct+0x26>
-ffffffffc02038c6:	bfd1                	j	ffffffffc020389a <insert_vma_struct+0x3e>
-ffffffffc02038c8:	f01ff0ef          	jal	ra,ffffffffc02037c8 <check_vma_overlap.part.0>
+ffffffffc0203892:	fca690e3          	bne	a3,a0,ffffffffc0203852 <insert_vma_struct+0x26>
+ffffffffc0203896:	bfd1                	j	ffffffffc020386a <insert_vma_struct+0x3e>
+ffffffffc0203898:	f01ff0ef          	jal	ra,ffffffffc0203798 <check_vma_overlap.part.0>
     assert(vma->vm_start < vma->vm_end);
-ffffffffc02038cc:	00003697          	auipc	a3,0x3
-ffffffffc02038d0:	33468693          	addi	a3,a3,820 # ffffffffc0206c00 <default_pmm_manager+0x848>
-ffffffffc02038d4:	00002617          	auipc	a2,0x2
-ffffffffc02038d8:	73460613          	addi	a2,a2,1844 # ffffffffc0206008 <commands+0x748>
-ffffffffc02038dc:	07a00593          	li	a1,122
-ffffffffc02038e0:	00003517          	auipc	a0,0x3
-ffffffffc02038e4:	31050513          	addi	a0,a0,784 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc02038e8:	b67fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020389c:	00003697          	auipc	a3,0x3
+ffffffffc02038a0:	45468693          	addi	a3,a3,1108 # ffffffffc0206cf0 <default_pmm_manager+0x848>
+ffffffffc02038a4:	00003617          	auipc	a2,0x3
+ffffffffc02038a8:	85460613          	addi	a2,a2,-1964 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02038ac:	07a00593          	li	a1,122
+ffffffffc02038b0:	00003517          	auipc	a0,0x3
+ffffffffc02038b4:	43050513          	addi	a0,a0,1072 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc02038b8:	b97fc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(prev->vm_end <= next->vm_start);
-ffffffffc02038ec:	00003697          	auipc	a3,0x3
-ffffffffc02038f0:	35468693          	addi	a3,a3,852 # ffffffffc0206c40 <default_pmm_manager+0x888>
-ffffffffc02038f4:	00002617          	auipc	a2,0x2
-ffffffffc02038f8:	71460613          	addi	a2,a2,1812 # ffffffffc0206008 <commands+0x748>
-ffffffffc02038fc:	07300593          	li	a1,115
-ffffffffc0203900:	00003517          	auipc	a0,0x3
-ffffffffc0203904:	2f050513          	addi	a0,a0,752 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203908:	b47fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02038bc:	00003697          	auipc	a3,0x3
+ffffffffc02038c0:	47468693          	addi	a3,a3,1140 # ffffffffc0206d30 <default_pmm_manager+0x888>
+ffffffffc02038c4:	00003617          	auipc	a2,0x3
+ffffffffc02038c8:	83460613          	addi	a2,a2,-1996 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02038cc:	07300593          	li	a1,115
+ffffffffc02038d0:	00003517          	auipc	a0,0x3
+ffffffffc02038d4:	41050513          	addi	a0,a0,1040 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc02038d8:	b77fc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(prev->vm_start < prev->vm_end);
-ffffffffc020390c:	00003697          	auipc	a3,0x3
-ffffffffc0203910:	31468693          	addi	a3,a3,788 # ffffffffc0206c20 <default_pmm_manager+0x868>
-ffffffffc0203914:	00002617          	auipc	a2,0x2
-ffffffffc0203918:	6f460613          	addi	a2,a2,1780 # ffffffffc0206008 <commands+0x748>
-ffffffffc020391c:	07200593          	li	a1,114
-ffffffffc0203920:	00003517          	auipc	a0,0x3
-ffffffffc0203924:	2d050513          	addi	a0,a0,720 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203928:	b27fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02038dc:	00003697          	auipc	a3,0x3
+ffffffffc02038e0:	43468693          	addi	a3,a3,1076 # ffffffffc0206d10 <default_pmm_manager+0x868>
+ffffffffc02038e4:	00003617          	auipc	a2,0x3
+ffffffffc02038e8:	81460613          	addi	a2,a2,-2028 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02038ec:	07200593          	li	a1,114
+ffffffffc02038f0:	00003517          	auipc	a0,0x3
+ffffffffc02038f4:	3f050513          	addi	a0,a0,1008 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc02038f8:	b57fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc020392c <mm_destroy>:
+ffffffffc02038fc <mm_destroy>:
 
 // mm_destroy - free mm and mm internal fields
 void mm_destroy(struct mm_struct *mm)
 {
     assert(mm_count(mm) == 0);
-ffffffffc020392c:	591c                	lw	a5,48(a0)
+ffffffffc02038fc:	591c                	lw	a5,48(a0)
 {
-ffffffffc020392e:	1141                	addi	sp,sp,-16
-ffffffffc0203930:	e406                	sd	ra,8(sp)
-ffffffffc0203932:	e022                	sd	s0,0(sp)
+ffffffffc02038fe:	1141                	addi	sp,sp,-16
+ffffffffc0203900:	e406                	sd	ra,8(sp)
+ffffffffc0203902:	e022                	sd	s0,0(sp)
     assert(mm_count(mm) == 0);
-ffffffffc0203934:	e78d                	bnez	a5,ffffffffc020395e <mm_destroy+0x32>
-ffffffffc0203936:	842a                	mv	s0,a0
+ffffffffc0203904:	e78d                	bnez	a5,ffffffffc020392e <mm_destroy+0x32>
+ffffffffc0203906:	842a                	mv	s0,a0
     return listelm->next;
-ffffffffc0203938:	6508                	ld	a0,8(a0)
+ffffffffc0203908:	6508                	ld	a0,8(a0)
 
     list_entry_t *list = &(mm->mmap_list), *le;
     while ((le = list_next(list)) != list)
-ffffffffc020393a:	00a40c63          	beq	s0,a0,ffffffffc0203952 <mm_destroy+0x26>
+ffffffffc020390a:	00a40c63          	beq	s0,a0,ffffffffc0203922 <mm_destroy+0x26>
     __list_del(listelm->prev, listelm->next);
-ffffffffc020393e:	6118                	ld	a4,0(a0)
-ffffffffc0203940:	651c                	ld	a5,8(a0)
+ffffffffc020390e:	6118                	ld	a4,0(a0)
+ffffffffc0203910:	651c                	ld	a5,8(a0)
     {
         list_del(le);
         kfree(le2vma(le, list_link)); // kfree vma
-ffffffffc0203942:	1501                	addi	a0,a0,-32
+ffffffffc0203912:	1501                	addi	a0,a0,-32
     prev->next = next;
-ffffffffc0203944:	e71c                	sd	a5,8(a4)
+ffffffffc0203914:	e71c                	sd	a5,8(a4)
     next->prev = prev;
-ffffffffc0203946:	e398                	sd	a4,0(a5)
-ffffffffc0203948:	ac8fe0ef          	jal	ra,ffffffffc0201c10 <kfree>
+ffffffffc0203916:	e398                	sd	a4,0(a5)
+ffffffffc0203918:	af8fe0ef          	jal	ra,ffffffffc0201c10 <kfree>
     return listelm->next;
-ffffffffc020394c:	6408                	ld	a0,8(s0)
+ffffffffc020391c:	6408                	ld	a0,8(s0)
     while ((le = list_next(list)) != list)
-ffffffffc020394e:	fea418e3          	bne	s0,a0,ffffffffc020393e <mm_destroy+0x12>
+ffffffffc020391e:	fea418e3          	bne	s0,a0,ffffffffc020390e <mm_destroy+0x12>
     }
     kfree(mm); // kfree mm
-ffffffffc0203952:	8522                	mv	a0,s0
+ffffffffc0203922:	8522                	mv	a0,s0
     mm = NULL;
 }
-ffffffffc0203954:	6402                	ld	s0,0(sp)
-ffffffffc0203956:	60a2                	ld	ra,8(sp)
-ffffffffc0203958:	0141                	addi	sp,sp,16
+ffffffffc0203924:	6402                	ld	s0,0(sp)
+ffffffffc0203926:	60a2                	ld	ra,8(sp)
+ffffffffc0203928:	0141                	addi	sp,sp,16
     kfree(mm); // kfree mm
-ffffffffc020395a:	ab6fe06f          	j	ffffffffc0201c10 <kfree>
+ffffffffc020392a:	ae6fe06f          	j	ffffffffc0201c10 <kfree>
     assert(mm_count(mm) == 0);
-ffffffffc020395e:	00003697          	auipc	a3,0x3
-ffffffffc0203962:	30268693          	addi	a3,a3,770 # ffffffffc0206c60 <default_pmm_manager+0x8a8>
-ffffffffc0203966:	00002617          	auipc	a2,0x2
-ffffffffc020396a:	6a260613          	addi	a2,a2,1698 # ffffffffc0206008 <commands+0x748>
-ffffffffc020396e:	09e00593          	li	a1,158
-ffffffffc0203972:	00003517          	auipc	a0,0x3
-ffffffffc0203976:	27e50513          	addi	a0,a0,638 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc020397a:	ad5fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020392e:	00003697          	auipc	a3,0x3
+ffffffffc0203932:	42268693          	addi	a3,a3,1058 # ffffffffc0206d50 <default_pmm_manager+0x8a8>
+ffffffffc0203936:	00002617          	auipc	a2,0x2
+ffffffffc020393a:	7c260613          	addi	a2,a2,1986 # ffffffffc02060f8 <commands+0x748>
+ffffffffc020393e:	09e00593          	li	a1,158
+ffffffffc0203942:	00003517          	auipc	a0,0x3
+ffffffffc0203946:	39e50513          	addi	a0,a0,926 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc020394a:	b05fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc020397e <mm_map>:
+ffffffffc020394e <mm_map>:
 
 int mm_map(struct mm_struct *mm, uintptr_t addr, size_t len, uint32_t vm_flags,
            struct vma_struct **vma_store)
 {
-ffffffffc020397e:	7139                	addi	sp,sp,-64
-ffffffffc0203980:	f822                	sd	s0,48(sp)
+ffffffffc020394e:	7139                	addi	sp,sp,-64
+ffffffffc0203950:	f822                	sd	s0,48(sp)
     uintptr_t start = ROUNDDOWN(addr, PGSIZE), end = ROUNDUP(addr + len, PGSIZE);
-ffffffffc0203982:	6405                	lui	s0,0x1
-ffffffffc0203984:	147d                	addi	s0,s0,-1
-ffffffffc0203986:	77fd                	lui	a5,0xfffff
-ffffffffc0203988:	9622                	add	a2,a2,s0
-ffffffffc020398a:	962e                	add	a2,a2,a1
+ffffffffc0203952:	6405                	lui	s0,0x1
+ffffffffc0203954:	147d                	addi	s0,s0,-1
+ffffffffc0203956:	77fd                	lui	a5,0xfffff
+ffffffffc0203958:	9622                	add	a2,a2,s0
+ffffffffc020395a:	962e                	add	a2,a2,a1
 {
-ffffffffc020398c:	f426                	sd	s1,40(sp)
-ffffffffc020398e:	fc06                	sd	ra,56(sp)
+ffffffffc020395c:	f426                	sd	s1,40(sp)
+ffffffffc020395e:	fc06                	sd	ra,56(sp)
     uintptr_t start = ROUNDDOWN(addr, PGSIZE), end = ROUNDUP(addr + len, PGSIZE);
-ffffffffc0203990:	00f5f4b3          	and	s1,a1,a5
+ffffffffc0203960:	00f5f4b3          	and	s1,a1,a5
 {
-ffffffffc0203994:	f04a                	sd	s2,32(sp)
-ffffffffc0203996:	ec4e                	sd	s3,24(sp)
-ffffffffc0203998:	e852                	sd	s4,16(sp)
-ffffffffc020399a:	e456                	sd	s5,8(sp)
+ffffffffc0203964:	f04a                	sd	s2,32(sp)
+ffffffffc0203966:	ec4e                	sd	s3,24(sp)
+ffffffffc0203968:	e852                	sd	s4,16(sp)
+ffffffffc020396a:	e456                	sd	s5,8(sp)
     if (!USER_ACCESS(start, end))
-ffffffffc020399c:	002005b7          	lui	a1,0x200
-ffffffffc02039a0:	00f67433          	and	s0,a2,a5
-ffffffffc02039a4:	06b4e363          	bltu	s1,a1,ffffffffc0203a0a <mm_map+0x8c>
-ffffffffc02039a8:	0684f163          	bgeu	s1,s0,ffffffffc0203a0a <mm_map+0x8c>
-ffffffffc02039ac:	4785                	li	a5,1
-ffffffffc02039ae:	07fe                	slli	a5,a5,0x1f
-ffffffffc02039b0:	0487ed63          	bltu	a5,s0,ffffffffc0203a0a <mm_map+0x8c>
-ffffffffc02039b4:	89aa                	mv	s3,a0
+ffffffffc020396c:	002005b7          	lui	a1,0x200
+ffffffffc0203970:	00f67433          	and	s0,a2,a5
+ffffffffc0203974:	06b4e363          	bltu	s1,a1,ffffffffc02039da <mm_map+0x8c>
+ffffffffc0203978:	0684f163          	bgeu	s1,s0,ffffffffc02039da <mm_map+0x8c>
+ffffffffc020397c:	4785                	li	a5,1
+ffffffffc020397e:	07fe                	slli	a5,a5,0x1f
+ffffffffc0203980:	0487ed63          	bltu	a5,s0,ffffffffc02039da <mm_map+0x8c>
+ffffffffc0203984:	89aa                	mv	s3,a0
     {
         return -E_INVAL;
     }
 
     assert(mm != NULL);
-ffffffffc02039b6:	cd21                	beqz	a0,ffffffffc0203a0e <mm_map+0x90>
+ffffffffc0203986:	cd21                	beqz	a0,ffffffffc02039de <mm_map+0x90>
 
     int ret = -E_INVAL;
 
     struct vma_struct *vma;
     if ((vma = find_vma(mm, start)) != NULL && end > vma->vm_start)
-ffffffffc02039b8:	85a6                	mv	a1,s1
-ffffffffc02039ba:	8ab6                	mv	s5,a3
-ffffffffc02039bc:	8a3a                	mv	s4,a4
-ffffffffc02039be:	e5fff0ef          	jal	ra,ffffffffc020381c <find_vma>
-ffffffffc02039c2:	c501                	beqz	a0,ffffffffc02039ca <mm_map+0x4c>
-ffffffffc02039c4:	651c                	ld	a5,8(a0)
-ffffffffc02039c6:	0487e263          	bltu	a5,s0,ffffffffc0203a0a <mm_map+0x8c>
+ffffffffc0203988:	85a6                	mv	a1,s1
+ffffffffc020398a:	8ab6                	mv	s5,a3
+ffffffffc020398c:	8a3a                	mv	s4,a4
+ffffffffc020398e:	e5fff0ef          	jal	ra,ffffffffc02037ec <find_vma>
+ffffffffc0203992:	c501                	beqz	a0,ffffffffc020399a <mm_map+0x4c>
+ffffffffc0203994:	651c                	ld	a5,8(a0)
+ffffffffc0203996:	0487e263          	bltu	a5,s0,ffffffffc02039da <mm_map+0x8c>
     struct vma_struct *vma = kmalloc(sizeof(struct vma_struct));
-ffffffffc02039ca:	03000513          	li	a0,48
-ffffffffc02039ce:	992fe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
-ffffffffc02039d2:	892a                	mv	s2,a0
+ffffffffc020399a:	03000513          	li	a0,48
+ffffffffc020399e:	9c2fe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc02039a2:	892a                	mv	s2,a0
     {
         goto out;
     }
     ret = -E_NO_MEM;
-ffffffffc02039d4:	5571                	li	a0,-4
+ffffffffc02039a4:	5571                	li	a0,-4
     if (vma != NULL)
-ffffffffc02039d6:	02090163          	beqz	s2,ffffffffc02039f8 <mm_map+0x7a>
+ffffffffc02039a6:	02090163          	beqz	s2,ffffffffc02039c8 <mm_map+0x7a>
 
     if ((vma = vma_create(start, end, vm_flags)) == NULL)
     {
         goto out;
     }
     insert_vma_struct(mm, vma);
-ffffffffc02039da:	854e                	mv	a0,s3
+ffffffffc02039aa:	854e                	mv	a0,s3
         vma->vm_start = vm_start;
-ffffffffc02039dc:	00993423          	sd	s1,8(s2)
+ffffffffc02039ac:	00993423          	sd	s1,8(s2)
         vma->vm_end = vm_end;
-ffffffffc02039e0:	00893823          	sd	s0,16(s2)
+ffffffffc02039b0:	00893823          	sd	s0,16(s2)
         vma->vm_flags = vm_flags;
-ffffffffc02039e4:	01592c23          	sw	s5,24(s2)
+ffffffffc02039b4:	01592c23          	sw	s5,24(s2)
     insert_vma_struct(mm, vma);
-ffffffffc02039e8:	85ca                	mv	a1,s2
-ffffffffc02039ea:	e73ff0ef          	jal	ra,ffffffffc020385c <insert_vma_struct>
+ffffffffc02039b8:	85ca                	mv	a1,s2
+ffffffffc02039ba:	e73ff0ef          	jal	ra,ffffffffc020382c <insert_vma_struct>
     if (vma_store != NULL)
     {
         *vma_store = vma;
     }
     ret = 0;
-ffffffffc02039ee:	4501                	li	a0,0
+ffffffffc02039be:	4501                	li	a0,0
     if (vma_store != NULL)
-ffffffffc02039f0:	000a0463          	beqz	s4,ffffffffc02039f8 <mm_map+0x7a>
+ffffffffc02039c0:	000a0463          	beqz	s4,ffffffffc02039c8 <mm_map+0x7a>
         *vma_store = vma;
-ffffffffc02039f4:	012a3023          	sd	s2,0(s4)
+ffffffffc02039c4:	012a3023          	sd	s2,0(s4)
 
 out:
     return ret;
 }
-ffffffffc02039f8:	70e2                	ld	ra,56(sp)
-ffffffffc02039fa:	7442                	ld	s0,48(sp)
-ffffffffc02039fc:	74a2                	ld	s1,40(sp)
-ffffffffc02039fe:	7902                	ld	s2,32(sp)
-ffffffffc0203a00:	69e2                	ld	s3,24(sp)
-ffffffffc0203a02:	6a42                	ld	s4,16(sp)
-ffffffffc0203a04:	6aa2                	ld	s5,8(sp)
-ffffffffc0203a06:	6121                	addi	sp,sp,64
-ffffffffc0203a08:	8082                	ret
+ffffffffc02039c8:	70e2                	ld	ra,56(sp)
+ffffffffc02039ca:	7442                	ld	s0,48(sp)
+ffffffffc02039cc:	74a2                	ld	s1,40(sp)
+ffffffffc02039ce:	7902                	ld	s2,32(sp)
+ffffffffc02039d0:	69e2                	ld	s3,24(sp)
+ffffffffc02039d2:	6a42                	ld	s4,16(sp)
+ffffffffc02039d4:	6aa2                	ld	s5,8(sp)
+ffffffffc02039d6:	6121                	addi	sp,sp,64
+ffffffffc02039d8:	8082                	ret
         return -E_INVAL;
-ffffffffc0203a0a:	5575                	li	a0,-3
-ffffffffc0203a0c:	b7f5                	j	ffffffffc02039f8 <mm_map+0x7a>
+ffffffffc02039da:	5575                	li	a0,-3
+ffffffffc02039dc:	b7f5                	j	ffffffffc02039c8 <mm_map+0x7a>
     assert(mm != NULL);
-ffffffffc0203a0e:	00003697          	auipc	a3,0x3
-ffffffffc0203a12:	26a68693          	addi	a3,a3,618 # ffffffffc0206c78 <default_pmm_manager+0x8c0>
-ffffffffc0203a16:	00002617          	auipc	a2,0x2
-ffffffffc0203a1a:	5f260613          	addi	a2,a2,1522 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203a1e:	0b300593          	li	a1,179
-ffffffffc0203a22:	00003517          	auipc	a0,0x3
-ffffffffc0203a26:	1ce50513          	addi	a0,a0,462 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203a2a:	a25fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02039de:	00003697          	auipc	a3,0x3
+ffffffffc02039e2:	38a68693          	addi	a3,a3,906 # ffffffffc0206d68 <default_pmm_manager+0x8c0>
+ffffffffc02039e6:	00002617          	auipc	a2,0x2
+ffffffffc02039ea:	71260613          	addi	a2,a2,1810 # ffffffffc02060f8 <commands+0x748>
+ffffffffc02039ee:	0b300593          	li	a1,179
+ffffffffc02039f2:	00003517          	auipc	a0,0x3
+ffffffffc02039f6:	2ee50513          	addi	a0,a0,750 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc02039fa:	a55fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0203a2e <dup_mmap>:
+ffffffffc02039fe <dup_mmap>:
 
-//lab5 function3 YOUR CODE
+//lab5 function3 MY CODE:2413340
 // dup_mmap - 按 vma 粒度把 from 的地址空间复制到 to，并逐页复制页表映射。
 int dup_mmap(struct mm_struct *to, struct mm_struct *from)
 {
-ffffffffc0203a2e:	7139                	addi	sp,sp,-64
-ffffffffc0203a30:	fc06                	sd	ra,56(sp)
-ffffffffc0203a32:	f822                	sd	s0,48(sp)
-ffffffffc0203a34:	f426                	sd	s1,40(sp)
-ffffffffc0203a36:	f04a                	sd	s2,32(sp)
-ffffffffc0203a38:	ec4e                	sd	s3,24(sp)
-ffffffffc0203a3a:	e852                	sd	s4,16(sp)
-ffffffffc0203a3c:	e456                	sd	s5,8(sp)
+ffffffffc02039fe:	7139                	addi	sp,sp,-64
+ffffffffc0203a00:	fc06                	sd	ra,56(sp)
+ffffffffc0203a02:	f822                	sd	s0,48(sp)
+ffffffffc0203a04:	f426                	sd	s1,40(sp)
+ffffffffc0203a06:	f04a                	sd	s2,32(sp)
+ffffffffc0203a08:	ec4e                	sd	s3,24(sp)
+ffffffffc0203a0a:	e852                	sd	s4,16(sp)
+ffffffffc0203a0c:	e456                	sd	s5,8(sp)
     assert(to != NULL && from != NULL);
-ffffffffc0203a3e:	c52d                	beqz	a0,ffffffffc0203aa8 <dup_mmap+0x7a>
-ffffffffc0203a40:	892a                	mv	s2,a0
-ffffffffc0203a42:	84ae                	mv	s1,a1
+ffffffffc0203a0e:	c52d                	beqz	a0,ffffffffc0203a78 <dup_mmap+0x7a>
+ffffffffc0203a10:	892a                	mv	s2,a0
+ffffffffc0203a12:	84ae                	mv	s1,a1
     list_entry_t *list = &(from->mmap_list), *le = list;
-ffffffffc0203a44:	842e                	mv	s0,a1
+ffffffffc0203a14:	842e                	mv	s0,a1
     assert(to != NULL && from != NULL);
-ffffffffc0203a46:	e595                	bnez	a1,ffffffffc0203a72 <dup_mmap+0x44>
-ffffffffc0203a48:	a085                	j	ffffffffc0203aa8 <dup_mmap+0x7a>
+ffffffffc0203a16:	e595                	bnez	a1,ffffffffc0203a42 <dup_mmap+0x44>
+ffffffffc0203a18:	a085                	j	ffffffffc0203a78 <dup_mmap+0x7a>
         struct vma_struct *nvma = vma_create(vma->vm_start, vma->vm_end, vma->vm_flags);
         if (nvma == NULL)
         {
             return -E_NO_MEM;
         }
         insert_vma_struct(to, nvma);
-ffffffffc0203a4a:	854a                	mv	a0,s2
+ffffffffc0203a1a:	854a                	mv	a0,s2
         vma->vm_start = vm_start;
-ffffffffc0203a4c:	0155b423          	sd	s5,8(a1) # 200008 <_binary_obj___user_exit_out_size+0x1f4ed8>
+ffffffffc0203a1c:	0155b423          	sd	s5,8(a1) # 200008 <_binary_obj___user_exit_out_size+0x1f4ed8>
         vma->vm_end = vm_end;
-ffffffffc0203a50:	0145b823          	sd	s4,16(a1)
+ffffffffc0203a20:	0145b823          	sd	s4,16(a1)
         vma->vm_flags = vm_flags;
-ffffffffc0203a54:	0135ac23          	sw	s3,24(a1)
+ffffffffc0203a24:	0135ac23          	sw	s3,24(a1)
         insert_vma_struct(to, nvma);
-ffffffffc0203a58:	e05ff0ef          	jal	ra,ffffffffc020385c <insert_vma_struct>
+ffffffffc0203a28:	e05ff0ef          	jal	ra,ffffffffc020382c <insert_vma_struct>
 
         bool share = 0;
-        if (copy_range(to->pgdir, from->pgdir, vma->vm_start, vma->vm_end, share) != 0)
-ffffffffc0203a5c:	ff043683          	ld	a3,-16(s0) # ff0 <_binary_obj___user_faultread_out_size-0x8bd0>
-ffffffffc0203a60:	fe843603          	ld	a2,-24(s0)
-ffffffffc0203a64:	6c8c                	ld	a1,24(s1)
-ffffffffc0203a66:	01893503          	ld	a0,24(s2)
-ffffffffc0203a6a:	4701                	li	a4,0
-ffffffffc0203a6c:	b17fe0ef          	jal	ra,ffffffffc0202582 <copy_range>
-ffffffffc0203a70:	e105                	bnez	a0,ffffffffc0203a90 <dup_mmap+0x62>
-ffffffffc0203a72:	6400                	ld	s0,8(s0)
+        int ret = copy_range(to->pgdir, from->pgdir, vma->vm_start, vma->vm_end, share);
+ffffffffc0203a2c:	ff043683          	ld	a3,-16(s0) # ff0 <_binary_obj___user_faultread_out_size-0x8bc8>
+ffffffffc0203a30:	fe843603          	ld	a2,-24(s0)
+ffffffffc0203a34:	6c8c                	ld	a1,24(s1)
+ffffffffc0203a36:	01893503          	ld	a0,24(s2)
+ffffffffc0203a3a:	4701                	li	a4,0
+ffffffffc0203a3c:	b47fe0ef          	jal	ra,ffffffffc0202582 <copy_range>
+        if (ret != 0)
+ffffffffc0203a40:	e10d                	bnez	a0,ffffffffc0203a62 <dup_mmap+0x64>
+ffffffffc0203a42:	6400                	ld	s0,8(s0)
     while ((le = list_next(le)) != list)
-ffffffffc0203a74:	02848863          	beq	s1,s0,ffffffffc0203aa4 <dup_mmap+0x76>
+ffffffffc0203a44:	02848863          	beq	s1,s0,ffffffffc0203a74 <dup_mmap+0x76>
     struct vma_struct *vma = kmalloc(sizeof(struct vma_struct));
-ffffffffc0203a78:	03000513          	li	a0,48
+ffffffffc0203a48:	03000513          	li	a0,48
         struct vma_struct *nvma = vma_create(vma->vm_start, vma->vm_end, vma->vm_flags);
-ffffffffc0203a7c:	fe843a83          	ld	s5,-24(s0)
-ffffffffc0203a80:	ff043a03          	ld	s4,-16(s0)
-ffffffffc0203a84:	ff842983          	lw	s3,-8(s0)
+ffffffffc0203a4c:	fe843a83          	ld	s5,-24(s0)
+ffffffffc0203a50:	ff043a03          	ld	s4,-16(s0)
+ffffffffc0203a54:	ff842983          	lw	s3,-8(s0)
     struct vma_struct *vma = kmalloc(sizeof(struct vma_struct));
-ffffffffc0203a88:	8d8fe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
-ffffffffc0203a8c:	85aa                	mv	a1,a0
+ffffffffc0203a58:	908fe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc0203a5c:	85aa                	mv	a1,a0
     if (vma != NULL)
-ffffffffc0203a8e:	fd55                	bnez	a0,ffffffffc0203a4a <dup_mmap+0x1c>
+ffffffffc0203a5e:	fd55                	bnez	a0,ffffffffc0203a1a <dup_mmap+0x1c>
             return -E_NO_MEM;
-ffffffffc0203a90:	5571                	li	a0,-4
-        {
-            return -E_NO_MEM;
+ffffffffc0203a60:	5571                	li	a0,-4
+            // 调用者负责清理已经复制到目标地址空间的 VMA 和页面。
+            return ret;
         }
     }
     return 0;
 }
-ffffffffc0203a92:	70e2                	ld	ra,56(sp)
-ffffffffc0203a94:	7442                	ld	s0,48(sp)
-ffffffffc0203a96:	74a2                	ld	s1,40(sp)
-ffffffffc0203a98:	7902                	ld	s2,32(sp)
-ffffffffc0203a9a:	69e2                	ld	s3,24(sp)
-ffffffffc0203a9c:	6a42                	ld	s4,16(sp)
-ffffffffc0203a9e:	6aa2                	ld	s5,8(sp)
-ffffffffc0203aa0:	6121                	addi	sp,sp,64
-ffffffffc0203aa2:	8082                	ret
+ffffffffc0203a62:	70e2                	ld	ra,56(sp)
+ffffffffc0203a64:	7442                	ld	s0,48(sp)
+ffffffffc0203a66:	74a2                	ld	s1,40(sp)
+ffffffffc0203a68:	7902                	ld	s2,32(sp)
+ffffffffc0203a6a:	69e2                	ld	s3,24(sp)
+ffffffffc0203a6c:	6a42                	ld	s4,16(sp)
+ffffffffc0203a6e:	6aa2                	ld	s5,8(sp)
+ffffffffc0203a70:	6121                	addi	sp,sp,64
+ffffffffc0203a72:	8082                	ret
     return 0;
-ffffffffc0203aa4:	4501                	li	a0,0
-ffffffffc0203aa6:	b7f5                	j	ffffffffc0203a92 <dup_mmap+0x64>
+ffffffffc0203a74:	4501                	li	a0,0
+ffffffffc0203a76:	b7f5                	j	ffffffffc0203a62 <dup_mmap+0x64>
     assert(to != NULL && from != NULL);
-ffffffffc0203aa8:	00003697          	auipc	a3,0x3
-ffffffffc0203aac:	1e068693          	addi	a3,a3,480 # ffffffffc0206c88 <default_pmm_manager+0x8d0>
-ffffffffc0203ab0:	00002617          	auipc	a2,0x2
-ffffffffc0203ab4:	55860613          	addi	a2,a2,1368 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203ab8:	0d100593          	li	a1,209
-ffffffffc0203abc:	00003517          	auipc	a0,0x3
-ffffffffc0203ac0:	13450513          	addi	a0,a0,308 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203ac4:	98bfc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203a78:	00003697          	auipc	a3,0x3
+ffffffffc0203a7c:	30068693          	addi	a3,a3,768 # ffffffffc0206d78 <default_pmm_manager+0x8d0>
+ffffffffc0203a80:	00002617          	auipc	a2,0x2
+ffffffffc0203a84:	67860613          	addi	a2,a2,1656 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203a88:	0d100593          	li	a1,209
+ffffffffc0203a8c:	00003517          	auipc	a0,0x3
+ffffffffc0203a90:	25450513          	addi	a0,a0,596 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203a94:	9bbfc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0203ac8 <exit_mmap>:
+ffffffffc0203a98 <exit_mmap>:
 
 
 void exit_mmap(struct mm_struct *mm)
 {
-ffffffffc0203ac8:	1101                	addi	sp,sp,-32
-ffffffffc0203aca:	ec06                	sd	ra,24(sp)
-ffffffffc0203acc:	e822                	sd	s0,16(sp)
-ffffffffc0203ace:	e426                	sd	s1,8(sp)
-ffffffffc0203ad0:	e04a                	sd	s2,0(sp)
+ffffffffc0203a98:	1101                	addi	sp,sp,-32
+ffffffffc0203a9a:	ec06                	sd	ra,24(sp)
+ffffffffc0203a9c:	e822                	sd	s0,16(sp)
+ffffffffc0203a9e:	e426                	sd	s1,8(sp)
+ffffffffc0203aa0:	e04a                	sd	s2,0(sp)
     assert(mm != NULL && mm_count(mm) == 0);
-ffffffffc0203ad2:	c531                	beqz	a0,ffffffffc0203b1e <exit_mmap+0x56>
-ffffffffc0203ad4:	591c                	lw	a5,48(a0)
-ffffffffc0203ad6:	84aa                	mv	s1,a0
-ffffffffc0203ad8:	e3b9                	bnez	a5,ffffffffc0203b1e <exit_mmap+0x56>
-ffffffffc0203ada:	6500                	ld	s0,8(a0)
+ffffffffc0203aa2:	c531                	beqz	a0,ffffffffc0203aee <exit_mmap+0x56>
+ffffffffc0203aa4:	591c                	lw	a5,48(a0)
+ffffffffc0203aa6:	84aa                	mv	s1,a0
+ffffffffc0203aa8:	e3b9                	bnez	a5,ffffffffc0203aee <exit_mmap+0x56>
+ffffffffc0203aaa:	6500                	ld	s0,8(a0)
     pde_t *pgdir = mm->pgdir;
-ffffffffc0203adc:	01853903          	ld	s2,24(a0)
+ffffffffc0203aac:	01853903          	ld	s2,24(a0)
     list_entry_t *list = &(mm->mmap_list), *le = list;
     while ((le = list_next(le)) != list)
-ffffffffc0203ae0:	02850663          	beq	a0,s0,ffffffffc0203b0c <exit_mmap+0x44>
+ffffffffc0203ab0:	02850663          	beq	a0,s0,ffffffffc0203adc <exit_mmap+0x44>
     {
         struct vma_struct *vma = le2vma(le, list_link);
         unmap_range(pgdir, vma->vm_start, vma->vm_end);
-ffffffffc0203ae4:	ff043603          	ld	a2,-16(s0)
-ffffffffc0203ae8:	fe843583          	ld	a1,-24(s0)
-ffffffffc0203aec:	854a                	mv	a0,s2
-ffffffffc0203aee:	d84fe0ef          	jal	ra,ffffffffc0202072 <unmap_range>
-ffffffffc0203af2:	6400                	ld	s0,8(s0)
+ffffffffc0203ab4:	ff043603          	ld	a2,-16(s0)
+ffffffffc0203ab8:	fe843583          	ld	a1,-24(s0)
+ffffffffc0203abc:	854a                	mv	a0,s2
+ffffffffc0203abe:	db4fe0ef          	jal	ra,ffffffffc0202072 <unmap_range>
+ffffffffc0203ac2:	6400                	ld	s0,8(s0)
     while ((le = list_next(le)) != list)
-ffffffffc0203af4:	fe8498e3          	bne	s1,s0,ffffffffc0203ae4 <exit_mmap+0x1c>
-ffffffffc0203af8:	6400                	ld	s0,8(s0)
+ffffffffc0203ac4:	fe8498e3          	bne	s1,s0,ffffffffc0203ab4 <exit_mmap+0x1c>
+ffffffffc0203ac8:	6400                	ld	s0,8(s0)
     }
     while ((le = list_next(le)) != list)
-ffffffffc0203afa:	00848c63          	beq	s1,s0,ffffffffc0203b12 <exit_mmap+0x4a>
+ffffffffc0203aca:	00848c63          	beq	s1,s0,ffffffffc0203ae2 <exit_mmap+0x4a>
     {
         struct vma_struct *vma = le2vma(le, list_link);
         exit_range(pgdir, vma->vm_start, vma->vm_end);
-ffffffffc0203afe:	ff043603          	ld	a2,-16(s0)
-ffffffffc0203b02:	fe843583          	ld	a1,-24(s0)
-ffffffffc0203b06:	854a                	mv	a0,s2
-ffffffffc0203b08:	eb0fe0ef          	jal	ra,ffffffffc02021b8 <exit_range>
-ffffffffc0203b0c:	6400                	ld	s0,8(s0)
+ffffffffc0203ace:	ff043603          	ld	a2,-16(s0)
+ffffffffc0203ad2:	fe843583          	ld	a1,-24(s0)
+ffffffffc0203ad6:	854a                	mv	a0,s2
+ffffffffc0203ad8:	ee0fe0ef          	jal	ra,ffffffffc02021b8 <exit_range>
+ffffffffc0203adc:	6400                	ld	s0,8(s0)
     while ((le = list_next(le)) != list)
-ffffffffc0203b0e:	fe8498e3          	bne	s1,s0,ffffffffc0203afe <exit_mmap+0x36>
+ffffffffc0203ade:	fe8498e3          	bne	s1,s0,ffffffffc0203ace <exit_mmap+0x36>
     }
 }
-ffffffffc0203b12:	60e2                	ld	ra,24(sp)
-ffffffffc0203b14:	6442                	ld	s0,16(sp)
-ffffffffc0203b16:	64a2                	ld	s1,8(sp)
-ffffffffc0203b18:	6902                	ld	s2,0(sp)
-ffffffffc0203b1a:	6105                	addi	sp,sp,32
-ffffffffc0203b1c:	8082                	ret
+ffffffffc0203ae2:	60e2                	ld	ra,24(sp)
+ffffffffc0203ae4:	6442                	ld	s0,16(sp)
+ffffffffc0203ae6:	64a2                	ld	s1,8(sp)
+ffffffffc0203ae8:	6902                	ld	s2,0(sp)
+ffffffffc0203aea:	6105                	addi	sp,sp,32
+ffffffffc0203aec:	8082                	ret
     assert(mm != NULL && mm_count(mm) == 0);
-ffffffffc0203b1e:	00003697          	auipc	a3,0x3
-ffffffffc0203b22:	18a68693          	addi	a3,a3,394 # ffffffffc0206ca8 <default_pmm_manager+0x8f0>
-ffffffffc0203b26:	00002617          	auipc	a2,0x2
-ffffffffc0203b2a:	4e260613          	addi	a2,a2,1250 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203b2e:	0e900593          	li	a1,233
-ffffffffc0203b32:	00003517          	auipc	a0,0x3
-ffffffffc0203b36:	0be50513          	addi	a0,a0,190 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203b3a:	915fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203aee:	00003697          	auipc	a3,0x3
+ffffffffc0203af2:	2aa68693          	addi	a3,a3,682 # ffffffffc0206d98 <default_pmm_manager+0x8f0>
+ffffffffc0203af6:	00002617          	auipc	a2,0x2
+ffffffffc0203afa:	60260613          	addi	a2,a2,1538 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203afe:	0eb00593          	li	a1,235
+ffffffffc0203b02:	00003517          	auipc	a0,0x3
+ffffffffc0203b06:	1de50513          	addi	a0,a0,478 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203b0a:	945fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0203b3e <vmm_init>:
+ffffffffc0203b0e <vmm_init>:
 }
 
 // vmm_init - initialize virtual memory management
 //          - now just call check_vmm to check correctness of vmm
 void vmm_init(void)
 {
-ffffffffc0203b3e:	7139                	addi	sp,sp,-64
+ffffffffc0203b0e:	7139                	addi	sp,sp,-64
     struct mm_struct *mm = kmalloc(sizeof(struct mm_struct));
-ffffffffc0203b40:	04000513          	li	a0,64
+ffffffffc0203b10:	04000513          	li	a0,64
 {
-ffffffffc0203b44:	fc06                	sd	ra,56(sp)
-ffffffffc0203b46:	f822                	sd	s0,48(sp)
-ffffffffc0203b48:	f426                	sd	s1,40(sp)
-ffffffffc0203b4a:	f04a                	sd	s2,32(sp)
-ffffffffc0203b4c:	ec4e                	sd	s3,24(sp)
-ffffffffc0203b4e:	e852                	sd	s4,16(sp)
-ffffffffc0203b50:	e456                	sd	s5,8(sp)
+ffffffffc0203b14:	fc06                	sd	ra,56(sp)
+ffffffffc0203b16:	f822                	sd	s0,48(sp)
+ffffffffc0203b18:	f426                	sd	s1,40(sp)
+ffffffffc0203b1a:	f04a                	sd	s2,32(sp)
+ffffffffc0203b1c:	ec4e                	sd	s3,24(sp)
+ffffffffc0203b1e:	e852                	sd	s4,16(sp)
+ffffffffc0203b20:	e456                	sd	s5,8(sp)
     struct mm_struct *mm = kmalloc(sizeof(struct mm_struct));
-ffffffffc0203b52:	80efe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc0203b22:	83efe0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
     if (mm != NULL)
-ffffffffc0203b56:	2e050663          	beqz	a0,ffffffffc0203e42 <vmm_init+0x304>
-ffffffffc0203b5a:	84aa                	mv	s1,a0
+ffffffffc0203b26:	2e050663          	beqz	a0,ffffffffc0203e12 <vmm_init+0x304>
+ffffffffc0203b2a:	84aa                	mv	s1,a0
     elm->prev = elm->next = elm;
-ffffffffc0203b5c:	e508                	sd	a0,8(a0)
-ffffffffc0203b5e:	e108                	sd	a0,0(a0)
+ffffffffc0203b2c:	e508                	sd	a0,8(a0)
+ffffffffc0203b2e:	e108                	sd	a0,0(a0)
         mm->mmap_cache = NULL;
-ffffffffc0203b60:	00053823          	sd	zero,16(a0)
+ffffffffc0203b30:	00053823          	sd	zero,16(a0)
         mm->pgdir = NULL;
-ffffffffc0203b64:	00053c23          	sd	zero,24(a0)
+ffffffffc0203b34:	00053c23          	sd	zero,24(a0)
         mm->map_count = 0;
-ffffffffc0203b68:	02052023          	sw	zero,32(a0)
+ffffffffc0203b38:	02052023          	sw	zero,32(a0)
         mm->sm_priv = NULL;
-ffffffffc0203b6c:	02053423          	sd	zero,40(a0)
-ffffffffc0203b70:	02052823          	sw	zero,48(a0)
-ffffffffc0203b74:	02053c23          	sd	zero,56(a0)
-ffffffffc0203b78:	03200413          	li	s0,50
-ffffffffc0203b7c:	a811                	j	ffffffffc0203b90 <vmm_init+0x52>
+ffffffffc0203b3c:	02053423          	sd	zero,40(a0)
+ffffffffc0203b40:	02052823          	sw	zero,48(a0)
+ffffffffc0203b44:	02053c23          	sd	zero,56(a0)
+ffffffffc0203b48:	03200413          	li	s0,50
+ffffffffc0203b4c:	a811                	j	ffffffffc0203b60 <vmm_init+0x52>
         vma->vm_start = vm_start;
-ffffffffc0203b7e:	e500                	sd	s0,8(a0)
+ffffffffc0203b4e:	e500                	sd	s0,8(a0)
         vma->vm_end = vm_end;
-ffffffffc0203b80:	e91c                	sd	a5,16(a0)
+ffffffffc0203b50:	e91c                	sd	a5,16(a0)
         vma->vm_flags = vm_flags;
-ffffffffc0203b82:	00052c23          	sw	zero,24(a0)
+ffffffffc0203b52:	00052c23          	sw	zero,24(a0)
     assert(mm != NULL);
 
     int step1 = 10, step2 = step1 * 10;
 
     int i;
     for (i = step1; i >= 1; i--)
-ffffffffc0203b86:	146d                	addi	s0,s0,-5
+ffffffffc0203b56:	146d                	addi	s0,s0,-5
     {
         struct vma_struct *vma = vma_create(i * 5, i * 5 + 2, 0);
         assert(vma != NULL);
         insert_vma_struct(mm, vma);
-ffffffffc0203b88:	8526                	mv	a0,s1
-ffffffffc0203b8a:	cd3ff0ef          	jal	ra,ffffffffc020385c <insert_vma_struct>
+ffffffffc0203b58:	8526                	mv	a0,s1
+ffffffffc0203b5a:	cd3ff0ef          	jal	ra,ffffffffc020382c <insert_vma_struct>
     for (i = step1; i >= 1; i--)
-ffffffffc0203b8e:	c80d                	beqz	s0,ffffffffc0203bc0 <vmm_init+0x82>
+ffffffffc0203b5e:	c80d                	beqz	s0,ffffffffc0203b90 <vmm_init+0x82>
     struct vma_struct *vma = kmalloc(sizeof(struct vma_struct));
-ffffffffc0203b90:	03000513          	li	a0,48
-ffffffffc0203b94:	fcdfd0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
-ffffffffc0203b98:	85aa                	mv	a1,a0
-ffffffffc0203b9a:	00240793          	addi	a5,s0,2
+ffffffffc0203b60:	03000513          	li	a0,48
+ffffffffc0203b64:	ffdfd0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc0203b68:	85aa                	mv	a1,a0
+ffffffffc0203b6a:	00240793          	addi	a5,s0,2
     if (vma != NULL)
-ffffffffc0203b9e:	f165                	bnez	a0,ffffffffc0203b7e <vmm_init+0x40>
+ffffffffc0203b6e:	f165                	bnez	a0,ffffffffc0203b4e <vmm_init+0x40>
         assert(vma != NULL);
-ffffffffc0203ba0:	00003697          	auipc	a3,0x3
-ffffffffc0203ba4:	2a068693          	addi	a3,a3,672 # ffffffffc0206e40 <default_pmm_manager+0xa88>
-ffffffffc0203ba8:	00002617          	auipc	a2,0x2
-ffffffffc0203bac:	46060613          	addi	a2,a2,1120 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203bb0:	12d00593          	li	a1,301
-ffffffffc0203bb4:	00003517          	auipc	a0,0x3
-ffffffffc0203bb8:	03c50513          	addi	a0,a0,60 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203bbc:	893fc0ef          	jal	ra,ffffffffc020044e <__panic>
-ffffffffc0203bc0:	03700413          	li	s0,55
+ffffffffc0203b70:	00003697          	auipc	a3,0x3
+ffffffffc0203b74:	3c068693          	addi	a3,a3,960 # ffffffffc0206f30 <default_pmm_manager+0xa88>
+ffffffffc0203b78:	00002617          	auipc	a2,0x2
+ffffffffc0203b7c:	58060613          	addi	a2,a2,1408 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203b80:	12f00593          	li	a1,303
+ffffffffc0203b84:	00003517          	auipc	a0,0x3
+ffffffffc0203b88:	15c50513          	addi	a0,a0,348 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203b8c:	8c3fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203b90:	03700413          	li	s0,55
     }
 
     for (i = step1 + 1; i <= step2; i++)
-ffffffffc0203bc4:	1f900913          	li	s2,505
-ffffffffc0203bc8:	a819                	j	ffffffffc0203bde <vmm_init+0xa0>
+ffffffffc0203b94:	1f900913          	li	s2,505
+ffffffffc0203b98:	a819                	j	ffffffffc0203bae <vmm_init+0xa0>
         vma->vm_start = vm_start;
-ffffffffc0203bca:	e500                	sd	s0,8(a0)
+ffffffffc0203b9a:	e500                	sd	s0,8(a0)
         vma->vm_end = vm_end;
-ffffffffc0203bcc:	e91c                	sd	a5,16(a0)
+ffffffffc0203b9c:	e91c                	sd	a5,16(a0)
         vma->vm_flags = vm_flags;
-ffffffffc0203bce:	00052c23          	sw	zero,24(a0)
+ffffffffc0203b9e:	00052c23          	sw	zero,24(a0)
     for (i = step1 + 1; i <= step2; i++)
-ffffffffc0203bd2:	0415                	addi	s0,s0,5
+ffffffffc0203ba2:	0415                	addi	s0,s0,5
     {
         struct vma_struct *vma = vma_create(i * 5, i * 5 + 2, 0);
         assert(vma != NULL);
         insert_vma_struct(mm, vma);
-ffffffffc0203bd4:	8526                	mv	a0,s1
-ffffffffc0203bd6:	c87ff0ef          	jal	ra,ffffffffc020385c <insert_vma_struct>
+ffffffffc0203ba4:	8526                	mv	a0,s1
+ffffffffc0203ba6:	c87ff0ef          	jal	ra,ffffffffc020382c <insert_vma_struct>
     for (i = step1 + 1; i <= step2; i++)
-ffffffffc0203bda:	03240a63          	beq	s0,s2,ffffffffc0203c0e <vmm_init+0xd0>
+ffffffffc0203baa:	03240a63          	beq	s0,s2,ffffffffc0203bde <vmm_init+0xd0>
     struct vma_struct *vma = kmalloc(sizeof(struct vma_struct));
-ffffffffc0203bde:	03000513          	li	a0,48
-ffffffffc0203be2:	f7ffd0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
-ffffffffc0203be6:	85aa                	mv	a1,a0
-ffffffffc0203be8:	00240793          	addi	a5,s0,2
+ffffffffc0203bae:	03000513          	li	a0,48
+ffffffffc0203bb2:	faffd0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc0203bb6:	85aa                	mv	a1,a0
+ffffffffc0203bb8:	00240793          	addi	a5,s0,2
     if (vma != NULL)
-ffffffffc0203bec:	fd79                	bnez	a0,ffffffffc0203bca <vmm_init+0x8c>
+ffffffffc0203bbc:	fd79                	bnez	a0,ffffffffc0203b9a <vmm_init+0x8c>
         assert(vma != NULL);
-ffffffffc0203bee:	00003697          	auipc	a3,0x3
-ffffffffc0203bf2:	25268693          	addi	a3,a3,594 # ffffffffc0206e40 <default_pmm_manager+0xa88>
-ffffffffc0203bf6:	00002617          	auipc	a2,0x2
-ffffffffc0203bfa:	41260613          	addi	a2,a2,1042 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203bfe:	13400593          	li	a1,308
-ffffffffc0203c02:	00003517          	auipc	a0,0x3
-ffffffffc0203c06:	fee50513          	addi	a0,a0,-18 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203c0a:	845fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203bbe:	00003697          	auipc	a3,0x3
+ffffffffc0203bc2:	37268693          	addi	a3,a3,882 # ffffffffc0206f30 <default_pmm_manager+0xa88>
+ffffffffc0203bc6:	00002617          	auipc	a2,0x2
+ffffffffc0203bca:	53260613          	addi	a2,a2,1330 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203bce:	13600593          	li	a1,310
+ffffffffc0203bd2:	00003517          	auipc	a0,0x3
+ffffffffc0203bd6:	10e50513          	addi	a0,a0,270 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203bda:	875fc0ef          	jal	ra,ffffffffc020044e <__panic>
     return listelm->next;
-ffffffffc0203c0e:	649c                	ld	a5,8(s1)
-ffffffffc0203c10:	471d                	li	a4,7
+ffffffffc0203bde:	649c                	ld	a5,8(s1)
+ffffffffc0203be0:	471d                	li	a4,7
     }
 
     list_entry_t *le = list_next(&(mm->mmap_list));
 
     for (i = 1; i <= step2; i++)
-ffffffffc0203c12:	1fb00593          	li	a1,507
+ffffffffc0203be2:	1fb00593          	li	a1,507
     {
         assert(le != &(mm->mmap_list));
-ffffffffc0203c16:	16f48663          	beq	s1,a5,ffffffffc0203d82 <vmm_init+0x244>
+ffffffffc0203be6:	16f48663          	beq	s1,a5,ffffffffc0203d52 <vmm_init+0x244>
         struct vma_struct *mmap = le2vma(le, list_link);
         assert(mmap->vm_start == i * 5 && mmap->vm_end == i * 5 + 2);
-ffffffffc0203c1a:	fe87b603          	ld	a2,-24(a5) # ffffffffffffefe8 <end+0x3fd54784>
-ffffffffc0203c1e:	ffe70693          	addi	a3,a4,-2
-ffffffffc0203c22:	10d61063          	bne	a2,a3,ffffffffc0203d22 <vmm_init+0x1e4>
-ffffffffc0203c26:	ff07b683          	ld	a3,-16(a5)
-ffffffffc0203c2a:	0ed71c63          	bne	a4,a3,ffffffffc0203d22 <vmm_init+0x1e4>
+ffffffffc0203bea:	fe87b603          	ld	a2,-24(a5) # ffffffffffffefe8 <end+0x3fd547ec>
+ffffffffc0203bee:	ffe70693          	addi	a3,a4,-2
+ffffffffc0203bf2:	10d61063          	bne	a2,a3,ffffffffc0203cf2 <vmm_init+0x1e4>
+ffffffffc0203bf6:	ff07b683          	ld	a3,-16(a5)
+ffffffffc0203bfa:	0ed71c63          	bne	a4,a3,ffffffffc0203cf2 <vmm_init+0x1e4>
     for (i = 1; i <= step2; i++)
-ffffffffc0203c2e:	0715                	addi	a4,a4,5
-ffffffffc0203c30:	679c                	ld	a5,8(a5)
-ffffffffc0203c32:	feb712e3          	bne	a4,a1,ffffffffc0203c16 <vmm_init+0xd8>
-ffffffffc0203c36:	4a1d                	li	s4,7
-ffffffffc0203c38:	4415                	li	s0,5
+ffffffffc0203bfe:	0715                	addi	a4,a4,5
+ffffffffc0203c00:	679c                	ld	a5,8(a5)
+ffffffffc0203c02:	feb712e3          	bne	a4,a1,ffffffffc0203be6 <vmm_init+0xd8>
+ffffffffc0203c06:	4a1d                	li	s4,7
+ffffffffc0203c08:	4415                	li	s0,5
         le = list_next(le);
     }
 
     for (i = 5; i <= 5 * step2; i += 5)
-ffffffffc0203c3a:	1f900a93          	li	s5,505
+ffffffffc0203c0a:	1f900a93          	li	s5,505
     {
         struct vma_struct *vma1 = find_vma(mm, i);
-ffffffffc0203c3e:	85a2                	mv	a1,s0
-ffffffffc0203c40:	8526                	mv	a0,s1
-ffffffffc0203c42:	bdbff0ef          	jal	ra,ffffffffc020381c <find_vma>
-ffffffffc0203c46:	892a                	mv	s2,a0
+ffffffffc0203c0e:	85a2                	mv	a1,s0
+ffffffffc0203c10:	8526                	mv	a0,s1
+ffffffffc0203c12:	bdbff0ef          	jal	ra,ffffffffc02037ec <find_vma>
+ffffffffc0203c16:	892a                	mv	s2,a0
         assert(vma1 != NULL);
-ffffffffc0203c48:	16050d63          	beqz	a0,ffffffffc0203dc2 <vmm_init+0x284>
+ffffffffc0203c18:	16050d63          	beqz	a0,ffffffffc0203d92 <vmm_init+0x284>
         struct vma_struct *vma2 = find_vma(mm, i + 1);
-ffffffffc0203c4c:	00140593          	addi	a1,s0,1
-ffffffffc0203c50:	8526                	mv	a0,s1
-ffffffffc0203c52:	bcbff0ef          	jal	ra,ffffffffc020381c <find_vma>
-ffffffffc0203c56:	89aa                	mv	s3,a0
+ffffffffc0203c1c:	00140593          	addi	a1,s0,1
+ffffffffc0203c20:	8526                	mv	a0,s1
+ffffffffc0203c22:	bcbff0ef          	jal	ra,ffffffffc02037ec <find_vma>
+ffffffffc0203c26:	89aa                	mv	s3,a0
         assert(vma2 != NULL);
-ffffffffc0203c58:	14050563          	beqz	a0,ffffffffc0203da2 <vmm_init+0x264>
+ffffffffc0203c28:	14050563          	beqz	a0,ffffffffc0203d72 <vmm_init+0x264>
         struct vma_struct *vma3 = find_vma(mm, i + 2);
-ffffffffc0203c5c:	85d2                	mv	a1,s4
-ffffffffc0203c5e:	8526                	mv	a0,s1
-ffffffffc0203c60:	bbdff0ef          	jal	ra,ffffffffc020381c <find_vma>
+ffffffffc0203c2c:	85d2                	mv	a1,s4
+ffffffffc0203c2e:	8526                	mv	a0,s1
+ffffffffc0203c30:	bbdff0ef          	jal	ra,ffffffffc02037ec <find_vma>
         assert(vma3 == NULL);
-ffffffffc0203c64:	16051f63          	bnez	a0,ffffffffc0203de2 <vmm_init+0x2a4>
+ffffffffc0203c34:	16051f63          	bnez	a0,ffffffffc0203db2 <vmm_init+0x2a4>
         struct vma_struct *vma4 = find_vma(mm, i + 3);
-ffffffffc0203c68:	00340593          	addi	a1,s0,3
-ffffffffc0203c6c:	8526                	mv	a0,s1
-ffffffffc0203c6e:	bafff0ef          	jal	ra,ffffffffc020381c <find_vma>
+ffffffffc0203c38:	00340593          	addi	a1,s0,3
+ffffffffc0203c3c:	8526                	mv	a0,s1
+ffffffffc0203c3e:	bafff0ef          	jal	ra,ffffffffc02037ec <find_vma>
         assert(vma4 == NULL);
-ffffffffc0203c72:	1a051863          	bnez	a0,ffffffffc0203e22 <vmm_init+0x2e4>
+ffffffffc0203c42:	1a051863          	bnez	a0,ffffffffc0203df2 <vmm_init+0x2e4>
         struct vma_struct *vma5 = find_vma(mm, i + 4);
-ffffffffc0203c76:	00440593          	addi	a1,s0,4
-ffffffffc0203c7a:	8526                	mv	a0,s1
-ffffffffc0203c7c:	ba1ff0ef          	jal	ra,ffffffffc020381c <find_vma>
+ffffffffc0203c46:	00440593          	addi	a1,s0,4
+ffffffffc0203c4a:	8526                	mv	a0,s1
+ffffffffc0203c4c:	ba1ff0ef          	jal	ra,ffffffffc02037ec <find_vma>
         assert(vma5 == NULL);
-ffffffffc0203c80:	18051163          	bnez	a0,ffffffffc0203e02 <vmm_init+0x2c4>
+ffffffffc0203c50:	18051163          	bnez	a0,ffffffffc0203dd2 <vmm_init+0x2c4>
 
         assert(vma1->vm_start == i && vma1->vm_end == i + 2);
-ffffffffc0203c84:	00893783          	ld	a5,8(s2)
-ffffffffc0203c88:	0a879d63          	bne	a5,s0,ffffffffc0203d42 <vmm_init+0x204>
-ffffffffc0203c8c:	01093783          	ld	a5,16(s2)
-ffffffffc0203c90:	0b479963          	bne	a5,s4,ffffffffc0203d42 <vmm_init+0x204>
+ffffffffc0203c54:	00893783          	ld	a5,8(s2)
+ffffffffc0203c58:	0a879d63          	bne	a5,s0,ffffffffc0203d12 <vmm_init+0x204>
+ffffffffc0203c5c:	01093783          	ld	a5,16(s2)
+ffffffffc0203c60:	0b479963          	bne	a5,s4,ffffffffc0203d12 <vmm_init+0x204>
         assert(vma2->vm_start == i && vma2->vm_end == i + 2);
-ffffffffc0203c94:	0089b783          	ld	a5,8(s3) # 40000008 <_binary_obj___user_exit_out_size+0x3fff4ed8>
-ffffffffc0203c98:	0c879563          	bne	a5,s0,ffffffffc0203d62 <vmm_init+0x224>
-ffffffffc0203c9c:	0109b783          	ld	a5,16(s3)
-ffffffffc0203ca0:	0d479163          	bne	a5,s4,ffffffffc0203d62 <vmm_init+0x224>
+ffffffffc0203c64:	0089b783          	ld	a5,8(s3) # 40000008 <_binary_obj___user_exit_out_size+0x3fff4ed8>
+ffffffffc0203c68:	0c879563          	bne	a5,s0,ffffffffc0203d32 <vmm_init+0x224>
+ffffffffc0203c6c:	0109b783          	ld	a5,16(s3)
+ffffffffc0203c70:	0d479163          	bne	a5,s4,ffffffffc0203d32 <vmm_init+0x224>
     for (i = 5; i <= 5 * step2; i += 5)
-ffffffffc0203ca4:	0415                	addi	s0,s0,5
-ffffffffc0203ca6:	0a15                	addi	s4,s4,5
-ffffffffc0203ca8:	f9541be3          	bne	s0,s5,ffffffffc0203c3e <vmm_init+0x100>
-ffffffffc0203cac:	4411                	li	s0,4
+ffffffffc0203c74:	0415                	addi	s0,s0,5
+ffffffffc0203c76:	0a15                	addi	s4,s4,5
+ffffffffc0203c78:	f9541be3          	bne	s0,s5,ffffffffc0203c0e <vmm_init+0x100>
+ffffffffc0203c7c:	4411                	li	s0,4
     }
 
     for (i = 4; i >= 0; i--)
-ffffffffc0203cae:	597d                	li	s2,-1
+ffffffffc0203c7e:	597d                	li	s2,-1
     {
         struct vma_struct *vma_below_5 = find_vma(mm, i);
-ffffffffc0203cb0:	85a2                	mv	a1,s0
-ffffffffc0203cb2:	8526                	mv	a0,s1
-ffffffffc0203cb4:	b69ff0ef          	jal	ra,ffffffffc020381c <find_vma>
-ffffffffc0203cb8:	0004059b          	sext.w	a1,s0
+ffffffffc0203c80:	85a2                	mv	a1,s0
+ffffffffc0203c82:	8526                	mv	a0,s1
+ffffffffc0203c84:	b69ff0ef          	jal	ra,ffffffffc02037ec <find_vma>
+ffffffffc0203c88:	0004059b          	sext.w	a1,s0
         if (vma_below_5 != NULL)
-ffffffffc0203cbc:	c90d                	beqz	a0,ffffffffc0203cee <vmm_init+0x1b0>
+ffffffffc0203c8c:	c90d                	beqz	a0,ffffffffc0203cbe <vmm_init+0x1b0>
         {
             cprintf("vma_below_5: i %x, start %x, end %x\n", i, vma_below_5->vm_start, vma_below_5->vm_end);
-ffffffffc0203cbe:	6914                	ld	a3,16(a0)
-ffffffffc0203cc0:	6510                	ld	a2,8(a0)
-ffffffffc0203cc2:	00003517          	auipc	a0,0x3
-ffffffffc0203cc6:	10650513          	addi	a0,a0,262 # ffffffffc0206dc8 <default_pmm_manager+0xa10>
-ffffffffc0203cca:	ccafc0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0203c8e:	6914                	ld	a3,16(a0)
+ffffffffc0203c90:	6510                	ld	a2,8(a0)
+ffffffffc0203c92:	00003517          	auipc	a0,0x3
+ffffffffc0203c96:	22650513          	addi	a0,a0,550 # ffffffffc0206eb8 <default_pmm_manager+0xa10>
+ffffffffc0203c9a:	cfafc0ef          	jal	ra,ffffffffc0200194 <cprintf>
         }
         assert(vma_below_5 == NULL);
-ffffffffc0203cce:	00003697          	auipc	a3,0x3
-ffffffffc0203cd2:	12268693          	addi	a3,a3,290 # ffffffffc0206df0 <default_pmm_manager+0xa38>
-ffffffffc0203cd6:	00002617          	auipc	a2,0x2
-ffffffffc0203cda:	33260613          	addi	a2,a2,818 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203cde:	15a00593          	li	a1,346
-ffffffffc0203ce2:	00003517          	auipc	a0,0x3
-ffffffffc0203ce6:	f0e50513          	addi	a0,a0,-242 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203cea:	f64fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203c9e:	00003697          	auipc	a3,0x3
+ffffffffc0203ca2:	24268693          	addi	a3,a3,578 # ffffffffc0206ee0 <default_pmm_manager+0xa38>
+ffffffffc0203ca6:	00002617          	auipc	a2,0x2
+ffffffffc0203caa:	45260613          	addi	a2,a2,1106 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203cae:	15c00593          	li	a1,348
+ffffffffc0203cb2:	00003517          	auipc	a0,0x3
+ffffffffc0203cb6:	02e50513          	addi	a0,a0,46 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203cba:	f94fc0ef          	jal	ra,ffffffffc020044e <__panic>
     for (i = 4; i >= 0; i--)
-ffffffffc0203cee:	147d                	addi	s0,s0,-1
-ffffffffc0203cf0:	fd2410e3          	bne	s0,s2,ffffffffc0203cb0 <vmm_init+0x172>
+ffffffffc0203cbe:	147d                	addi	s0,s0,-1
+ffffffffc0203cc0:	fd2410e3          	bne	s0,s2,ffffffffc0203c80 <vmm_init+0x172>
     }
 
     mm_destroy(mm);
-ffffffffc0203cf4:	8526                	mv	a0,s1
-ffffffffc0203cf6:	c37ff0ef          	jal	ra,ffffffffc020392c <mm_destroy>
+ffffffffc0203cc4:	8526                	mv	a0,s1
+ffffffffc0203cc6:	c37ff0ef          	jal	ra,ffffffffc02038fc <mm_destroy>
 
     cprintf("check_vma_struct() succeeded!\n");
-ffffffffc0203cfa:	00003517          	auipc	a0,0x3
-ffffffffc0203cfe:	10e50513          	addi	a0,a0,270 # ffffffffc0206e08 <default_pmm_manager+0xa50>
-ffffffffc0203d02:	c92fc0ef          	jal	ra,ffffffffc0200194 <cprintf>
+ffffffffc0203cca:	00003517          	auipc	a0,0x3
+ffffffffc0203cce:	22e50513          	addi	a0,a0,558 # ffffffffc0206ef8 <default_pmm_manager+0xa50>
+ffffffffc0203cd2:	cc2fc0ef          	jal	ra,ffffffffc0200194 <cprintf>
 }
-ffffffffc0203d06:	7442                	ld	s0,48(sp)
-ffffffffc0203d08:	70e2                	ld	ra,56(sp)
-ffffffffc0203d0a:	74a2                	ld	s1,40(sp)
-ffffffffc0203d0c:	7902                	ld	s2,32(sp)
-ffffffffc0203d0e:	69e2                	ld	s3,24(sp)
-ffffffffc0203d10:	6a42                	ld	s4,16(sp)
-ffffffffc0203d12:	6aa2                	ld	s5,8(sp)
+ffffffffc0203cd6:	7442                	ld	s0,48(sp)
+ffffffffc0203cd8:	70e2                	ld	ra,56(sp)
+ffffffffc0203cda:	74a2                	ld	s1,40(sp)
+ffffffffc0203cdc:	7902                	ld	s2,32(sp)
+ffffffffc0203cde:	69e2                	ld	s3,24(sp)
+ffffffffc0203ce0:	6a42                	ld	s4,16(sp)
+ffffffffc0203ce2:	6aa2                	ld	s5,8(sp)
     cprintf("check_vmm() succeeded.\n");
-ffffffffc0203d14:	00003517          	auipc	a0,0x3
-ffffffffc0203d18:	11450513          	addi	a0,a0,276 # ffffffffc0206e28 <default_pmm_manager+0xa70>
+ffffffffc0203ce4:	00003517          	auipc	a0,0x3
+ffffffffc0203ce8:	23450513          	addi	a0,a0,564 # ffffffffc0206f18 <default_pmm_manager+0xa70>
 }
-ffffffffc0203d1c:	6121                	addi	sp,sp,64
+ffffffffc0203cec:	6121                	addi	sp,sp,64
     cprintf("check_vmm() succeeded.\n");
-ffffffffc0203d1e:	c76fc06f          	j	ffffffffc0200194 <cprintf>
+ffffffffc0203cee:	ca6fc06f          	j	ffffffffc0200194 <cprintf>
         assert(mmap->vm_start == i * 5 && mmap->vm_end == i * 5 + 2);
-ffffffffc0203d22:	00003697          	auipc	a3,0x3
-ffffffffc0203d26:	fbe68693          	addi	a3,a3,-66 # ffffffffc0206ce0 <default_pmm_manager+0x928>
-ffffffffc0203d2a:	00002617          	auipc	a2,0x2
-ffffffffc0203d2e:	2de60613          	addi	a2,a2,734 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203d32:	13e00593          	li	a1,318
-ffffffffc0203d36:	00003517          	auipc	a0,0x3
-ffffffffc0203d3a:	eba50513          	addi	a0,a0,-326 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203d3e:	f10fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203cf2:	00003697          	auipc	a3,0x3
+ffffffffc0203cf6:	0de68693          	addi	a3,a3,222 # ffffffffc0206dd0 <default_pmm_manager+0x928>
+ffffffffc0203cfa:	00002617          	auipc	a2,0x2
+ffffffffc0203cfe:	3fe60613          	addi	a2,a2,1022 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203d02:	14000593          	li	a1,320
+ffffffffc0203d06:	00003517          	auipc	a0,0x3
+ffffffffc0203d0a:	fda50513          	addi	a0,a0,-38 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203d0e:	f40fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma1->vm_start == i && vma1->vm_end == i + 2);
-ffffffffc0203d42:	00003697          	auipc	a3,0x3
-ffffffffc0203d46:	02668693          	addi	a3,a3,38 # ffffffffc0206d68 <default_pmm_manager+0x9b0>
-ffffffffc0203d4a:	00002617          	auipc	a2,0x2
-ffffffffc0203d4e:	2be60613          	addi	a2,a2,702 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203d52:	14f00593          	li	a1,335
-ffffffffc0203d56:	00003517          	auipc	a0,0x3
-ffffffffc0203d5a:	e9a50513          	addi	a0,a0,-358 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203d5e:	ef0fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203d12:	00003697          	auipc	a3,0x3
+ffffffffc0203d16:	14668693          	addi	a3,a3,326 # ffffffffc0206e58 <default_pmm_manager+0x9b0>
+ffffffffc0203d1a:	00002617          	auipc	a2,0x2
+ffffffffc0203d1e:	3de60613          	addi	a2,a2,990 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203d22:	15100593          	li	a1,337
+ffffffffc0203d26:	00003517          	auipc	a0,0x3
+ffffffffc0203d2a:	fba50513          	addi	a0,a0,-70 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203d2e:	f20fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma2->vm_start == i && vma2->vm_end == i + 2);
-ffffffffc0203d62:	00003697          	auipc	a3,0x3
-ffffffffc0203d66:	03668693          	addi	a3,a3,54 # ffffffffc0206d98 <default_pmm_manager+0x9e0>
-ffffffffc0203d6a:	00002617          	auipc	a2,0x2
-ffffffffc0203d6e:	29e60613          	addi	a2,a2,670 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203d72:	15000593          	li	a1,336
-ffffffffc0203d76:	00003517          	auipc	a0,0x3
-ffffffffc0203d7a:	e7a50513          	addi	a0,a0,-390 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203d7e:	ed0fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203d32:	00003697          	auipc	a3,0x3
+ffffffffc0203d36:	15668693          	addi	a3,a3,342 # ffffffffc0206e88 <default_pmm_manager+0x9e0>
+ffffffffc0203d3a:	00002617          	auipc	a2,0x2
+ffffffffc0203d3e:	3be60613          	addi	a2,a2,958 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203d42:	15200593          	li	a1,338
+ffffffffc0203d46:	00003517          	auipc	a0,0x3
+ffffffffc0203d4a:	f9a50513          	addi	a0,a0,-102 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203d4e:	f00fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(le != &(mm->mmap_list));
-ffffffffc0203d82:	00003697          	auipc	a3,0x3
-ffffffffc0203d86:	f4668693          	addi	a3,a3,-186 # ffffffffc0206cc8 <default_pmm_manager+0x910>
-ffffffffc0203d8a:	00002617          	auipc	a2,0x2
-ffffffffc0203d8e:	27e60613          	addi	a2,a2,638 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203d92:	13c00593          	li	a1,316
-ffffffffc0203d96:	00003517          	auipc	a0,0x3
-ffffffffc0203d9a:	e5a50513          	addi	a0,a0,-422 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203d9e:	eb0fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203d52:	00003697          	auipc	a3,0x3
+ffffffffc0203d56:	06668693          	addi	a3,a3,102 # ffffffffc0206db8 <default_pmm_manager+0x910>
+ffffffffc0203d5a:	00002617          	auipc	a2,0x2
+ffffffffc0203d5e:	39e60613          	addi	a2,a2,926 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203d62:	13e00593          	li	a1,318
+ffffffffc0203d66:	00003517          	auipc	a0,0x3
+ffffffffc0203d6a:	f7a50513          	addi	a0,a0,-134 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203d6e:	ee0fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma2 != NULL);
-ffffffffc0203da2:	00003697          	auipc	a3,0x3
-ffffffffc0203da6:	f8668693          	addi	a3,a3,-122 # ffffffffc0206d28 <default_pmm_manager+0x970>
-ffffffffc0203daa:	00002617          	auipc	a2,0x2
-ffffffffc0203dae:	25e60613          	addi	a2,a2,606 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203db2:	14700593          	li	a1,327
-ffffffffc0203db6:	00003517          	auipc	a0,0x3
-ffffffffc0203dba:	e3a50513          	addi	a0,a0,-454 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203dbe:	e90fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203d72:	00003697          	auipc	a3,0x3
+ffffffffc0203d76:	0a668693          	addi	a3,a3,166 # ffffffffc0206e18 <default_pmm_manager+0x970>
+ffffffffc0203d7a:	00002617          	auipc	a2,0x2
+ffffffffc0203d7e:	37e60613          	addi	a2,a2,894 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203d82:	14900593          	li	a1,329
+ffffffffc0203d86:	00003517          	auipc	a0,0x3
+ffffffffc0203d8a:	f5a50513          	addi	a0,a0,-166 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203d8e:	ec0fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma1 != NULL);
-ffffffffc0203dc2:	00003697          	auipc	a3,0x3
-ffffffffc0203dc6:	f5668693          	addi	a3,a3,-170 # ffffffffc0206d18 <default_pmm_manager+0x960>
-ffffffffc0203dca:	00002617          	auipc	a2,0x2
-ffffffffc0203dce:	23e60613          	addi	a2,a2,574 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203dd2:	14500593          	li	a1,325
-ffffffffc0203dd6:	00003517          	auipc	a0,0x3
-ffffffffc0203dda:	e1a50513          	addi	a0,a0,-486 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203dde:	e70fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203d92:	00003697          	auipc	a3,0x3
+ffffffffc0203d96:	07668693          	addi	a3,a3,118 # ffffffffc0206e08 <default_pmm_manager+0x960>
+ffffffffc0203d9a:	00002617          	auipc	a2,0x2
+ffffffffc0203d9e:	35e60613          	addi	a2,a2,862 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203da2:	14700593          	li	a1,327
+ffffffffc0203da6:	00003517          	auipc	a0,0x3
+ffffffffc0203daa:	f3a50513          	addi	a0,a0,-198 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203dae:	ea0fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma3 == NULL);
-ffffffffc0203de2:	00003697          	auipc	a3,0x3
-ffffffffc0203de6:	f5668693          	addi	a3,a3,-170 # ffffffffc0206d38 <default_pmm_manager+0x980>
-ffffffffc0203dea:	00002617          	auipc	a2,0x2
-ffffffffc0203dee:	21e60613          	addi	a2,a2,542 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203df2:	14900593          	li	a1,329
-ffffffffc0203df6:	00003517          	auipc	a0,0x3
-ffffffffc0203dfa:	dfa50513          	addi	a0,a0,-518 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203dfe:	e50fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203db2:	00003697          	auipc	a3,0x3
+ffffffffc0203db6:	07668693          	addi	a3,a3,118 # ffffffffc0206e28 <default_pmm_manager+0x980>
+ffffffffc0203dba:	00002617          	auipc	a2,0x2
+ffffffffc0203dbe:	33e60613          	addi	a2,a2,830 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203dc2:	14b00593          	li	a1,331
+ffffffffc0203dc6:	00003517          	auipc	a0,0x3
+ffffffffc0203dca:	f1a50513          	addi	a0,a0,-230 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203dce:	e80fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma5 == NULL);
-ffffffffc0203e02:	00003697          	auipc	a3,0x3
-ffffffffc0203e06:	f5668693          	addi	a3,a3,-170 # ffffffffc0206d58 <default_pmm_manager+0x9a0>
-ffffffffc0203e0a:	00002617          	auipc	a2,0x2
-ffffffffc0203e0e:	1fe60613          	addi	a2,a2,510 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203e12:	14d00593          	li	a1,333
-ffffffffc0203e16:	00003517          	auipc	a0,0x3
-ffffffffc0203e1a:	dda50513          	addi	a0,a0,-550 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203e1e:	e30fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203dd2:	00003697          	auipc	a3,0x3
+ffffffffc0203dd6:	07668693          	addi	a3,a3,118 # ffffffffc0206e48 <default_pmm_manager+0x9a0>
+ffffffffc0203dda:	00002617          	auipc	a2,0x2
+ffffffffc0203dde:	31e60613          	addi	a2,a2,798 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203de2:	14f00593          	li	a1,335
+ffffffffc0203de6:	00003517          	auipc	a0,0x3
+ffffffffc0203dea:	efa50513          	addi	a0,a0,-262 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203dee:	e60fc0ef          	jal	ra,ffffffffc020044e <__panic>
         assert(vma4 == NULL);
-ffffffffc0203e22:	00003697          	auipc	a3,0x3
-ffffffffc0203e26:	f2668693          	addi	a3,a3,-218 # ffffffffc0206d48 <default_pmm_manager+0x990>
-ffffffffc0203e2a:	00002617          	auipc	a2,0x2
-ffffffffc0203e2e:	1de60613          	addi	a2,a2,478 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203e32:	14b00593          	li	a1,331
-ffffffffc0203e36:	00003517          	auipc	a0,0x3
-ffffffffc0203e3a:	dba50513          	addi	a0,a0,-582 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203e3e:	e10fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203df2:	00003697          	auipc	a3,0x3
+ffffffffc0203df6:	04668693          	addi	a3,a3,70 # ffffffffc0206e38 <default_pmm_manager+0x990>
+ffffffffc0203dfa:	00002617          	auipc	a2,0x2
+ffffffffc0203dfe:	2fe60613          	addi	a2,a2,766 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203e02:	14d00593          	li	a1,333
+ffffffffc0203e06:	00003517          	auipc	a0,0x3
+ffffffffc0203e0a:	eda50513          	addi	a0,a0,-294 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203e0e:	e40fc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(mm != NULL);
-ffffffffc0203e42:	00003697          	auipc	a3,0x3
-ffffffffc0203e46:	e3668693          	addi	a3,a3,-458 # ffffffffc0206c78 <default_pmm_manager+0x8c0>
-ffffffffc0203e4a:	00002617          	auipc	a2,0x2
-ffffffffc0203e4e:	1be60613          	addi	a2,a2,446 # ffffffffc0206008 <commands+0x748>
-ffffffffc0203e52:	12500593          	li	a1,293
-ffffffffc0203e56:	00003517          	auipc	a0,0x3
-ffffffffc0203e5a:	d9a50513          	addi	a0,a0,-614 # ffffffffc0206bf0 <default_pmm_manager+0x838>
-ffffffffc0203e5e:	df0fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203e12:	00003697          	auipc	a3,0x3
+ffffffffc0203e16:	f5668693          	addi	a3,a3,-170 # ffffffffc0206d68 <default_pmm_manager+0x8c0>
+ffffffffc0203e1a:	00002617          	auipc	a2,0x2
+ffffffffc0203e1e:	2de60613          	addi	a2,a2,734 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0203e22:	12700593          	li	a1,295
+ffffffffc0203e26:	00003517          	auipc	a0,0x3
+ffffffffc0203e2a:	eba50513          	addi	a0,a0,-326 # ffffffffc0206ce0 <default_pmm_manager+0x838>
+ffffffffc0203e2e:	e20fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0203e62 <user_mem_check>:
+ffffffffc0203e32 <user_mem_check>:
 }
 bool user_mem_check(struct mm_struct *mm, uintptr_t addr, size_t len, bool write)
 {
-ffffffffc0203e62:	7179                	addi	sp,sp,-48
-ffffffffc0203e64:	f022                	sd	s0,32(sp)
-ffffffffc0203e66:	f406                	sd	ra,40(sp)
-ffffffffc0203e68:	ec26                	sd	s1,24(sp)
-ffffffffc0203e6a:	e84a                	sd	s2,16(sp)
-ffffffffc0203e6c:	e44e                	sd	s3,8(sp)
-ffffffffc0203e6e:	e052                	sd	s4,0(sp)
-ffffffffc0203e70:	842e                	mv	s0,a1
+ffffffffc0203e32:	7179                	addi	sp,sp,-48
+ffffffffc0203e34:	f022                	sd	s0,32(sp)
+ffffffffc0203e36:	f406                	sd	ra,40(sp)
+ffffffffc0203e38:	ec26                	sd	s1,24(sp)
+ffffffffc0203e3a:	e84a                	sd	s2,16(sp)
+ffffffffc0203e3c:	e44e                	sd	s3,8(sp)
+ffffffffc0203e3e:	e052                	sd	s4,0(sp)
+ffffffffc0203e40:	842e                	mv	s0,a1
     if (mm != NULL)
-ffffffffc0203e72:	c135                	beqz	a0,ffffffffc0203ed6 <user_mem_check+0x74>
+ffffffffc0203e42:	c135                	beqz	a0,ffffffffc0203ea6 <user_mem_check+0x74>
     {
         if (!USER_ACCESS(addr, addr + len))
-ffffffffc0203e74:	002007b7          	lui	a5,0x200
-ffffffffc0203e78:	04f5e663          	bltu	a1,a5,ffffffffc0203ec4 <user_mem_check+0x62>
-ffffffffc0203e7c:	00c584b3          	add	s1,a1,a2
-ffffffffc0203e80:	0495f263          	bgeu	a1,s1,ffffffffc0203ec4 <user_mem_check+0x62>
-ffffffffc0203e84:	4785                	li	a5,1
-ffffffffc0203e86:	07fe                	slli	a5,a5,0x1f
-ffffffffc0203e88:	0297ee63          	bltu	a5,s1,ffffffffc0203ec4 <user_mem_check+0x62>
-ffffffffc0203e8c:	892a                	mv	s2,a0
-ffffffffc0203e8e:	89b6                	mv	s3,a3
+ffffffffc0203e44:	002007b7          	lui	a5,0x200
+ffffffffc0203e48:	04f5e663          	bltu	a1,a5,ffffffffc0203e94 <user_mem_check+0x62>
+ffffffffc0203e4c:	00c584b3          	add	s1,a1,a2
+ffffffffc0203e50:	0495f263          	bgeu	a1,s1,ffffffffc0203e94 <user_mem_check+0x62>
+ffffffffc0203e54:	4785                	li	a5,1
+ffffffffc0203e56:	07fe                	slli	a5,a5,0x1f
+ffffffffc0203e58:	0297ee63          	bltu	a5,s1,ffffffffc0203e94 <user_mem_check+0x62>
+ffffffffc0203e5c:	892a                	mv	s2,a0
+ffffffffc0203e5e:	89b6                	mv	s3,a3
             {
                 return 0;
             }
             if (write && (vma->vm_flags & VM_STACK))
             {
                 if (start < vma->vm_start + PGSIZE)
-ffffffffc0203e90:	6a05                	lui	s4,0x1
-ffffffffc0203e92:	a821                	j	ffffffffc0203eaa <user_mem_check+0x48>
+ffffffffc0203e60:	6a05                	lui	s4,0x1
+ffffffffc0203e62:	a821                	j	ffffffffc0203e7a <user_mem_check+0x48>
             if (!(vma->vm_flags & ((write) ? VM_WRITE : VM_READ)))
-ffffffffc0203e94:	0027f693          	andi	a3,a5,2
+ffffffffc0203e64:	0027f693          	andi	a3,a5,2
                 if (start < vma->vm_start + PGSIZE)
-ffffffffc0203e98:	9752                	add	a4,a4,s4
+ffffffffc0203e68:	9752                	add	a4,a4,s4
             if (write && (vma->vm_flags & VM_STACK))
-ffffffffc0203e9a:	8ba1                	andi	a5,a5,8
+ffffffffc0203e6a:	8ba1                	andi	a5,a5,8
             if (!(vma->vm_flags & ((write) ? VM_WRITE : VM_READ)))
-ffffffffc0203e9c:	c685                	beqz	a3,ffffffffc0203ec4 <user_mem_check+0x62>
+ffffffffc0203e6c:	c685                	beqz	a3,ffffffffc0203e94 <user_mem_check+0x62>
             if (write && (vma->vm_flags & VM_STACK))
-ffffffffc0203e9e:	c399                	beqz	a5,ffffffffc0203ea4 <user_mem_check+0x42>
+ffffffffc0203e6e:	c399                	beqz	a5,ffffffffc0203e74 <user_mem_check+0x42>
                 if (start < vma->vm_start + PGSIZE)
-ffffffffc0203ea0:	02e46263          	bltu	s0,a4,ffffffffc0203ec4 <user_mem_check+0x62>
+ffffffffc0203e70:	02e46263          	bltu	s0,a4,ffffffffc0203e94 <user_mem_check+0x62>
                 { // check stack start & size
                     return 0;
                 }
             }
             start = vma->vm_end;
-ffffffffc0203ea4:	6900                	ld	s0,16(a0)
+ffffffffc0203e74:	6900                	ld	s0,16(a0)
         while (start < end)
-ffffffffc0203ea6:	04947663          	bgeu	s0,s1,ffffffffc0203ef2 <user_mem_check+0x90>
+ffffffffc0203e76:	04947663          	bgeu	s0,s1,ffffffffc0203ec2 <user_mem_check+0x90>
             if ((vma = find_vma(mm, start)) == NULL || start < vma->vm_start)
-ffffffffc0203eaa:	85a2                	mv	a1,s0
-ffffffffc0203eac:	854a                	mv	a0,s2
-ffffffffc0203eae:	96fff0ef          	jal	ra,ffffffffc020381c <find_vma>
-ffffffffc0203eb2:	c909                	beqz	a0,ffffffffc0203ec4 <user_mem_check+0x62>
-ffffffffc0203eb4:	6518                	ld	a4,8(a0)
-ffffffffc0203eb6:	00e46763          	bltu	s0,a4,ffffffffc0203ec4 <user_mem_check+0x62>
+ffffffffc0203e7a:	85a2                	mv	a1,s0
+ffffffffc0203e7c:	854a                	mv	a0,s2
+ffffffffc0203e7e:	96fff0ef          	jal	ra,ffffffffc02037ec <find_vma>
+ffffffffc0203e82:	c909                	beqz	a0,ffffffffc0203e94 <user_mem_check+0x62>
+ffffffffc0203e84:	6518                	ld	a4,8(a0)
+ffffffffc0203e86:	00e46763          	bltu	s0,a4,ffffffffc0203e94 <user_mem_check+0x62>
             if (!(vma->vm_flags & ((write) ? VM_WRITE : VM_READ)))
-ffffffffc0203eba:	4d1c                	lw	a5,24(a0)
-ffffffffc0203ebc:	fc099ce3          	bnez	s3,ffffffffc0203e94 <user_mem_check+0x32>
-ffffffffc0203ec0:	8b85                	andi	a5,a5,1
-ffffffffc0203ec2:	f3ed                	bnez	a5,ffffffffc0203ea4 <user_mem_check+0x42>
+ffffffffc0203e8a:	4d1c                	lw	a5,24(a0)
+ffffffffc0203e8c:	fc099ce3          	bnez	s3,ffffffffc0203e64 <user_mem_check+0x32>
+ffffffffc0203e90:	8b85                	andi	a5,a5,1
+ffffffffc0203e92:	f3ed                	bnez	a5,ffffffffc0203e74 <user_mem_check+0x42>
             return 0;
-ffffffffc0203ec4:	4501                	li	a0,0
+ffffffffc0203e94:	4501                	li	a0,0
         }
         return 1;
     }
     return KERN_ACCESS(addr, addr + len);
-ffffffffc0203ec6:	70a2                	ld	ra,40(sp)
-ffffffffc0203ec8:	7402                	ld	s0,32(sp)
-ffffffffc0203eca:	64e2                	ld	s1,24(sp)
-ffffffffc0203ecc:	6942                	ld	s2,16(sp)
-ffffffffc0203ece:	69a2                	ld	s3,8(sp)
-ffffffffc0203ed0:	6a02                	ld	s4,0(sp)
-ffffffffc0203ed2:	6145                	addi	sp,sp,48
-ffffffffc0203ed4:	8082                	ret
+}
+ffffffffc0203e96:	70a2                	ld	ra,40(sp)
+ffffffffc0203e98:	7402                	ld	s0,32(sp)
+ffffffffc0203e9a:	64e2                	ld	s1,24(sp)
+ffffffffc0203e9c:	6942                	ld	s2,16(sp)
+ffffffffc0203e9e:	69a2                	ld	s3,8(sp)
+ffffffffc0203ea0:	6a02                	ld	s4,0(sp)
+ffffffffc0203ea2:	6145                	addi	sp,sp,48
+ffffffffc0203ea4:	8082                	ret
     return KERN_ACCESS(addr, addr + len);
-ffffffffc0203ed6:	c02007b7          	lui	a5,0xc0200
-ffffffffc0203eda:	4501                	li	a0,0
-ffffffffc0203edc:	fef5e5e3          	bltu	a1,a5,ffffffffc0203ec6 <user_mem_check+0x64>
-ffffffffc0203ee0:	962e                	add	a2,a2,a1
-ffffffffc0203ee2:	fec5f2e3          	bgeu	a1,a2,ffffffffc0203ec6 <user_mem_check+0x64>
-ffffffffc0203ee6:	c8000537          	lui	a0,0xc8000
-ffffffffc0203eea:	0505                	addi	a0,a0,1
-ffffffffc0203eec:	00a63533          	sltu	a0,a2,a0
-ffffffffc0203ef0:	bfd9                	j	ffffffffc0203ec6 <user_mem_check+0x64>
+ffffffffc0203ea6:	c02007b7          	lui	a5,0xc0200
+ffffffffc0203eaa:	4501                	li	a0,0
+ffffffffc0203eac:	fef5e5e3          	bltu	a1,a5,ffffffffc0203e96 <user_mem_check+0x64>
+ffffffffc0203eb0:	962e                	add	a2,a2,a1
+ffffffffc0203eb2:	fec5f2e3          	bgeu	a1,a2,ffffffffc0203e96 <user_mem_check+0x64>
+ffffffffc0203eb6:	c8000537          	lui	a0,0xc8000
+ffffffffc0203eba:	0505                	addi	a0,a0,1
+ffffffffc0203ebc:	00a63533          	sltu	a0,a2,a0
+ffffffffc0203ec0:	bfd9                	j	ffffffffc0203e96 <user_mem_check+0x64>
         return 1;
-ffffffffc0203ef2:	4505                	li	a0,1
-ffffffffc0203ef4:	bfc9                	j	ffffffffc0203ec6 <user_mem_check+0x64>
+ffffffffc0203ec2:	4505                	li	a0,1
+ffffffffc0203ec4:	bfc9                	j	ffffffffc0203e96 <user_mem_check+0x64>
 
-ffffffffc0203ef6 <kernel_thread_entry>:
+ffffffffc0203ec6 <kernel_thread_entry>:
 .text
 .globl kernel_thread_entry
 kernel_thread_entry:        # void kernel_thread(void)
 	move a0, s1
-ffffffffc0203ef6:	8526                	mv	a0,s1
+ffffffffc0203ec6:	8526                	mv	a0,s1
 	jalr s0
-ffffffffc0203ef8:	9402                	jalr	s0
+ffffffffc0203ec8:	9402                	jalr	s0
 
 	jal do_exit
-ffffffffc0203efa:	6ec000ef          	jal	ra,ffffffffc02045e6 <do_exit>
+ffffffffc0203eca:	6e0000ef          	jal	ra,ffffffffc02045aa <do_exit>
 
-ffffffffc0203efe <alloc_proc>:
+ffffffffc0203ece <alloc_proc>:
 
-//lab5 function2 YOUR CODE update alloc_proc
+//lab5 function2 MY CODE:2413340 更新 alloc_proc
 // alloc_proc - 分配并初始化一个 PCB，所有字段先置于安全初值。
 static struct proc_struct *
 alloc_proc(void)
 {
-ffffffffc0203efe:	1141                	addi	sp,sp,-16
+ffffffffc0203ece:	1141                	addi	sp,sp,-16
     struct proc_struct *proc = kmalloc(sizeof(struct proc_struct));
-ffffffffc0203f00:	10800513          	li	a0,264
+ffffffffc0203ed0:	10800513          	li	a0,264
 {
-ffffffffc0203f04:	e022                	sd	s0,0(sp)
-ffffffffc0203f06:	e406                	sd	ra,8(sp)
+ffffffffc0203ed4:	e022                	sd	s0,0(sp)
+ffffffffc0203ed6:	e406                	sd	ra,8(sp)
     struct proc_struct *proc = kmalloc(sizeof(struct proc_struct));
-ffffffffc0203f08:	c59fd0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
-ffffffffc0203f0c:	842a                	mv	s0,a0
+ffffffffc0203ed8:	c89fd0ef          	jal	ra,ffffffffc0201b60 <kmalloc>
+ffffffffc0203edc:	842a                	mv	s0,a0
     if (proc != NULL)
-ffffffffc0203f0e:	c921                	beqz	a0,ffffffffc0203f5e <alloc_proc+0x60>
+ffffffffc0203ede:	c921                	beqz	a0,ffffffffc0203f2e <alloc_proc+0x60>
     {
         memset(proc, 0, sizeof(struct proc_struct));
-ffffffffc0203f10:	10800613          	li	a2,264
-ffffffffc0203f14:	4581                	li	a1,0
-ffffffffc0203f16:	718010ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0203ee0:	10800613          	li	a2,264
+ffffffffc0203ee4:	4581                	li	a1,0
+ffffffffc0203ee6:	035010ef          	jal	ra,ffffffffc020571a <memset>
         proc->state = PROC_UNINIT;
-ffffffffc0203f1a:	57fd                	li	a5,-1
-ffffffffc0203f1c:	1782                	slli	a5,a5,0x20
-ffffffffc0203f1e:	e01c                	sd	a5,0(s0)
+ffffffffc0203eea:	57fd                	li	a5,-1
+ffffffffc0203eec:	1782                	slli	a5,a5,0x20
+ffffffffc0203eee:	e01c                	sd	a5,0(s0)
         proc->kstack = 0;
         proc->need_resched = 0;
         proc->parent = NULL;
         proc->mm = NULL;
         // 内核线程共享内核地址空间，因此初始页表指向内核页表。
         proc->pgdir = boot_pgdir_pa;
-ffffffffc0203f20:	000a7797          	auipc	a5,0xa7
-ffffffffc0203f24:	8f07b783          	ld	a5,-1808(a5) # ffffffffc02aa810 <boot_pgdir_pa>
+ffffffffc0203ef0:	000a7797          	auipc	a5,0xa7
+ffffffffc0203ef4:	8b87b783          	ld	a5,-1864(a5) # ffffffffc02aa7a8 <boot_pgdir_pa>
         proc->runs = 0;
-ffffffffc0203f28:	00042423          	sw	zero,8(s0)
+ffffffffc0203ef8:	00042423          	sw	zero,8(s0)
         proc->kstack = 0;
-ffffffffc0203f2c:	00043823          	sd	zero,16(s0)
+ffffffffc0203efc:	00043823          	sd	zero,16(s0)
         proc->need_resched = 0;
-ffffffffc0203f30:	00043c23          	sd	zero,24(s0)
+ffffffffc0203f00:	00043c23          	sd	zero,24(s0)
         proc->parent = NULL;
-ffffffffc0203f34:	02043023          	sd	zero,32(s0)
+ffffffffc0203f04:	02043023          	sd	zero,32(s0)
         proc->mm = NULL;
-ffffffffc0203f38:	02043423          	sd	zero,40(s0)
+ffffffffc0203f08:	02043423          	sd	zero,40(s0)
         proc->pgdir = boot_pgdir_pa;
-ffffffffc0203f3c:	f45c                	sd	a5,168(s0)
+ffffffffc0203f0c:	f45c                	sd	a5,168(s0)
         proc->tf = NULL;
-ffffffffc0203f3e:	0a043023          	sd	zero,160(s0)
+ffffffffc0203f0e:	0a043023          	sd	zero,160(s0)
         proc->flags = 0;
-ffffffffc0203f42:	0a042823          	sw	zero,176(s0)
+ffffffffc0203f12:	0a042823          	sw	zero,176(s0)
         proc->exit_code = 0;
-ffffffffc0203f46:	0e043423          	sd	zero,232(s0)
+ffffffffc0203f16:	0e043423          	sd	zero,232(s0)
         proc->wait_state = 0;
         proc->cptr = proc->optr = proc->yptr = NULL;
-ffffffffc0203f4a:	0e043823          	sd	zero,240(s0)
-ffffffffc0203f4e:	0e043c23          	sd	zero,248(s0)
-ffffffffc0203f52:	10043023          	sd	zero,256(s0)
+ffffffffc0203f1a:	0e043823          	sd	zero,240(s0)
+ffffffffc0203f1e:	0e043c23          	sd	zero,248(s0)
+ffffffffc0203f22:	10043023          	sd	zero,256(s0)
         proc->context.ra = 0;
-ffffffffc0203f56:	02043823          	sd	zero,48(s0)
+ffffffffc0203f26:	02043823          	sd	zero,48(s0)
         proc->context.sp = 0;
-ffffffffc0203f5a:	02043c23          	sd	zero,56(s0)
+ffffffffc0203f2a:	02043c23          	sd	zero,56(s0)
     }
     return proc;
 }
-ffffffffc0203f5e:	60a2                	ld	ra,8(sp)
-ffffffffc0203f60:	8522                	mv	a0,s0
-ffffffffc0203f62:	6402                	ld	s0,0(sp)
-ffffffffc0203f64:	0141                	addi	sp,sp,16
-ffffffffc0203f66:	8082                	ret
+ffffffffc0203f2e:	60a2                	ld	ra,8(sp)
+ffffffffc0203f30:	8522                	mv	a0,s0
+ffffffffc0203f32:	6402                	ld	s0,0(sp)
+ffffffffc0203f34:	0141                	addi	sp,sp,16
+ffffffffc0203f36:	8082                	ret
 
-ffffffffc0203f68 <forkret>:
+ffffffffc0203f38 <forkret>:
 // NOTE: the addr of forkret is setted in copy_thread function
 //       after switch_to, the current proc will execute here.
 static void
 forkret(void)
 {
     forkrets(current->tf);
-ffffffffc0203f68:	000a7797          	auipc	a5,0xa7
-ffffffffc0203f6c:	8e07b783          	ld	a5,-1824(a5) # ffffffffc02aa848 <current>
-ffffffffc0203f70:	73c8                	ld	a0,160(a5)
-ffffffffc0203f72:	f95fc06f          	j	ffffffffc0200f06 <forkrets>
+ffffffffc0203f38:	000a7797          	auipc	a5,0xa7
+ffffffffc0203f3c:	8a87b783          	ld	a5,-1880(a5) # ffffffffc02aa7e0 <current>
+ffffffffc0203f40:	73c8                	ld	a0,160(a5)
+ffffffffc0203f42:	fc5fc06f          	j	ffffffffc0200f06 <forkrets>
 
-ffffffffc0203f76 <put_pgdir>:
+ffffffffc0203f46 <put_pgdir>:
     return pa2page(PADDR(kva));
-ffffffffc0203f76:	6d14                	ld	a3,24(a0)
+ffffffffc0203f46:	6d14                	ld	a3,24(a0)
 }
 
 // put_pgdir - free the memory space of PDT
 static void
 put_pgdir(struct mm_struct *mm)
 {
-ffffffffc0203f78:	1141                	addi	sp,sp,-16
-ffffffffc0203f7a:	e406                	sd	ra,8(sp)
-ffffffffc0203f7c:	c02007b7          	lui	a5,0xc0200
-ffffffffc0203f80:	02f6ee63          	bltu	a3,a5,ffffffffc0203fbc <put_pgdir+0x46>
-ffffffffc0203f84:	000a7517          	auipc	a0,0xa7
-ffffffffc0203f88:	8bc53503          	ld	a0,-1860(a0) # ffffffffc02aa840 <va_pa_offset>
-ffffffffc0203f8c:	8e89                	sub	a3,a3,a0
+ffffffffc0203f48:	1141                	addi	sp,sp,-16
+ffffffffc0203f4a:	e406                	sd	ra,8(sp)
+ffffffffc0203f4c:	c02007b7          	lui	a5,0xc0200
+ffffffffc0203f50:	02f6ee63          	bltu	a3,a5,ffffffffc0203f8c <put_pgdir+0x46>
+ffffffffc0203f54:	000a7517          	auipc	a0,0xa7
+ffffffffc0203f58:	88453503          	ld	a0,-1916(a0) # ffffffffc02aa7d8 <va_pa_offset>
+ffffffffc0203f5c:	8e89                	sub	a3,a3,a0
     if (PPN(pa) >= npage)
-ffffffffc0203f8e:	82b1                	srli	a3,a3,0xc
-ffffffffc0203f90:	000a7797          	auipc	a5,0xa7
-ffffffffc0203f94:	8907b783          	ld	a5,-1904(a5) # ffffffffc02aa820 <npage>
-ffffffffc0203f98:	02f6fe63          	bgeu	a3,a5,ffffffffc0203fd4 <put_pgdir+0x5e>
+ffffffffc0203f5e:	82b1                	srli	a3,a3,0xc
+ffffffffc0203f60:	000a7797          	auipc	a5,0xa7
+ffffffffc0203f64:	8587b783          	ld	a5,-1960(a5) # ffffffffc02aa7b8 <npage>
+ffffffffc0203f68:	02f6fe63          	bgeu	a3,a5,ffffffffc0203fa4 <put_pgdir+0x5e>
     return &pages[PPN(pa) - nbase];
-ffffffffc0203f9c:	00003517          	auipc	a0,0x3
-ffffffffc0203fa0:	55453503          	ld	a0,1364(a0) # ffffffffc02074f0 <nbase>
+ffffffffc0203f6c:	00003517          	auipc	a0,0x3
+ffffffffc0203f70:	67453503          	ld	a0,1652(a0) # ffffffffc02075e0 <nbase>
     free_page(kva2page(mm->pgdir));
 }
-ffffffffc0203fa4:	60a2                	ld	ra,8(sp)
-ffffffffc0203fa6:	8e89                	sub	a3,a3,a0
-ffffffffc0203fa8:	069a                	slli	a3,a3,0x6
+ffffffffc0203f74:	60a2                	ld	ra,8(sp)
+ffffffffc0203f76:	8e89                	sub	a3,a3,a0
+ffffffffc0203f78:	069a                	slli	a3,a3,0x6
     free_page(kva2page(mm->pgdir));
-ffffffffc0203faa:	000a7517          	auipc	a0,0xa7
-ffffffffc0203fae:	87e53503          	ld	a0,-1922(a0) # ffffffffc02aa828 <pages>
-ffffffffc0203fb2:	4585                	li	a1,1
-ffffffffc0203fb4:	9536                	add	a0,a0,a3
+ffffffffc0203f7a:	000a7517          	auipc	a0,0xa7
+ffffffffc0203f7e:	84653503          	ld	a0,-1978(a0) # ffffffffc02aa7c0 <pages>
+ffffffffc0203f82:	4585                	li	a1,1
+ffffffffc0203f84:	9536                	add	a0,a0,a3
 }
-ffffffffc0203fb6:	0141                	addi	sp,sp,16
+ffffffffc0203f86:	0141                	addi	sp,sp,16
     free_page(kva2page(mm->pgdir));
-ffffffffc0203fb8:	dc5fd06f          	j	ffffffffc0201d7c <free_pages>
+ffffffffc0203f88:	df5fd06f          	j	ffffffffc0201d7c <free_pages>
     return pa2page(PADDR(kva));
-ffffffffc0203fbc:	00002617          	auipc	a2,0x2
-ffffffffc0203fc0:	4dc60613          	addi	a2,a2,1244 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc0203fc4:	07700593          	li	a1,119
-ffffffffc0203fc8:	00002517          	auipc	a0,0x2
-ffffffffc0203fcc:	45050513          	addi	a0,a0,1104 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc0203fd0:	c7efc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203f8c:	00002617          	auipc	a2,0x2
+ffffffffc0203f90:	5fc60613          	addi	a2,a2,1532 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc0203f94:	07700593          	li	a1,119
+ffffffffc0203f98:	00002517          	auipc	a0,0x2
+ffffffffc0203f9c:	57050513          	addi	a0,a0,1392 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0203fa0:	caefc0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("pa2page called with invalid pa");
-ffffffffc0203fd4:	00002617          	auipc	a2,0x2
-ffffffffc0203fd8:	4ec60613          	addi	a2,a2,1260 # ffffffffc02064c0 <default_pmm_manager+0x108>
-ffffffffc0203fdc:	06900593          	li	a1,105
-ffffffffc0203fe0:	00002517          	auipc	a0,0x2
-ffffffffc0203fe4:	43850513          	addi	a0,a0,1080 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc0203fe8:	c66fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0203fa4:	00002617          	auipc	a2,0x2
+ffffffffc0203fa8:	60c60613          	addi	a2,a2,1548 # ffffffffc02065b0 <default_pmm_manager+0x108>
+ffffffffc0203fac:	06900593          	li	a1,105
+ffffffffc0203fb0:	00002517          	auipc	a0,0x2
+ffffffffc0203fb4:	55850513          	addi	a0,a0,1368 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0203fb8:	c96fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0203fec <do_fork>:
+ffffffffc0203fbc <do_fork>:
 
 
-//lab5 function3 YOUR CODE
+//lab5 function3 MY CODE:2413340
 // do_fork - 基于当前进程创建新进程/线程。
 int do_fork(uint32_t clone_flags, uintptr_t stack, struct trapframe *tf)
 {
-ffffffffc0203fec:	7119                	addi	sp,sp,-128
-ffffffffc0203fee:	f0ca                	sd	s2,96(sp)
+ffffffffc0203fbc:	7119                	addi	sp,sp,-128
+ffffffffc0203fbe:	f0ca                	sd	s2,96(sp)
     int ret = -E_NO_FREE_PROC;
     struct proc_struct *proc;
 
     if (nr_process >= MAX_PROCESS)
-ffffffffc0203ff0:	000a7917          	auipc	s2,0xa7
-ffffffffc0203ff4:	87090913          	addi	s2,s2,-1936 # ffffffffc02aa860 <nr_process>
-ffffffffc0203ff8:	00092703          	lw	a4,0(s2)
+ffffffffc0203fc0:	000a7917          	auipc	s2,0xa7
+ffffffffc0203fc4:	83890913          	addi	s2,s2,-1992 # ffffffffc02aa7f8 <nr_process>
+ffffffffc0203fc8:	00092703          	lw	a4,0(s2)
 {
-ffffffffc0203ffc:	fc86                	sd	ra,120(sp)
-ffffffffc0203ffe:	f8a2                	sd	s0,112(sp)
-ffffffffc0204000:	f4a6                	sd	s1,104(sp)
-ffffffffc0204002:	ecce                	sd	s3,88(sp)
-ffffffffc0204004:	e8d2                	sd	s4,80(sp)
-ffffffffc0204006:	e4d6                	sd	s5,72(sp)
-ffffffffc0204008:	e0da                	sd	s6,64(sp)
-ffffffffc020400a:	fc5e                	sd	s7,56(sp)
-ffffffffc020400c:	f862                	sd	s8,48(sp)
-ffffffffc020400e:	f466                	sd	s9,40(sp)
-ffffffffc0204010:	f06a                	sd	s10,32(sp)
-ffffffffc0204012:	ec6e                	sd	s11,24(sp)
+ffffffffc0203fcc:	fc86                	sd	ra,120(sp)
+ffffffffc0203fce:	f8a2                	sd	s0,112(sp)
+ffffffffc0203fd0:	f4a6                	sd	s1,104(sp)
+ffffffffc0203fd2:	ecce                	sd	s3,88(sp)
+ffffffffc0203fd4:	e8d2                	sd	s4,80(sp)
+ffffffffc0203fd6:	e4d6                	sd	s5,72(sp)
+ffffffffc0203fd8:	e0da                	sd	s6,64(sp)
+ffffffffc0203fda:	fc5e                	sd	s7,56(sp)
+ffffffffc0203fdc:	f862                	sd	s8,48(sp)
+ffffffffc0203fde:	f466                	sd	s9,40(sp)
+ffffffffc0203fe0:	f06a                	sd	s10,32(sp)
+ffffffffc0203fe2:	ec6e                	sd	s11,24(sp)
     if (nr_process >= MAX_PROCESS)
-ffffffffc0204014:	6785                	lui	a5,0x1
-ffffffffc0204016:	34f75d63          	bge	a4,a5,ffffffffc0204370 <do_fork+0x384>
-ffffffffc020401a:	8a2a                	mv	s4,a0
-ffffffffc020401c:	89ae                	mv	s3,a1
-ffffffffc020401e:	8432                	mv	s0,a2
+ffffffffc0203fe4:	6785                	lui	a5,0x1
+ffffffffc0203fe6:	34f75763          	bge	a4,a5,ffffffffc0204334 <do_fork+0x378>
+ffffffffc0203fea:	8a2a                	mv	s4,a0
+ffffffffc0203fec:	89ae                	mv	s3,a1
+ffffffffc0203fee:	8432                	mv	s0,a2
     {
         goto fork_out;
     }
 
     ret = -E_NO_MEM;
     if ((proc = alloc_proc()) == NULL)
-ffffffffc0204020:	edfff0ef          	jal	ra,ffffffffc0203efe <alloc_proc>
-ffffffffc0204024:	84aa                	mv	s1,a0
-ffffffffc0204026:	34050363          	beqz	a0,ffffffffc020436c <do_fork+0x380>
+ffffffffc0203ff0:	edfff0ef          	jal	ra,ffffffffc0203ece <alloc_proc>
+ffffffffc0203ff4:	84aa                	mv	s1,a0
+ffffffffc0203ff6:	32050863          	beqz	a0,ffffffffc0204326 <do_fork+0x36a>
     {
         goto fork_out;
     }
     proc->parent = current;
-ffffffffc020402a:	000a7c17          	auipc	s8,0xa7
-ffffffffc020402e:	81ec0c13          	addi	s8,s8,-2018 # ffffffffc02aa848 <current>
-ffffffffc0204032:	000c3783          	ld	a5,0(s8)
+ffffffffc0203ffa:	000a6c17          	auipc	s8,0xa6
+ffffffffc0203ffe:	7e6c0c13          	addi	s8,s8,2022 # ffffffffc02aa7e0 <current>
+ffffffffc0204002:	000c3783          	ld	a5,0(s8)
     assert(current->wait_state == 0);
-ffffffffc0204036:	0ec7a703          	lw	a4,236(a5) # 10ec <_binary_obj___user_faultread_out_size-0x8ad4>
+ffffffffc0204006:	0ec7a703          	lw	a4,236(a5) # 10ec <_binary_obj___user_faultread_out_size-0x8acc>
     proc->parent = current;
-ffffffffc020403a:	f11c                	sd	a5,32(a0)
+ffffffffc020400a:	f11c                	sd	a5,32(a0)
     assert(current->wait_state == 0);
-ffffffffc020403c:	32071f63          	bnez	a4,ffffffffc020437a <do_fork+0x38e>
+ffffffffc020400c:	36071163          	bnez	a4,ffffffffc020436e <do_fork+0x3b2>
     struct Page *page = alloc_pages(KSTACKPAGE);
-ffffffffc0204040:	4509                	li	a0,2
-ffffffffc0204042:	cfdfd0ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
+ffffffffc0204010:	4509                	li	a0,2
+ffffffffc0204012:	d2dfd0ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
     if (page != NULL)
-ffffffffc0204046:	32050063          	beqz	a0,ffffffffc0204366 <do_fork+0x37a>
+ffffffffc0204016:	30050563          	beqz	a0,ffffffffc0204320 <do_fork+0x364>
     return page - pages + nbase;
-ffffffffc020404a:	000a6a97          	auipc	s5,0xa6
-ffffffffc020404e:	7dea8a93          	addi	s5,s5,2014 # ffffffffc02aa828 <pages>
-ffffffffc0204052:	000ab683          	ld	a3,0(s5)
-ffffffffc0204056:	00003b17          	auipc	s6,0x3
-ffffffffc020405a:	49ab0b13          	addi	s6,s6,1178 # ffffffffc02074f0 <nbase>
-ffffffffc020405e:	000b3783          	ld	a5,0(s6)
-ffffffffc0204062:	40d506b3          	sub	a3,a0,a3
+ffffffffc020401a:	000a6a97          	auipc	s5,0xa6
+ffffffffc020401e:	7a6a8a93          	addi	s5,s5,1958 # ffffffffc02aa7c0 <pages>
+ffffffffc0204022:	000ab683          	ld	a3,0(s5)
+ffffffffc0204026:	00003b17          	auipc	s6,0x3
+ffffffffc020402a:	5bab0b13          	addi	s6,s6,1466 # ffffffffc02075e0 <nbase>
+ffffffffc020402e:	000b3783          	ld	a5,0(s6)
+ffffffffc0204032:	40d506b3          	sub	a3,a0,a3
     return KADDR(page2pa(page));
-ffffffffc0204066:	000a6b97          	auipc	s7,0xa6
-ffffffffc020406a:	7bab8b93          	addi	s7,s7,1978 # ffffffffc02aa820 <npage>
+ffffffffc0204036:	000a6b97          	auipc	s7,0xa6
+ffffffffc020403a:	782b8b93          	addi	s7,s7,1922 # ffffffffc02aa7b8 <npage>
     return page - pages + nbase;
-ffffffffc020406e:	8699                	srai	a3,a3,0x6
+ffffffffc020403e:	8699                	srai	a3,a3,0x6
     return KADDR(page2pa(page));
-ffffffffc0204070:	5d7d                	li	s10,-1
-ffffffffc0204072:	000bb703          	ld	a4,0(s7)
+ffffffffc0204040:	5d7d                	li	s10,-1
+ffffffffc0204042:	000bb703          	ld	a4,0(s7)
     return page - pages + nbase;
-ffffffffc0204076:	96be                	add	a3,a3,a5
+ffffffffc0204046:	96be                	add	a3,a3,a5
     return KADDR(page2pa(page));
-ffffffffc0204078:	00cd5d13          	srli	s10,s10,0xc
-ffffffffc020407c:	01a6f633          	and	a2,a3,s10
+ffffffffc0204048:	00cd5d13          	srli	s10,s10,0xc
+ffffffffc020404c:	01a6f633          	and	a2,a3,s10
     return page2ppn(page) << PGSHIFT;
-ffffffffc0204080:	06b2                	slli	a3,a3,0xc
+ffffffffc0204050:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
-ffffffffc0204082:	34e67563          	bgeu	a2,a4,ffffffffc02043cc <do_fork+0x3e0>
+ffffffffc0204052:	32e67e63          	bgeu	a2,a4,ffffffffc020438e <do_fork+0x3d2>
     struct mm_struct *mm, *oldmm = current->mm;
-ffffffffc0204086:	000c3603          	ld	a2,0(s8)
-ffffffffc020408a:	000a6c17          	auipc	s8,0xa6
-ffffffffc020408e:	7b6c0c13          	addi	s8,s8,1974 # ffffffffc02aa840 <va_pa_offset>
-ffffffffc0204092:	000c3703          	ld	a4,0(s8)
-ffffffffc0204096:	02863d83          	ld	s11,40(a2)
-ffffffffc020409a:	96ba                	add	a3,a3,a4
+ffffffffc0204056:	000c3603          	ld	a2,0(s8)
+ffffffffc020405a:	000a6c17          	auipc	s8,0xa6
+ffffffffc020405e:	77ec0c13          	addi	s8,s8,1918 # ffffffffc02aa7d8 <va_pa_offset>
+ffffffffc0204062:	000c3703          	ld	a4,0(s8)
+ffffffffc0204066:	02863d83          	ld	s11,40(a2)
+ffffffffc020406a:	96ba                	add	a3,a3,a4
         proc->kstack = (uintptr_t)page2kva(page);
-ffffffffc020409c:	e894                	sd	a3,16(s1)
+ffffffffc020406c:	e894                	sd	a3,16(s1)
     if (oldmm == NULL)
-ffffffffc020409e:	020d8563          	beqz	s11,ffffffffc02040c8 <do_fork+0xdc>
+ffffffffc020406e:	020d8563          	beqz	s11,ffffffffc0204098 <do_fork+0xdc>
     if (clone_flags & CLONE_VM)
-ffffffffc02040a2:	100a7a13          	andi	s4,s4,256
-ffffffffc02040a6:	1c0a0163          	beqz	s4,ffffffffc0204268 <do_fork+0x27c>
+ffffffffc0204072:	100a7a13          	andi	s4,s4,256
+ffffffffc0204076:	1c0a0163          	beqz	s4,ffffffffc0204238 <do_fork+0x27c>
 }
 
 static inline int
 mm_count_inc(struct mm_struct *mm)
 {
     mm->mm_count += 1;
-ffffffffc02040aa:	030da603          	lw	a2,48(s11)
+ffffffffc020407a:	030da603          	lw	a2,48(s11)
         proc->pgdir = PADDR(mm->pgdir);
-ffffffffc02040ae:	018db783          	ld	a5,24(s11)
-ffffffffc02040b2:	c02005b7          	lui	a1,0xc0200
-ffffffffc02040b6:	2605                	addiw	a2,a2,1
-ffffffffc02040b8:	02cda823          	sw	a2,48(s11)
+ffffffffc020407e:	018db783          	ld	a5,24(s11)
+ffffffffc0204082:	c02005b7          	lui	a1,0xc0200
+ffffffffc0204086:	2605                	addiw	a2,a2,1
+ffffffffc0204088:	02cda823          	sw	a2,48(s11)
         proc->mm = mm;
-ffffffffc02040bc:	03b4b423          	sd	s11,40(s1)
+ffffffffc020408c:	03b4b423          	sd	s11,40(s1)
         proc->pgdir = PADDR(mm->pgdir);
-ffffffffc02040c0:	32b7e263          	bltu	a5,a1,ffffffffc02043e4 <do_fork+0x3f8>
+ffffffffc0204090:	34b7e463          	bltu	a5,a1,ffffffffc02043d8 <do_fork+0x41c>
     proc->pgdir = PADDR(mm->pgdir);
-ffffffffc02040c4:	8f99                	sub	a5,a5,a4
-ffffffffc02040c6:	f4dc                	sd	a5,168(s1)
+ffffffffc0204094:	8f99                	sub	a5,a5,a4
+ffffffffc0204096:	f4dc                	sd	a5,168(s1)
     proc->tf = (struct trapframe *)(proc->kstack + KSTACKSIZE - sizeof(struct trapframe));
-ffffffffc02040c8:	6789                	lui	a5,0x2
-ffffffffc02040ca:	ee078793          	addi	a5,a5,-288 # 1ee0 <_binary_obj___user_faultread_out_size-0x7ce0>
-ffffffffc02040ce:	96be                	add	a3,a3,a5
+ffffffffc0204098:	6789                	lui	a5,0x2
+ffffffffc020409a:	ee078793          	addi	a5,a5,-288 # 1ee0 <_binary_obj___user_faultread_out_size-0x7cd8>
+ffffffffc020409e:	96be                	add	a3,a3,a5
     *(proc->tf) = *tf;
-ffffffffc02040d0:	8622                	mv	a2,s0
+ffffffffc02040a0:	8622                	mv	a2,s0
     proc->tf = (struct trapframe *)(proc->kstack + KSTACKSIZE - sizeof(struct trapframe));
-ffffffffc02040d2:	f0d4                	sd	a3,160(s1)
+ffffffffc02040a2:	f0d4                	sd	a3,160(s1)
     *(proc->tf) = *tf;
-ffffffffc02040d4:	87b6                	mv	a5,a3
-ffffffffc02040d6:	12040893          	addi	a7,s0,288
-ffffffffc02040da:	00063803          	ld	a6,0(a2)
-ffffffffc02040de:	6608                	ld	a0,8(a2)
-ffffffffc02040e0:	6a0c                	ld	a1,16(a2)
-ffffffffc02040e2:	6e18                	ld	a4,24(a2)
-ffffffffc02040e4:	0107b023          	sd	a6,0(a5)
-ffffffffc02040e8:	e788                	sd	a0,8(a5)
-ffffffffc02040ea:	eb8c                	sd	a1,16(a5)
-ffffffffc02040ec:	ef98                	sd	a4,24(a5)
-ffffffffc02040ee:	02060613          	addi	a2,a2,32
-ffffffffc02040f2:	02078793          	addi	a5,a5,32
-ffffffffc02040f6:	ff1612e3          	bne	a2,a7,ffffffffc02040da <do_fork+0xee>
+ffffffffc02040a4:	87b6                	mv	a5,a3
+ffffffffc02040a6:	12040893          	addi	a7,s0,288
+ffffffffc02040aa:	00063803          	ld	a6,0(a2)
+ffffffffc02040ae:	6608                	ld	a0,8(a2)
+ffffffffc02040b0:	6a0c                	ld	a1,16(a2)
+ffffffffc02040b2:	6e18                	ld	a4,24(a2)
+ffffffffc02040b4:	0107b023          	sd	a6,0(a5)
+ffffffffc02040b8:	e788                	sd	a0,8(a5)
+ffffffffc02040ba:	eb8c                	sd	a1,16(a5)
+ffffffffc02040bc:	ef98                	sd	a4,24(a5)
+ffffffffc02040be:	02060613          	addi	a2,a2,32
+ffffffffc02040c2:	02078793          	addi	a5,a5,32
+ffffffffc02040c6:	ff1612e3          	bne	a2,a7,ffffffffc02040aa <do_fork+0xee>
     proc->tf->gpr.a0 = 0;
-ffffffffc02040fa:	0406b823          	sd	zero,80(a3)
+ffffffffc02040ca:	0406b823          	sd	zero,80(a3)
     proc->tf->gpr.sp = (esp == 0) ? (uintptr_t)proc->tf : esp;
-ffffffffc02040fe:	12098f63          	beqz	s3,ffffffffc020423c <do_fork+0x250>
-ffffffffc0204102:	0136b823          	sd	s3,16(a3)
+ffffffffc02040ce:	12098f63          	beqz	s3,ffffffffc020420c <do_fork+0x250>
+ffffffffc02040d2:	0136b823          	sd	s3,16(a3)
     proc->context.ra = (uintptr_t)forkret;
-ffffffffc0204106:	00000797          	auipc	a5,0x0
-ffffffffc020410a:	e6278793          	addi	a5,a5,-414 # ffffffffc0203f68 <forkret>
-ffffffffc020410e:	f89c                	sd	a5,48(s1)
+ffffffffc02040d6:	00000797          	auipc	a5,0x0
+ffffffffc02040da:	e6278793          	addi	a5,a5,-414 # ffffffffc0203f38 <forkret>
+ffffffffc02040de:	f89c                	sd	a5,48(s1)
     proc->context.sp = (uintptr_t)proc->tf;
-ffffffffc0204110:	fc94                	sd	a3,56(s1)
+ffffffffc02040e0:	fc94                	sd	a3,56(s1)
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204112:	100027f3          	csrr	a5,sstatus
-ffffffffc0204116:	8b89                	andi	a5,a5,2
+ffffffffc02040e2:	100027f3          	csrr	a5,sstatus
+ffffffffc02040e6:	8b89                	andi	a5,a5,2
     return 0;
-ffffffffc0204118:	4981                	li	s3,0
+ffffffffc02040e8:	4981                	li	s3,0
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020411a:	14079063          	bnez	a5,ffffffffc020425a <do_fork+0x26e>
+ffffffffc02040ea:	14079063          	bnez	a5,ffffffffc020422a <do_fork+0x26e>
     if (++last_pid >= MAX_PID)
-ffffffffc020411e:	000a2817          	auipc	a6,0xa2
-ffffffffc0204122:	29280813          	addi	a6,a6,658 # ffffffffc02a63b0 <last_pid.1>
-ffffffffc0204126:	00082783          	lw	a5,0(a6)
-ffffffffc020412a:	6709                	lui	a4,0x2
-ffffffffc020412c:	0017851b          	addiw	a0,a5,1
-ffffffffc0204130:	00a82023          	sw	a0,0(a6)
-ffffffffc0204134:	08e55d63          	bge	a0,a4,ffffffffc02041ce <do_fork+0x1e2>
+ffffffffc02040ee:	000a2817          	auipc	a6,0xa2
+ffffffffc02040f2:	25a80813          	addi	a6,a6,602 # ffffffffc02a6348 <last_pid.1>
+ffffffffc02040f6:	00082783          	lw	a5,0(a6)
+ffffffffc02040fa:	6709                	lui	a4,0x2
+ffffffffc02040fc:	0017851b          	addiw	a0,a5,1
+ffffffffc0204100:	00a82023          	sw	a0,0(a6)
+ffffffffc0204104:	08e55d63          	bge	a0,a4,ffffffffc020419e <do_fork+0x1e2>
     if (last_pid >= next_safe)
-ffffffffc0204138:	000a2317          	auipc	t1,0xa2
-ffffffffc020413c:	27c30313          	addi	t1,t1,636 # ffffffffc02a63b4 <next_safe.0>
-ffffffffc0204140:	00032783          	lw	a5,0(t1)
-ffffffffc0204144:	000a6417          	auipc	s0,0xa6
-ffffffffc0204148:	68c40413          	addi	s0,s0,1676 # ffffffffc02aa7d0 <proc_list>
-ffffffffc020414c:	08f55963          	bge	a0,a5,ffffffffc02041de <do_fork+0x1f2>
+ffffffffc0204108:	000a2317          	auipc	t1,0xa2
+ffffffffc020410c:	24430313          	addi	t1,t1,580 # ffffffffc02a634c <next_safe.0>
+ffffffffc0204110:	00032783          	lw	a5,0(t1)
+ffffffffc0204114:	000a6417          	auipc	s0,0xa6
+ffffffffc0204118:	65440413          	addi	s0,s0,1620 # ffffffffc02aa768 <proc_list>
+ffffffffc020411c:	08f55963          	bge	a0,a5,ffffffffc02041ae <do_fork+0x1f2>
 
     // 在关中断临界区内完成 PID 分配与进程树挂接，避免暴露中间状态。
     bool intr_flag;
     local_intr_save(intr_flag);
     {
         proc->pid = get_pid();
-ffffffffc0204150:	c0c8                	sw	a0,4(s1)
+ffffffffc0204120:	c0c8                	sw	a0,4(s1)
     list_add(hash_list + pid_hashfn(proc->pid), &(proc->hash_link));
-ffffffffc0204152:	45a9                	li	a1,10
-ffffffffc0204154:	2501                	sext.w	a0,a0
-ffffffffc0204156:	032010ef          	jal	ra,ffffffffc0205188 <hash32>
-ffffffffc020415a:	02051793          	slli	a5,a0,0x20
-ffffffffc020415e:	01c7d513          	srli	a0,a5,0x1c
-ffffffffc0204162:	000a2797          	auipc	a5,0xa2
-ffffffffc0204166:	66e78793          	addi	a5,a5,1646 # ffffffffc02a67d0 <hash_list>
-ffffffffc020416a:	953e                	add	a0,a0,a5
+ffffffffc0204122:	45a9                	li	a1,10
+ffffffffc0204124:	2501                	sext.w	a0,a0
+ffffffffc0204126:	14e010ef          	jal	ra,ffffffffc0205274 <hash32>
+ffffffffc020412a:	02051793          	slli	a5,a0,0x20
+ffffffffc020412e:	01c7d513          	srli	a0,a5,0x1c
+ffffffffc0204132:	000a2797          	auipc	a5,0xa2
+ffffffffc0204136:	63678793          	addi	a5,a5,1590 # ffffffffc02a6768 <hash_list>
+ffffffffc020413a:	953e                	add	a0,a0,a5
     __list_add(elm, listelm, listelm->next);
-ffffffffc020416c:	650c                	ld	a1,8(a0)
+ffffffffc020413c:	650c                	ld	a1,8(a0)
     if ((proc->optr = proc->parent->cptr) != NULL)
-ffffffffc020416e:	7094                	ld	a3,32(s1)
+ffffffffc020413e:	7094                	ld	a3,32(s1)
     list_add(hash_list + pid_hashfn(proc->pid), &(proc->hash_link));
-ffffffffc0204170:	0d848793          	addi	a5,s1,216
+ffffffffc0204140:	0d848793          	addi	a5,s1,216
     prev->next = next->prev = elm;
-ffffffffc0204174:	e19c                	sd	a5,0(a1)
+ffffffffc0204144:	e19c                	sd	a5,0(a1)
     __list_add(elm, listelm, listelm->next);
-ffffffffc0204176:	6410                	ld	a2,8(s0)
+ffffffffc0204146:	6410                	ld	a2,8(s0)
     prev->next = next->prev = elm;
-ffffffffc0204178:	e51c                	sd	a5,8(a0)
+ffffffffc0204148:	e51c                	sd	a5,8(a0)
     if ((proc->optr = proc->parent->cptr) != NULL)
-ffffffffc020417a:	7af8                	ld	a4,240(a3)
+ffffffffc020414a:	7af8                	ld	a4,240(a3)
     list_add(&proc_list, &(proc->list_link));
-ffffffffc020417c:	0c848793          	addi	a5,s1,200
+ffffffffc020414c:	0c848793          	addi	a5,s1,200
     elm->next = next;
-ffffffffc0204180:	f0ec                	sd	a1,224(s1)
+ffffffffc0204150:	f0ec                	sd	a1,224(s1)
     elm->prev = prev;
-ffffffffc0204182:	ece8                	sd	a0,216(s1)
+ffffffffc0204152:	ece8                	sd	a0,216(s1)
     prev->next = next->prev = elm;
-ffffffffc0204184:	e21c                	sd	a5,0(a2)
-ffffffffc0204186:	e41c                	sd	a5,8(s0)
+ffffffffc0204154:	e21c                	sd	a5,0(a2)
+ffffffffc0204156:	e41c                	sd	a5,8(s0)
     elm->next = next;
-ffffffffc0204188:	e8f0                	sd	a2,208(s1)
+ffffffffc0204158:	e8f0                	sd	a2,208(s1)
     elm->prev = prev;
-ffffffffc020418a:	e4e0                	sd	s0,200(s1)
+ffffffffc020415a:	e4e0                	sd	s0,200(s1)
     proc->yptr = NULL;
-ffffffffc020418c:	0e04bc23          	sd	zero,248(s1)
+ffffffffc020415c:	0e04bc23          	sd	zero,248(s1)
     if ((proc->optr = proc->parent->cptr) != NULL)
-ffffffffc0204190:	10e4b023          	sd	a4,256(s1)
-ffffffffc0204194:	c311                	beqz	a4,ffffffffc0204198 <do_fork+0x1ac>
+ffffffffc0204160:	10e4b023          	sd	a4,256(s1)
+ffffffffc0204164:	c311                	beqz	a4,ffffffffc0204168 <do_fork+0x1ac>
         proc->optr->yptr = proc;
-ffffffffc0204196:	ff64                	sd	s1,248(a4)
+ffffffffc0204166:	ff64                	sd	s1,248(a4)
     nr_process++;
-ffffffffc0204198:	00092783          	lw	a5,0(s2)
+ffffffffc0204168:	00092783          	lw	a5,0(s2)
     proc->parent->cptr = proc;
-ffffffffc020419c:	fae4                	sd	s1,240(a3)
-    nr_process++;
-ffffffffc020419e:	2785                	addiw	a5,a5,1
-ffffffffc02041a0:	00f92023          	sw	a5,0(s2)
-    if (flag)
-ffffffffc02041a4:	0a099f63          	bnez	s3,ffffffffc0204262 <do_fork+0x276>
+ffffffffc020416c:	fae4                	sd	s1,240(a3)
         hash_proc(proc);
         set_links(proc);
+        // 子进程完整接入进程表后，才允许调度器选中它。
+        wakeup_proc(proc);
+ffffffffc020416e:	8526                	mv	a0,s1
+    nr_process++;
+ffffffffc0204170:	2785                	addiw	a5,a5,1
+ffffffffc0204172:	00f92023          	sw	a5,0(s2)
+        wakeup_proc(proc);
+ffffffffc0204176:	745000ef          	jal	ra,ffffffffc02050ba <wakeup_proc>
+    if (flag)
+ffffffffc020417a:	0a099c63          	bnez	s3,ffffffffc0204232 <do_fork+0x276>
     }
     local_intr_restore(intr_flag);
 
-    wakeup_proc(proc);
-ffffffffc02041a8:	8526                	mv	a0,s1
-ffffffffc02041aa:	625000ef          	jal	ra,ffffffffc0204fce <wakeup_proc>
-
     ret = proc->pid;
-ffffffffc02041ae:	40c8                	lw	a0,4(s1)
+ffffffffc020417e:	40c8                	lw	a0,4(s1)
 bad_fork_cleanup_kstack:
     put_kstack(proc);
 bad_fork_cleanup_proc:
     kfree(proc);
     goto fork_out;
 }
-ffffffffc02041b0:	70e6                	ld	ra,120(sp)
-ffffffffc02041b2:	7446                	ld	s0,112(sp)
-ffffffffc02041b4:	74a6                	ld	s1,104(sp)
-ffffffffc02041b6:	7906                	ld	s2,96(sp)
-ffffffffc02041b8:	69e6                	ld	s3,88(sp)
-ffffffffc02041ba:	6a46                	ld	s4,80(sp)
-ffffffffc02041bc:	6aa6                	ld	s5,72(sp)
-ffffffffc02041be:	6b06                	ld	s6,64(sp)
-ffffffffc02041c0:	7be2                	ld	s7,56(sp)
-ffffffffc02041c2:	7c42                	ld	s8,48(sp)
-ffffffffc02041c4:	7ca2                	ld	s9,40(sp)
-ffffffffc02041c6:	7d02                	ld	s10,32(sp)
-ffffffffc02041c8:	6de2                	ld	s11,24(sp)
-ffffffffc02041ca:	6109                	addi	sp,sp,128
-ffffffffc02041cc:	8082                	ret
+ffffffffc0204180:	70e6                	ld	ra,120(sp)
+ffffffffc0204182:	7446                	ld	s0,112(sp)
+ffffffffc0204184:	74a6                	ld	s1,104(sp)
+ffffffffc0204186:	7906                	ld	s2,96(sp)
+ffffffffc0204188:	69e6                	ld	s3,88(sp)
+ffffffffc020418a:	6a46                	ld	s4,80(sp)
+ffffffffc020418c:	6aa6                	ld	s5,72(sp)
+ffffffffc020418e:	6b06                	ld	s6,64(sp)
+ffffffffc0204190:	7be2                	ld	s7,56(sp)
+ffffffffc0204192:	7c42                	ld	s8,48(sp)
+ffffffffc0204194:	7ca2                	ld	s9,40(sp)
+ffffffffc0204196:	7d02                	ld	s10,32(sp)
+ffffffffc0204198:	6de2                	ld	s11,24(sp)
+ffffffffc020419a:	6109                	addi	sp,sp,128
+ffffffffc020419c:	8082                	ret
         last_pid = 1;
-ffffffffc02041ce:	4785                	li	a5,1
-ffffffffc02041d0:	00f82023          	sw	a5,0(a6)
+ffffffffc020419e:	4785                	li	a5,1
+ffffffffc02041a0:	00f82023          	sw	a5,0(a6)
         goto inside;
-ffffffffc02041d4:	4505                	li	a0,1
-ffffffffc02041d6:	000a2317          	auipc	t1,0xa2
-ffffffffc02041da:	1de30313          	addi	t1,t1,478 # ffffffffc02a63b4 <next_safe.0>
+ffffffffc02041a4:	4505                	li	a0,1
+ffffffffc02041a6:	000a2317          	auipc	t1,0xa2
+ffffffffc02041aa:	1a630313          	addi	t1,t1,422 # ffffffffc02a634c <next_safe.0>
     return listelm->next;
-ffffffffc02041de:	000a6417          	auipc	s0,0xa6
-ffffffffc02041e2:	5f240413          	addi	s0,s0,1522 # ffffffffc02aa7d0 <proc_list>
-ffffffffc02041e6:	00843e03          	ld	t3,8(s0)
+ffffffffc02041ae:	000a6417          	auipc	s0,0xa6
+ffffffffc02041b2:	5ba40413          	addi	s0,s0,1466 # ffffffffc02aa768 <proc_list>
+ffffffffc02041b6:	00843e03          	ld	t3,8(s0)
         next_safe = MAX_PID;
-ffffffffc02041ea:	6789                	lui	a5,0x2
-ffffffffc02041ec:	00f32023          	sw	a5,0(t1)
-ffffffffc02041f0:	86aa                	mv	a3,a0
-ffffffffc02041f2:	4581                	li	a1,0
+ffffffffc02041ba:	6789                	lui	a5,0x2
+ffffffffc02041bc:	00f32023          	sw	a5,0(t1)
+ffffffffc02041c0:	86aa                	mv	a3,a0
+ffffffffc02041c2:	4581                	li	a1,0
         while ((le = list_next(le)) != list)
-ffffffffc02041f4:	6e89                	lui	t4,0x2
-ffffffffc02041f6:	108e0b63          	beq	t3,s0,ffffffffc020430c <do_fork+0x320>
-ffffffffc02041fa:	88ae                	mv	a7,a1
-ffffffffc02041fc:	87f2                	mv	a5,t3
-ffffffffc02041fe:	6609                	lui	a2,0x2
-ffffffffc0204200:	a811                	j	ffffffffc0204214 <do_fork+0x228>
+ffffffffc02041c4:	6e89                	lui	t4,0x2
+ffffffffc02041c6:	168e0263          	beq	t3,s0,ffffffffc020432a <do_fork+0x36e>
+ffffffffc02041ca:	88ae                	mv	a7,a1
+ffffffffc02041cc:	87f2                	mv	a5,t3
+ffffffffc02041ce:	6609                	lui	a2,0x2
+ffffffffc02041d0:	a811                	j	ffffffffc02041e4 <do_fork+0x228>
             else if (proc->pid > last_pid && next_safe > proc->pid)
-ffffffffc0204202:	00e6d663          	bge	a3,a4,ffffffffc020420e <do_fork+0x222>
-ffffffffc0204206:	00c75463          	bge	a4,a2,ffffffffc020420e <do_fork+0x222>
-ffffffffc020420a:	863a                	mv	a2,a4
-ffffffffc020420c:	4885                	li	a7,1
-ffffffffc020420e:	679c                	ld	a5,8(a5)
+ffffffffc02041d2:	00e6d663          	bge	a3,a4,ffffffffc02041de <do_fork+0x222>
+ffffffffc02041d6:	00c75463          	bge	a4,a2,ffffffffc02041de <do_fork+0x222>
+ffffffffc02041da:	863a                	mv	a2,a4
+ffffffffc02041dc:	4885                	li	a7,1
+ffffffffc02041de:	679c                	ld	a5,8(a5)
         while ((le = list_next(le)) != list)
-ffffffffc0204210:	00878d63          	beq	a5,s0,ffffffffc020422a <do_fork+0x23e>
+ffffffffc02041e0:	00878d63          	beq	a5,s0,ffffffffc02041fa <do_fork+0x23e>
             if (proc->pid == last_pid)
-ffffffffc0204214:	f3c7a703          	lw	a4,-196(a5) # 1f3c <_binary_obj___user_faultread_out_size-0x7c84>
-ffffffffc0204218:	fed715e3          	bne	a4,a3,ffffffffc0204202 <do_fork+0x216>
+ffffffffc02041e4:	f3c7a703          	lw	a4,-196(a5) # 1f3c <_binary_obj___user_faultread_out_size-0x7c7c>
+ffffffffc02041e8:	fed715e3          	bne	a4,a3,ffffffffc02041d2 <do_fork+0x216>
                 if (++last_pid >= next_safe)
-ffffffffc020421c:	2685                	addiw	a3,a3,1
-ffffffffc020421e:	0ec6d263          	bge	a3,a2,ffffffffc0204302 <do_fork+0x316>
-ffffffffc0204222:	679c                	ld	a5,8(a5)
-ffffffffc0204224:	4585                	li	a1,1
+ffffffffc02041ec:	2685                	addiw	a3,a3,1
+ffffffffc02041ee:	0ec6d363          	bge	a3,a2,ffffffffc02042d4 <do_fork+0x318>
+ffffffffc02041f2:	679c                	ld	a5,8(a5)
+ffffffffc02041f4:	4585                	li	a1,1
         while ((le = list_next(le)) != list)
-ffffffffc0204226:	fe8797e3          	bne	a5,s0,ffffffffc0204214 <do_fork+0x228>
-ffffffffc020422a:	c581                	beqz	a1,ffffffffc0204232 <do_fork+0x246>
-ffffffffc020422c:	00d82023          	sw	a3,0(a6)
-ffffffffc0204230:	8536                	mv	a0,a3
-ffffffffc0204232:	f0088fe3          	beqz	a7,ffffffffc0204150 <do_fork+0x164>
-ffffffffc0204236:	00c32023          	sw	a2,0(t1)
-ffffffffc020423a:	bf19                	j	ffffffffc0204150 <do_fork+0x164>
+ffffffffc02041f6:	fe8797e3          	bne	a5,s0,ffffffffc02041e4 <do_fork+0x228>
+ffffffffc02041fa:	c581                	beqz	a1,ffffffffc0204202 <do_fork+0x246>
+ffffffffc02041fc:	00d82023          	sw	a3,0(a6)
+ffffffffc0204200:	8536                	mv	a0,a3
+ffffffffc0204202:	f0088fe3          	beqz	a7,ffffffffc0204120 <do_fork+0x164>
+ffffffffc0204206:	00c32023          	sw	a2,0(t1)
+ffffffffc020420a:	bf19                	j	ffffffffc0204120 <do_fork+0x164>
     proc->tf->gpr.sp = (esp == 0) ? (uintptr_t)proc->tf : esp;
-ffffffffc020423c:	89b6                	mv	s3,a3
-ffffffffc020423e:	0136b823          	sd	s3,16(a3)
+ffffffffc020420c:	89b6                	mv	s3,a3
+ffffffffc020420e:	0136b823          	sd	s3,16(a3)
     proc->context.ra = (uintptr_t)forkret;
-ffffffffc0204242:	00000797          	auipc	a5,0x0
-ffffffffc0204246:	d2678793          	addi	a5,a5,-730 # ffffffffc0203f68 <forkret>
-ffffffffc020424a:	f89c                	sd	a5,48(s1)
+ffffffffc0204212:	00000797          	auipc	a5,0x0
+ffffffffc0204216:	d2678793          	addi	a5,a5,-730 # ffffffffc0203f38 <forkret>
+ffffffffc020421a:	f89c                	sd	a5,48(s1)
     proc->context.sp = (uintptr_t)proc->tf;
-ffffffffc020424c:	fc94                	sd	a3,56(s1)
+ffffffffc020421c:	fc94                	sd	a3,56(s1)
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020424e:	100027f3          	csrr	a5,sstatus
-ffffffffc0204252:	8b89                	andi	a5,a5,2
+ffffffffc020421e:	100027f3          	csrr	a5,sstatus
+ffffffffc0204222:	8b89                	andi	a5,a5,2
     return 0;
-ffffffffc0204254:	4981                	li	s3,0
+ffffffffc0204224:	4981                	li	s3,0
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204256:	ec0784e3          	beqz	a5,ffffffffc020411e <do_fork+0x132>
+ffffffffc0204226:	ec0784e3          	beqz	a5,ffffffffc02040ee <do_fork+0x132>
         intr_disable();
-ffffffffc020425a:	f1afc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc020422a:	f4afc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         return 1;
-ffffffffc020425e:	4985                	li	s3,1
-ffffffffc0204260:	bd7d                	j	ffffffffc020411e <do_fork+0x132>
+ffffffffc020422e:	4985                	li	s3,1
+ffffffffc0204230:	bd7d                	j	ffffffffc02040ee <do_fork+0x132>
         intr_enable();
-ffffffffc0204262:	f0cfc0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc0204266:	b789                	j	ffffffffc02041a8 <do_fork+0x1bc>
-ffffffffc0204268:	e43e                	sd	a5,8(sp)
+ffffffffc0204232:	f3cfc0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc0204236:	b7a1                	j	ffffffffc020417e <do_fork+0x1c2>
+ffffffffc0204238:	e43e                	sd	a5,8(sp)
     if ((mm = mm_create()) == NULL)
-ffffffffc020426a:	d82ff0ef          	jal	ra,ffffffffc02037ec <mm_create>
-ffffffffc020426e:	8caa                	mv	s9,a0
-ffffffffc0204270:	c179                	beqz	a0,ffffffffc0204336 <do_fork+0x34a>
+ffffffffc020423a:	d82ff0ef          	jal	ra,ffffffffc02037bc <mm_create>
+ffffffffc020423e:	8caa                	mv	s9,a0
+ffffffffc0204240:	c945                	beqz	a0,ffffffffc02042f0 <do_fork+0x334>
     if ((page = alloc_page()) == NULL)
-ffffffffc0204272:	4505                	li	a0,1
-ffffffffc0204274:	acbfd0ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
-ffffffffc0204278:	cd45                	beqz	a0,ffffffffc0204330 <do_fork+0x344>
+ffffffffc0204242:	4505                	li	a0,1
+ffffffffc0204244:	afbfd0ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
+ffffffffc0204248:	c14d                	beqz	a0,ffffffffc02042ea <do_fork+0x32e>
     return page - pages + nbase;
-ffffffffc020427a:	000ab683          	ld	a3,0(s5)
-ffffffffc020427e:	67a2                	ld	a5,8(sp)
+ffffffffc020424a:	000ab683          	ld	a3,0(s5)
+ffffffffc020424e:	67a2                	ld	a5,8(sp)
     return KADDR(page2pa(page));
-ffffffffc0204280:	000bb703          	ld	a4,0(s7)
+ffffffffc0204250:	000bb703          	ld	a4,0(s7)
     return page - pages + nbase;
-ffffffffc0204284:	40d506b3          	sub	a3,a0,a3
-ffffffffc0204288:	8699                	srai	a3,a3,0x6
-ffffffffc020428a:	96be                	add	a3,a3,a5
+ffffffffc0204254:	40d506b3          	sub	a3,a0,a3
+ffffffffc0204258:	8699                	srai	a3,a3,0x6
+ffffffffc020425a:	96be                	add	a3,a3,a5
     return KADDR(page2pa(page));
-ffffffffc020428c:	01a6fd33          	and	s10,a3,s10
+ffffffffc020425c:	01a6fd33          	and	s10,a3,s10
     return page2ppn(page) << PGSHIFT;
-ffffffffc0204290:	06b2                	slli	a3,a3,0xc
+ffffffffc0204260:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
-ffffffffc0204292:	12ed7d63          	bgeu	s10,a4,ffffffffc02043cc <do_fork+0x3e0>
-ffffffffc0204296:	000c3a03          	ld	s4,0(s8)
+ffffffffc0204262:	12ed7663          	bgeu	s10,a4,ffffffffc020438e <do_fork+0x3d2>
+ffffffffc0204266:	000c3a03          	ld	s4,0(s8)
     memcpy(pgdir, boot_pgdir_va, PGSIZE);
-ffffffffc020429a:	6605                	lui	a2,0x1
-ffffffffc020429c:	000a6597          	auipc	a1,0xa6
-ffffffffc02042a0:	57c5b583          	ld	a1,1404(a1) # ffffffffc02aa818 <boot_pgdir_va>
-ffffffffc02042a4:	9a36                	add	s4,s4,a3
-ffffffffc02042a6:	8552                	mv	a0,s4
-ffffffffc02042a8:	398010ef          	jal	ra,ffffffffc0205640 <memcpy>
+ffffffffc020426a:	6605                	lui	a2,0x1
+ffffffffc020426c:	000a6597          	auipc	a1,0xa6
+ffffffffc0204270:	5445b583          	ld	a1,1348(a1) # ffffffffc02aa7b0 <boot_pgdir_va>
+ffffffffc0204274:	9a36                	add	s4,s4,a3
+ffffffffc0204276:	8552                	mv	a0,s4
+ffffffffc0204278:	4b4010ef          	jal	ra,ffffffffc020572c <memcpy>
 static inline void
 lock_mm(struct mm_struct *mm)
 {
     if (mm != NULL)
     {
         lock(&(mm->mm_lock));
-ffffffffc02042ac:	038d8d13          	addi	s10,s11,56
+ffffffffc020427c:	038d8d13          	addi	s10,s11,56
     mm->pgdir = pgdir;
-ffffffffc02042b0:	014cbc23          	sd	s4,24(s9) # fffffffffff80018 <end+0x3fcd57b4>
+ffffffffc0204280:	014cbc23          	sd	s4,24(s9) # fffffffffff80018 <end+0x3fcd581c>
  * test_and_set_bit - Atomically set a bit and return its old value
  * @nr:     the bit to set
  * @addr:   the address to count from
  * */
 static inline bool test_and_set_bit(int nr, volatile void *addr) {
     return __test_and_op_bit(or, __NOP, nr, ((volatile unsigned long *)addr));
-ffffffffc02042b4:	4785                	li	a5,1
-ffffffffc02042b6:	40fd37af          	amoor.d	a5,a5,(s10)
+ffffffffc0204284:	4785                	li	a5,1
+ffffffffc0204286:	40fd37af          	amoor.d	a5,a5,(s10)
 }
 
 static inline void
 lock(lock_t *lock)
 {
     while (!try_lock(lock))
-ffffffffc02042ba:	8b85                	andi	a5,a5,1
-ffffffffc02042bc:	4a05                	li	s4,1
-ffffffffc02042be:	c799                	beqz	a5,ffffffffc02042cc <do_fork+0x2e0>
+ffffffffc020428a:	8b85                	andi	a5,a5,1
+ffffffffc020428c:	4a05                	li	s4,1
+ffffffffc020428e:	c799                	beqz	a5,ffffffffc020429c <do_fork+0x2e0>
     {
         schedule();
-ffffffffc02042c0:	58f000ef          	jal	ra,ffffffffc020504e <schedule>
-ffffffffc02042c4:	414d37af          	amoor.d	a5,s4,(s10)
+ffffffffc0204290:	6ab000ef          	jal	ra,ffffffffc020513a <schedule>
+ffffffffc0204294:	414d37af          	amoor.d	a5,s4,(s10)
     while (!try_lock(lock))
-ffffffffc02042c8:	8b85                	andi	a5,a5,1
-ffffffffc02042ca:	fbfd                	bnez	a5,ffffffffc02042c0 <do_fork+0x2d4>
-        int ret = dup_mmap(mm, oldmm);
-ffffffffc02042cc:	85ee                	mv	a1,s11
-ffffffffc02042ce:	8566                	mv	a0,s9
-ffffffffc02042d0:	f5eff0ef          	jal	ra,ffffffffc0203a2e <dup_mmap>
-        if (ret != 0)
-ffffffffc02042d4:	e129                	bnez	a0,ffffffffc0204316 <do_fork+0x32a>
+ffffffffc0204298:	8b85                	andi	a5,a5,1
+ffffffffc020429a:	fbfd                	bnez	a5,ffffffffc0204290 <do_fork+0x2d4>
+    int ret = dup_mmap(mm, oldmm);
+ffffffffc020429c:	85ee                	mv	a1,s11
+ffffffffc020429e:	8566                	mv	a0,s9
+ffffffffc02042a0:	f5eff0ef          	jal	ra,ffffffffc02039fe <dup_mmap>
  * test_and_clear_bit - Atomically clear a bit and return its old value
  * @nr:     the bit to clear
  * @addr:   the address to count from
  * */
 static inline bool test_and_clear_bit(int nr, volatile void *addr) {
     return __test_and_op_bit(and, __NOT, nr, ((volatile unsigned long *)addr));
-ffffffffc02042d6:	57f9                	li	a5,-2
-ffffffffc02042d8:	038d8713          	addi	a4,s11,56
-ffffffffc02042dc:	60f737af          	amoand.d	a5,a5,(a4)
-ffffffffc02042e0:	8b85                	andi	a5,a5,1
+ffffffffc02042a4:	57f9                	li	a5,-2
+ffffffffc02042a6:	038d8713          	addi	a4,s11,56
+ffffffffc02042aa:	60f737af          	amoand.d	a5,a5,(a4)
+ffffffffc02042ae:	8b85                	andi	a5,a5,1
 }
 
 static inline void
 unlock(lock_t *lock)
 {
     if (!test_and_clear_bit(0, lock))
-ffffffffc02042e2:	cbe9                	beqz	a5,ffffffffc02043b4 <do_fork+0x3c8>
+ffffffffc02042b0:	10078863          	beqz	a5,ffffffffc02043c0 <do_fork+0x404>
+    if (ret != 0)
+ffffffffc02042b4:	e50d                	bnez	a0,ffffffffc02042de <do_fork+0x322>
     mm->mm_count = val;
-ffffffffc02042e4:	4705                	li	a4,1
+ffffffffc02042b6:	4705                	li	a4,1
     proc->pgdir = PADDR(mm->pgdir);
-ffffffffc02042e6:	018cb783          	ld	a5,24(s9)
-ffffffffc02042ea:	02eca823          	sw	a4,48(s9)
+ffffffffc02042b8:	018cb783          	ld	a5,24(s9)
+ffffffffc02042bc:	02eca823          	sw	a4,48(s9)
     proc->mm = mm;
-ffffffffc02042ee:	0394b423          	sd	s9,40(s1)
+ffffffffc02042c0:	0394b423          	sd	s9,40(s1)
     proc->pgdir = PADDR(mm->pgdir);
-ffffffffc02042f2:	c0200737          	lui	a4,0xc0200
-ffffffffc02042f6:	0ae7e263          	bltu	a5,a4,ffffffffc020439a <do_fork+0x3ae>
-ffffffffc02042fa:	000c3703          	ld	a4,0(s8)
+ffffffffc02042c4:	c0200737          	lui	a4,0xc0200
+ffffffffc02042c8:	0ce7ef63          	bltu	a5,a4,ffffffffc02043a6 <do_fork+0x3ea>
+ffffffffc02042cc:	000c3703          	ld	a4,0(s8)
     proc->tf = (struct trapframe *)(proc->kstack + KSTACKSIZE - sizeof(struct trapframe));
-ffffffffc02042fe:	6894                	ld	a3,16(s1)
-ffffffffc0204300:	b3d1                	j	ffffffffc02040c4 <do_fork+0xd8>
+ffffffffc02042d0:	6894                	ld	a3,16(s1)
+ffffffffc02042d2:	b3c9                	j	ffffffffc0204094 <do_fork+0xd8>
                     if (last_pid >= MAX_PID)
-ffffffffc0204302:	01d6c363          	blt	a3,t4,ffffffffc0204308 <do_fork+0x31c>
+ffffffffc02042d4:	01d6c363          	blt	a3,t4,ffffffffc02042da <do_fork+0x31e>
                         last_pid = 1;
-ffffffffc0204306:	4685                	li	a3,1
+ffffffffc02042d8:	4685                	li	a3,1
                     goto repeat;
-ffffffffc0204308:	4585                	li	a1,1
-ffffffffc020430a:	b5f5                	j	ffffffffc02041f6 <do_fork+0x20a>
-ffffffffc020430c:	c5a5                	beqz	a1,ffffffffc0204374 <do_fork+0x388>
-ffffffffc020430e:	00d82023          	sw	a3,0(a6)
-    return last_pid;
-ffffffffc0204312:	8536                	mv	a0,a3
-ffffffffc0204314:	bd35                	j	ffffffffc0204150 <do_fork+0x164>
-ffffffffc0204316:	57f9                	li	a5,-2
-ffffffffc0204318:	038d8713          	addi	a4,s11,56
-ffffffffc020431c:	60f737af          	amoand.d	a5,a5,(a4)
-ffffffffc0204320:	8b85                	andi	a5,a5,1
-ffffffffc0204322:	cbc9                	beqz	a5,ffffffffc02043b4 <do_fork+0x3c8>
+ffffffffc02042da:	4585                	li	a1,1
+ffffffffc02042dc:	b5ed                	j	ffffffffc02041c6 <do_fork+0x20a>
     exit_mmap(mm);
-ffffffffc0204324:	8566                	mv	a0,s9
-ffffffffc0204326:	fa2ff0ef          	jal	ra,ffffffffc0203ac8 <exit_mmap>
+ffffffffc02042de:	8566                	mv	a0,s9
+ffffffffc02042e0:	fb8ff0ef          	jal	ra,ffffffffc0203a98 <exit_mmap>
     put_pgdir(mm);
-ffffffffc020432a:	8566                	mv	a0,s9
-ffffffffc020432c:	c4bff0ef          	jal	ra,ffffffffc0203f76 <put_pgdir>
+ffffffffc02042e4:	8566                	mv	a0,s9
+ffffffffc02042e6:	c61ff0ef          	jal	ra,ffffffffc0203f46 <put_pgdir>
     mm_destroy(mm);
-ffffffffc0204330:	8566                	mv	a0,s9
-ffffffffc0204332:	dfaff0ef          	jal	ra,ffffffffc020392c <mm_destroy>
+ffffffffc02042ea:	8566                	mv	a0,s9
+ffffffffc02042ec:	e10ff0ef          	jal	ra,ffffffffc02038fc <mm_destroy>
     free_pages(kva2page((void *)(proc->kstack)), KSTACKPAGE);
-ffffffffc0204336:	6894                	ld	a3,16(s1)
+ffffffffc02042f0:	6894                	ld	a3,16(s1)
     return pa2page(PADDR(kva));
-ffffffffc0204338:	c02007b7          	lui	a5,0xc0200
-ffffffffc020433c:	0cf6ed63          	bltu	a3,a5,ffffffffc0204416 <do_fork+0x42a>
-ffffffffc0204340:	000c3783          	ld	a5,0(s8)
+ffffffffc02042f2:	c02007b7          	lui	a5,0xc0200
+ffffffffc02042f6:	06f6e063          	bltu	a3,a5,ffffffffc0204356 <do_fork+0x39a>
+ffffffffc02042fa:	000c3783          	ld	a5,0(s8)
     if (PPN(pa) >= npage)
-ffffffffc0204344:	000bb703          	ld	a4,0(s7)
+ffffffffc02042fe:	000bb703          	ld	a4,0(s7)
     return pa2page(PADDR(kva));
-ffffffffc0204348:	40f687b3          	sub	a5,a3,a5
+ffffffffc0204302:	40f687b3          	sub	a5,a3,a5
     if (PPN(pa) >= npage)
-ffffffffc020434c:	83b1                	srli	a5,a5,0xc
-ffffffffc020434e:	0ae7f863          	bgeu	a5,a4,ffffffffc02043fe <do_fork+0x412>
+ffffffffc0204306:	83b1                	srli	a5,a5,0xc
+ffffffffc0204308:	02e7fb63          	bgeu	a5,a4,ffffffffc020433e <do_fork+0x382>
     return &pages[PPN(pa) - nbase];
-ffffffffc0204352:	000b3703          	ld	a4,0(s6)
-ffffffffc0204356:	000ab503          	ld	a0,0(s5)
-ffffffffc020435a:	4589                	li	a1,2
-ffffffffc020435c:	8f99                	sub	a5,a5,a4
-ffffffffc020435e:	079a                	slli	a5,a5,0x6
-ffffffffc0204360:	953e                	add	a0,a0,a5
-ffffffffc0204362:	a1bfd0ef          	jal	ra,ffffffffc0201d7c <free_pages>
+ffffffffc020430c:	000b3703          	ld	a4,0(s6)
+ffffffffc0204310:	000ab503          	ld	a0,0(s5)
+ffffffffc0204314:	4589                	li	a1,2
+ffffffffc0204316:	8f99                	sub	a5,a5,a4
+ffffffffc0204318:	079a                	slli	a5,a5,0x6
+ffffffffc020431a:	953e                	add	a0,a0,a5
+ffffffffc020431c:	a61fd0ef          	jal	ra,ffffffffc0201d7c <free_pages>
     kfree(proc);
-ffffffffc0204366:	8526                	mv	a0,s1
-ffffffffc0204368:	8a9fd0ef          	jal	ra,ffffffffc0201c10 <kfree>
+ffffffffc0204320:	8526                	mv	a0,s1
+ffffffffc0204322:	8effd0ef          	jal	ra,ffffffffc0201c10 <kfree>
     ret = -E_NO_MEM;
-ffffffffc020436c:	5571                	li	a0,-4
+ffffffffc0204326:	5571                	li	a0,-4
     return ret;
-ffffffffc020436e:	b589                	j	ffffffffc02041b0 <do_fork+0x1c4>
-    int ret = -E_NO_FREE_PROC;
-ffffffffc0204370:	556d                	li	a0,-5
-ffffffffc0204372:	bd3d                	j	ffffffffc02041b0 <do_fork+0x1c4>
+ffffffffc0204328:	bda1                	j	ffffffffc0204180 <do_fork+0x1c4>
+ffffffffc020432a:	c599                	beqz	a1,ffffffffc0204338 <do_fork+0x37c>
+ffffffffc020432c:	00d82023          	sw	a3,0(a6)
     return last_pid;
-ffffffffc0204374:	00082503          	lw	a0,0(a6)
-ffffffffc0204378:	bbe1                	j	ffffffffc0204150 <do_fork+0x164>
+ffffffffc0204330:	8536                	mv	a0,a3
+ffffffffc0204332:	b3fd                	j	ffffffffc0204120 <do_fork+0x164>
+    int ret = -E_NO_FREE_PROC;
+ffffffffc0204334:	556d                	li	a0,-5
+ffffffffc0204336:	b5a9                	j	ffffffffc0204180 <do_fork+0x1c4>
+    return last_pid;
+ffffffffc0204338:	00082503          	lw	a0,0(a6)
+ffffffffc020433c:	b3d5                	j	ffffffffc0204120 <do_fork+0x164>
+        panic("pa2page called with invalid pa");
+ffffffffc020433e:	00002617          	auipc	a2,0x2
+ffffffffc0204342:	27260613          	addi	a2,a2,626 # ffffffffc02065b0 <default_pmm_manager+0x108>
+ffffffffc0204346:	06900593          	li	a1,105
+ffffffffc020434a:	00002517          	auipc	a0,0x2
+ffffffffc020434e:	1be50513          	addi	a0,a0,446 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0204352:	8fcfc0ef          	jal	ra,ffffffffc020044e <__panic>
+    return pa2page(PADDR(kva));
+ffffffffc0204356:	00002617          	auipc	a2,0x2
+ffffffffc020435a:	23260613          	addi	a2,a2,562 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc020435e:	07700593          	li	a1,119
+ffffffffc0204362:	00002517          	auipc	a0,0x2
+ffffffffc0204366:	1a650513          	addi	a0,a0,422 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc020436a:	8e4fc0ef          	jal	ra,ffffffffc020044e <__panic>
     assert(current->wait_state == 0);
-ffffffffc020437a:	00003697          	auipc	a3,0x3
-ffffffffc020437e:	ad668693          	addi	a3,a3,-1322 # ffffffffc0206e50 <default_pmm_manager+0xa98>
-ffffffffc0204382:	00002617          	auipc	a2,0x2
-ffffffffc0204386:	c8660613          	addi	a2,a2,-890 # ffffffffc0206008 <commands+0x748>
-ffffffffc020438a:	1cd00593          	li	a1,461
-ffffffffc020438e:	00003517          	auipc	a0,0x3
-ffffffffc0204392:	ae250513          	addi	a0,a0,-1310 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc0204396:	8b8fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020436e:	00003697          	auipc	a3,0x3
+ffffffffc0204372:	bd268693          	addi	a3,a3,-1070 # ffffffffc0206f40 <default_pmm_manager+0xa98>
+ffffffffc0204376:	00002617          	auipc	a2,0x2
+ffffffffc020437a:	d8260613          	addi	a2,a2,-638 # ffffffffc02060f8 <commands+0x748>
+ffffffffc020437e:	1ca00593          	li	a1,458
+ffffffffc0204382:	00003517          	auipc	a0,0x3
+ffffffffc0204386:	bde50513          	addi	a0,a0,-1058 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc020438a:	8c4fc0ef          	jal	ra,ffffffffc020044e <__panic>
+    return KADDR(page2pa(page));
+ffffffffc020438e:	00002617          	auipc	a2,0x2
+ffffffffc0204392:	15260613          	addi	a2,a2,338 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0204396:	07100593          	li	a1,113
+ffffffffc020439a:	00002517          	auipc	a0,0x2
+ffffffffc020439e:	16e50513          	addi	a0,a0,366 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc02043a2:	8acfc0ef          	jal	ra,ffffffffc020044e <__panic>
     proc->pgdir = PADDR(mm->pgdir);
-ffffffffc020439a:	86be                	mv	a3,a5
-ffffffffc020439c:	00002617          	auipc	a2,0x2
-ffffffffc02043a0:	0fc60613          	addi	a2,a2,252 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc02043a4:	19c00593          	li	a1,412
-ffffffffc02043a8:	00003517          	auipc	a0,0x3
-ffffffffc02043ac:	ac850513          	addi	a0,a0,-1336 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc02043b0:	89efc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02043a6:	86be                	mv	a3,a5
+ffffffffc02043a8:	00002617          	auipc	a2,0x2
+ffffffffc02043ac:	1e060613          	addi	a2,a2,480 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc02043b0:	19900593          	li	a1,409
+ffffffffc02043b4:	00003517          	auipc	a0,0x3
+ffffffffc02043b8:	bac50513          	addi	a0,a0,-1108 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02043bc:	892fc0ef          	jal	ra,ffffffffc020044e <__panic>
     {
         panic("Unlock failed.\n");
-ffffffffc02043b4:	00003617          	auipc	a2,0x3
-ffffffffc02043b8:	ad460613          	addi	a2,a2,-1324 # ffffffffc0206e88 <default_pmm_manager+0xad0>
-ffffffffc02043bc:	03f00593          	li	a1,63
-ffffffffc02043c0:	00003517          	auipc	a0,0x3
-ffffffffc02043c4:	ad850513          	addi	a0,a0,-1320 # ffffffffc0206e98 <default_pmm_manager+0xae0>
-ffffffffc02043c8:	886fc0ef          	jal	ra,ffffffffc020044e <__panic>
-    return KADDR(page2pa(page));
-ffffffffc02043cc:	00002617          	auipc	a2,0x2
-ffffffffc02043d0:	02460613          	addi	a2,a2,36 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc02043d4:	07100593          	li	a1,113
-ffffffffc02043d8:	00002517          	auipc	a0,0x2
-ffffffffc02043dc:	04050513          	addi	a0,a0,64 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc02043e0:	86efc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02043c0:	00003617          	auipc	a2,0x3
+ffffffffc02043c4:	bb860613          	addi	a2,a2,-1096 # ffffffffc0206f78 <default_pmm_manager+0xad0>
+ffffffffc02043c8:	03f00593          	li	a1,63
+ffffffffc02043cc:	00003517          	auipc	a0,0x3
+ffffffffc02043d0:	bbc50513          	addi	a0,a0,-1092 # ffffffffc0206f88 <default_pmm_manager+0xae0>
+ffffffffc02043d4:	87afc0ef          	jal	ra,ffffffffc020044e <__panic>
         proc->pgdir = PADDR(mm->pgdir);
-ffffffffc02043e4:	86be                	mv	a3,a5
-ffffffffc02043e6:	00002617          	auipc	a2,0x2
-ffffffffc02043ea:	0b260613          	addi	a2,a2,178 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc02043ee:	18000593          	li	a1,384
-ffffffffc02043f2:	00003517          	auipc	a0,0x3
-ffffffffc02043f6:	a7e50513          	addi	a0,a0,-1410 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc02043fa:	854fc0ef          	jal	ra,ffffffffc020044e <__panic>
-        panic("pa2page called with invalid pa");
-ffffffffc02043fe:	00002617          	auipc	a2,0x2
-ffffffffc0204402:	0c260613          	addi	a2,a2,194 # ffffffffc02064c0 <default_pmm_manager+0x108>
-ffffffffc0204406:	06900593          	li	a1,105
-ffffffffc020440a:	00002517          	auipc	a0,0x2
-ffffffffc020440e:	00e50513          	addi	a0,a0,14 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc0204412:	83cfc0ef          	jal	ra,ffffffffc020044e <__panic>
-    return pa2page(PADDR(kva));
-ffffffffc0204416:	00002617          	auipc	a2,0x2
-ffffffffc020441a:	08260613          	addi	a2,a2,130 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc020441e:	07700593          	li	a1,119
-ffffffffc0204422:	00002517          	auipc	a0,0x2
-ffffffffc0204426:	ff650513          	addi	a0,a0,-10 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc020442a:	824fc0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02043d8:	86be                	mv	a3,a5
+ffffffffc02043da:	00002617          	auipc	a2,0x2
+ffffffffc02043de:	1ae60613          	addi	a2,a2,430 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc02043e2:	18000593          	li	a1,384
+ffffffffc02043e6:	00003517          	auipc	a0,0x3
+ffffffffc02043ea:	b7a50513          	addi	a0,a0,-1158 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02043ee:	860fc0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc020442e <kernel_thread>:
+ffffffffc02043f2 <kernel_thread>:
 {
-ffffffffc020442e:	7129                	addi	sp,sp,-320
-ffffffffc0204430:	fa22                	sd	s0,304(sp)
-ffffffffc0204432:	f626                	sd	s1,296(sp)
-ffffffffc0204434:	f24a                	sd	s2,288(sp)
-ffffffffc0204436:	84ae                	mv	s1,a1
-ffffffffc0204438:	892a                	mv	s2,a0
-ffffffffc020443a:	8432                	mv	s0,a2
+ffffffffc02043f2:	7129                	addi	sp,sp,-320
+ffffffffc02043f4:	fa22                	sd	s0,304(sp)
+ffffffffc02043f6:	f626                	sd	s1,296(sp)
+ffffffffc02043f8:	f24a                	sd	s2,288(sp)
+ffffffffc02043fa:	84ae                	mv	s1,a1
+ffffffffc02043fc:	892a                	mv	s2,a0
+ffffffffc02043fe:	8432                	mv	s0,a2
     memset(&tf, 0, sizeof(struct trapframe));
-ffffffffc020443c:	4581                	li	a1,0
-ffffffffc020443e:	12000613          	li	a2,288
-ffffffffc0204442:	850a                	mv	a0,sp
+ffffffffc0204400:	4581                	li	a1,0
+ffffffffc0204402:	12000613          	li	a2,288
+ffffffffc0204406:	850a                	mv	a0,sp
 {
-ffffffffc0204444:	fe06                	sd	ra,312(sp)
+ffffffffc0204408:	fe06                	sd	ra,312(sp)
     memset(&tf, 0, sizeof(struct trapframe));
-ffffffffc0204446:	1e8010ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc020440a:	310010ef          	jal	ra,ffffffffc020571a <memset>
     tf.gpr.s0 = (uintptr_t)fn;
-ffffffffc020444a:	e0ca                	sd	s2,64(sp)
+ffffffffc020440e:	e0ca                	sd	s2,64(sp)
     tf.gpr.s1 = (uintptr_t)arg;
-ffffffffc020444c:	e4a6                	sd	s1,72(sp)
+ffffffffc0204410:	e4a6                	sd	s1,72(sp)
     tf.status = (read_csr(sstatus) | SSTATUS_SPP | SSTATUS_SPIE) & ~SSTATUS_SIE;
-ffffffffc020444e:	100027f3          	csrr	a5,sstatus
-ffffffffc0204452:	edd7f793          	andi	a5,a5,-291
-ffffffffc0204456:	1207e793          	ori	a5,a5,288
-ffffffffc020445a:	e23e                	sd	a5,256(sp)
+ffffffffc0204412:	100027f3          	csrr	a5,sstatus
+ffffffffc0204416:	edd7f793          	andi	a5,a5,-291
+ffffffffc020441a:	1207e793          	ori	a5,a5,288
+ffffffffc020441e:	e23e                	sd	a5,256(sp)
     return do_fork(clone_flags | CLONE_VM, 0, &tf);
-ffffffffc020445c:	860a                	mv	a2,sp
-ffffffffc020445e:	10046513          	ori	a0,s0,256
+ffffffffc0204420:	860a                	mv	a2,sp
+ffffffffc0204422:	10046513          	ori	a0,s0,256
     tf.epc = (uintptr_t)kernel_thread_entry;
-ffffffffc0204462:	00000797          	auipc	a5,0x0
-ffffffffc0204466:	a9478793          	addi	a5,a5,-1388 # ffffffffc0203ef6 <kernel_thread_entry>
+ffffffffc0204426:	00000797          	auipc	a5,0x0
+ffffffffc020442a:	aa078793          	addi	a5,a5,-1376 # ffffffffc0203ec6 <kernel_thread_entry>
     return do_fork(clone_flags | CLONE_VM, 0, &tf);
-ffffffffc020446a:	4581                	li	a1,0
+ffffffffc020442e:	4581                	li	a1,0
     tf.epc = (uintptr_t)kernel_thread_entry;
-ffffffffc020446c:	e63e                	sd	a5,264(sp)
+ffffffffc0204430:	e63e                	sd	a5,264(sp)
     return do_fork(clone_flags | CLONE_VM, 0, &tf);
-ffffffffc020446e:	b7fff0ef          	jal	ra,ffffffffc0203fec <do_fork>
+ffffffffc0204432:	b8bff0ef          	jal	ra,ffffffffc0203fbc <do_fork>
 }
-ffffffffc0204472:	70f2                	ld	ra,312(sp)
-ffffffffc0204474:	7452                	ld	s0,304(sp)
-ffffffffc0204476:	74b2                	ld	s1,296(sp)
-ffffffffc0204478:	7912                	ld	s2,288(sp)
-ffffffffc020447a:	6131                	addi	sp,sp,320
-ffffffffc020447c:	8082                	ret
+ffffffffc0204436:	70f2                	ld	ra,312(sp)
+ffffffffc0204438:	7452                	ld	s0,304(sp)
+ffffffffc020443a:	74b2                	ld	s1,296(sp)
+ffffffffc020443c:	7912                	ld	s2,288(sp)
+ffffffffc020443e:	6131                	addi	sp,sp,320
+ffffffffc0204440:	8082                	ret
 
-ffffffffc020447e <proc_init>:
+ffffffffc0204442 <proc_init>:
 {
-ffffffffc020447e:	1101                	addi	sp,sp,-32
-ffffffffc0204480:	e426                	sd	s1,8(sp)
+ffffffffc0204442:	1101                	addi	sp,sp,-32
+ffffffffc0204444:	e426                	sd	s1,8(sp)
     elm->prev = elm->next = elm;
-ffffffffc0204482:	000a6797          	auipc	a5,0xa6
-ffffffffc0204486:	34e78793          	addi	a5,a5,846 # ffffffffc02aa7d0 <proc_list>
-ffffffffc020448a:	ec06                	sd	ra,24(sp)
-ffffffffc020448c:	e822                	sd	s0,16(sp)
-ffffffffc020448e:	e04a                	sd	s2,0(sp)
-ffffffffc0204490:	000a2497          	auipc	s1,0xa2
-ffffffffc0204494:	34048493          	addi	s1,s1,832 # ffffffffc02a67d0 <hash_list>
-ffffffffc0204498:	e79c                	sd	a5,8(a5)
-ffffffffc020449a:	e39c                	sd	a5,0(a5)
+ffffffffc0204446:	000a6797          	auipc	a5,0xa6
+ffffffffc020444a:	32278793          	addi	a5,a5,802 # ffffffffc02aa768 <proc_list>
+ffffffffc020444e:	ec06                	sd	ra,24(sp)
+ffffffffc0204450:	e822                	sd	s0,16(sp)
+ffffffffc0204452:	e04a                	sd	s2,0(sp)
+ffffffffc0204454:	000a2497          	auipc	s1,0xa2
+ffffffffc0204458:	31448493          	addi	s1,s1,788 # ffffffffc02a6768 <hash_list>
+ffffffffc020445c:	e79c                	sd	a5,8(a5)
+ffffffffc020445e:	e39c                	sd	a5,0(a5)
     for (i = 0; i < HASH_LIST_SIZE; i++)
-ffffffffc020449c:	000a6717          	auipc	a4,0xa6
-ffffffffc02044a0:	33470713          	addi	a4,a4,820 # ffffffffc02aa7d0 <proc_list>
-ffffffffc02044a4:	87a6                	mv	a5,s1
-ffffffffc02044a6:	e79c                	sd	a5,8(a5)
-ffffffffc02044a8:	e39c                	sd	a5,0(a5)
-ffffffffc02044aa:	07c1                	addi	a5,a5,16
-ffffffffc02044ac:	fef71de3          	bne	a4,a5,ffffffffc02044a6 <proc_init+0x28>
+ffffffffc0204460:	000a6717          	auipc	a4,0xa6
+ffffffffc0204464:	30870713          	addi	a4,a4,776 # ffffffffc02aa768 <proc_list>
+ffffffffc0204468:	87a6                	mv	a5,s1
+ffffffffc020446a:	e79c                	sd	a5,8(a5)
+ffffffffc020446c:	e39c                	sd	a5,0(a5)
+ffffffffc020446e:	07c1                	addi	a5,a5,16
+ffffffffc0204470:	fef71de3          	bne	a4,a5,ffffffffc020446a <proc_init+0x28>
     if ((idleproc = alloc_proc()) == NULL)
-ffffffffc02044b0:	a4fff0ef          	jal	ra,ffffffffc0203efe <alloc_proc>
-ffffffffc02044b4:	000a6417          	auipc	s0,0xa6
-ffffffffc02044b8:	39c40413          	addi	s0,s0,924 # ffffffffc02aa850 <idleproc>
-ffffffffc02044bc:	e008                	sd	a0,0(s0)
-ffffffffc02044be:	10050863          	beqz	a0,ffffffffc02045ce <proc_init+0x150>
+ffffffffc0204474:	a5bff0ef          	jal	ra,ffffffffc0203ece <alloc_proc>
+ffffffffc0204478:	000a6417          	auipc	s0,0xa6
+ffffffffc020447c:	37040413          	addi	s0,s0,880 # ffffffffc02aa7e8 <idleproc>
+ffffffffc0204480:	e008                	sd	a0,0(s0)
+ffffffffc0204482:	10050863          	beqz	a0,ffffffffc0204592 <proc_init+0x150>
     idleproc->state = PROC_RUNNABLE;
-ffffffffc02044c2:	4789                	li	a5,2
-ffffffffc02044c4:	e11c                	sd	a5,0(a0)
+ffffffffc0204486:	4789                	li	a5,2
+ffffffffc0204488:	e11c                	sd	a5,0(a0)
     idleproc->kstack = (uintptr_t)bootstack;
-ffffffffc02044c6:	00004797          	auipc	a5,0x4
-ffffffffc02044ca:	b3a78793          	addi	a5,a5,-1222 # ffffffffc0208000 <bootstack>
-ffffffffc02044ce:	e91c                	sd	a5,16(a0)
+ffffffffc020448a:	00004797          	auipc	a5,0x4
+ffffffffc020448e:	b7678793          	addi	a5,a5,-1162 # ffffffffc0208000 <bootstack>
+ffffffffc0204492:	e91c                	sd	a5,16(a0)
     memset(proc->name, 0, sizeof(proc->name));
-ffffffffc02044d0:	0b450913          	addi	s2,a0,180
+ffffffffc0204494:	0b450913          	addi	s2,a0,180
     idleproc->need_resched = 1;
-ffffffffc02044d4:	4785                	li	a5,1
-ffffffffc02044d6:	ed1c                	sd	a5,24(a0)
+ffffffffc0204498:	4785                	li	a5,1
+ffffffffc020449a:	ed1c                	sd	a5,24(a0)
     memset(proc->name, 0, sizeof(proc->name));
-ffffffffc02044d8:	4641                	li	a2,16
-ffffffffc02044da:	4581                	li	a1,0
-ffffffffc02044dc:	854a                	mv	a0,s2
-ffffffffc02044de:	150010ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc020449c:	4641                	li	a2,16
+ffffffffc020449e:	4581                	li	a1,0
+ffffffffc02044a0:	854a                	mv	a0,s2
+ffffffffc02044a2:	278010ef          	jal	ra,ffffffffc020571a <memset>
     return memcpy(proc->name, name, PROC_NAME_LEN);
-ffffffffc02044e2:	463d                	li	a2,15
-ffffffffc02044e4:	00003597          	auipc	a1,0x3
-ffffffffc02044e8:	9e458593          	addi	a1,a1,-1564 # ffffffffc0206ec8 <default_pmm_manager+0xb10>
-ffffffffc02044ec:	854a                	mv	a0,s2
-ffffffffc02044ee:	152010ef          	jal	ra,ffffffffc0205640 <memcpy>
+ffffffffc02044a6:	463d                	li	a2,15
+ffffffffc02044a8:	00003597          	auipc	a1,0x3
+ffffffffc02044ac:	b1058593          	addi	a1,a1,-1264 # ffffffffc0206fb8 <default_pmm_manager+0xb10>
+ffffffffc02044b0:	854a                	mv	a0,s2
+ffffffffc02044b2:	27a010ef          	jal	ra,ffffffffc020572c <memcpy>
     nr_process++;
-ffffffffc02044f2:	000a6717          	auipc	a4,0xa6
-ffffffffc02044f6:	36e70713          	addi	a4,a4,878 # ffffffffc02aa860 <nr_process>
-ffffffffc02044fa:	431c                	lw	a5,0(a4)
+ffffffffc02044b6:	000a6717          	auipc	a4,0xa6
+ffffffffc02044ba:	34270713          	addi	a4,a4,834 # ffffffffc02aa7f8 <nr_process>
+ffffffffc02044be:	431c                	lw	a5,0(a4)
     current = idleproc;
-ffffffffc02044fc:	6014                	ld	a3,0(s0)
+ffffffffc02044c0:	6014                	ld	a3,0(s0)
     int pid = kernel_thread(init_main, "Hello world!!", 0);
-ffffffffc02044fe:	4601                	li	a2,0
+ffffffffc02044c2:	4601                	li	a2,0
     nr_process++;
-ffffffffc0204500:	2785                	addiw	a5,a5,1
+ffffffffc02044c4:	2785                	addiw	a5,a5,1
     int pid = kernel_thread(init_main, "Hello world!!", 0);
-ffffffffc0204502:	00003597          	auipc	a1,0x3
-ffffffffc0204506:	9ce58593          	addi	a1,a1,-1586 # ffffffffc0206ed0 <default_pmm_manager+0xb18>
-ffffffffc020450a:	00000517          	auipc	a0,0x0
-ffffffffc020450e:	40650513          	addi	a0,a0,1030 # ffffffffc0204910 <init_main>
+ffffffffc02044c6:	00003597          	auipc	a1,0x3
+ffffffffc02044ca:	afa58593          	addi	a1,a1,-1286 # ffffffffc0206fc0 <default_pmm_manager+0xb18>
+ffffffffc02044ce:	00000517          	auipc	a0,0x0
+ffffffffc02044d2:	44650513          	addi	a0,a0,1094 # ffffffffc0204914 <init_main>
     current = idleproc;
-ffffffffc0204512:	000a6417          	auipc	s0,0xa6
-ffffffffc0204516:	32d43b23          	sd	a3,822(s0) # ffffffffc02aa848 <current>
+ffffffffc02044d6:	000a6417          	auipc	s0,0xa6
+ffffffffc02044da:	30d43523          	sd	a3,778(s0) # ffffffffc02aa7e0 <current>
     nr_process++;
-ffffffffc020451a:	c31c                	sw	a5,0(a4)
+ffffffffc02044de:	c31c                	sw	a5,0(a4)
     int pid = kernel_thread(init_main, "Hello world!!", 0);
-ffffffffc020451c:	f13ff0ef          	jal	ra,ffffffffc020442e <kernel_thread>
-ffffffffc0204520:	842a                	mv	s0,a0
+ffffffffc02044e0:	f13ff0ef          	jal	ra,ffffffffc02043f2 <kernel_thread>
+ffffffffc02044e4:	842a                	mv	s0,a0
     if (pid <= 0)
-ffffffffc0204522:	08a05a63          	blez	a0,ffffffffc02045b6 <proc_init+0x138>
+ffffffffc02044e6:	08a05a63          	blez	a0,ffffffffc020457a <proc_init+0x138>
     if (0 < pid && pid < MAX_PID)
-ffffffffc0204526:	6789                	lui	a5,0x2
-ffffffffc0204528:	fff5071b          	addiw	a4,a0,-1
-ffffffffc020452c:	17f9                	addi	a5,a5,-2
-ffffffffc020452e:	2501                	sext.w	a0,a0
-ffffffffc0204530:	02e7e363          	bltu	a5,a4,ffffffffc0204556 <proc_init+0xd8>
+ffffffffc02044ea:	6789                	lui	a5,0x2
+ffffffffc02044ec:	fff5071b          	addiw	a4,a0,-1
+ffffffffc02044f0:	17f9                	addi	a5,a5,-2
+ffffffffc02044f2:	2501                	sext.w	a0,a0
+ffffffffc02044f4:	02e7e363          	bltu	a5,a4,ffffffffc020451a <proc_init+0xd8>
         list_entry_t *list = hash_list + pid_hashfn(pid), *le = list;
-ffffffffc0204534:	45a9                	li	a1,10
-ffffffffc0204536:	453000ef          	jal	ra,ffffffffc0205188 <hash32>
-ffffffffc020453a:	02051793          	slli	a5,a0,0x20
-ffffffffc020453e:	01c7d693          	srli	a3,a5,0x1c
-ffffffffc0204542:	96a6                	add	a3,a3,s1
-ffffffffc0204544:	87b6                	mv	a5,a3
+ffffffffc02044f8:	45a9                	li	a1,10
+ffffffffc02044fa:	57b000ef          	jal	ra,ffffffffc0205274 <hash32>
+ffffffffc02044fe:	02051793          	slli	a5,a0,0x20
+ffffffffc0204502:	01c7d693          	srli	a3,a5,0x1c
+ffffffffc0204506:	96a6                	add	a3,a3,s1
+ffffffffc0204508:	87b6                	mv	a5,a3
         while ((le = list_next(le)) != list)
-ffffffffc0204546:	a029                	j	ffffffffc0204550 <proc_init+0xd2>
+ffffffffc020450a:	a029                	j	ffffffffc0204514 <proc_init+0xd2>
             if (proc->pid == pid)
-ffffffffc0204548:	f2c7a703          	lw	a4,-212(a5) # 1f2c <_binary_obj___user_faultread_out_size-0x7c94>
-ffffffffc020454c:	02870563          	beq	a4,s0,ffffffffc0204576 <proc_init+0xf8>
+ffffffffc020450c:	f2c7a703          	lw	a4,-212(a5) # 1f2c <_binary_obj___user_faultread_out_size-0x7c8c>
+ffffffffc0204510:	02870563          	beq	a4,s0,ffffffffc020453a <proc_init+0xf8>
     return listelm->next;
-ffffffffc0204550:	679c                	ld	a5,8(a5)
+ffffffffc0204514:	679c                	ld	a5,8(a5)
         while ((le = list_next(le)) != list)
-ffffffffc0204552:	fef69be3          	bne	a3,a5,ffffffffc0204548 <proc_init+0xca>
+ffffffffc0204516:	fef69be3          	bne	a3,a5,ffffffffc020450c <proc_init+0xca>
         panic("cannot find initproc.\n");
-ffffffffc0204556:	00003617          	auipc	a2,0x3
-ffffffffc020455a:	9aa60613          	addi	a2,a2,-1622 # ffffffffc0206f00 <default_pmm_manager+0xb48>
-ffffffffc020455e:	09b00593          	li	a1,155
-ffffffffc0204562:	00003517          	auipc	a0,0x3
-ffffffffc0204566:	90e50513          	addi	a0,a0,-1778 # ffffffffc0206e70 <default_pmm_manager+0xab8>
+ffffffffc020451a:	00003617          	auipc	a2,0x3
+ffffffffc020451e:	ad660613          	addi	a2,a2,-1322 # ffffffffc0206ff0 <default_pmm_manager+0xb48>
+ffffffffc0204522:	09b00593          	li	a1,155
+ffffffffc0204526:	00003517          	auipc	a0,0x3
+ffffffffc020452a:	a3a50513          	addi	a0,a0,-1478 # ffffffffc0206f60 <default_pmm_manager+0xab8>
     initproc = find_proc(pid);
-ffffffffc020456a:	000a6797          	auipc	a5,0xa6
-ffffffffc020456e:	2e07b723          	sd	zero,750(a5) # ffffffffc02aa858 <initproc>
+ffffffffc020452e:	000a6797          	auipc	a5,0xa6
+ffffffffc0204532:	2c07b123          	sd	zero,706(a5) # ffffffffc02aa7f0 <initproc>
         panic("cannot find initproc.\n");
-ffffffffc0204572:	eddfb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0204536:	f19fb0ef          	jal	ra,ffffffffc020044e <__panic>
     memset(proc->name, 0, sizeof(proc->name));
-ffffffffc0204576:	fdc78413          	addi	s0,a5,-36
-ffffffffc020457a:	4641                	li	a2,16
+ffffffffc020453a:	fdc78413          	addi	s0,a5,-36
+ffffffffc020453e:	4641                	li	a2,16
             struct proc_struct *proc = le2proc(le, hash_link);
-ffffffffc020457c:	f2878793          	addi	a5,a5,-216
+ffffffffc0204540:	f2878793          	addi	a5,a5,-216
     memset(proc->name, 0, sizeof(proc->name));
-ffffffffc0204580:	4581                	li	a1,0
-ffffffffc0204582:	8522                	mv	a0,s0
+ffffffffc0204544:	4581                	li	a1,0
+ffffffffc0204546:	8522                	mv	a0,s0
     initproc = find_proc(pid);
-ffffffffc0204584:	000a6717          	auipc	a4,0xa6
-ffffffffc0204588:	2cf73a23          	sd	a5,724(a4) # ffffffffc02aa858 <initproc>
+ffffffffc0204548:	000a6717          	auipc	a4,0xa6
+ffffffffc020454c:	2af73423          	sd	a5,680(a4) # ffffffffc02aa7f0 <initproc>
     memset(proc->name, 0, sizeof(proc->name));
-ffffffffc020458c:	0a2010ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0204550:	1ca010ef          	jal	ra,ffffffffc020571a <memset>
     return memcpy(proc->name, name, PROC_NAME_LEN);
-ffffffffc0204590:	8522                	mv	a0,s0
-ffffffffc0204592:	463d                	li	a2,15
-ffffffffc0204594:	00003597          	auipc	a1,0x3
-ffffffffc0204598:	98458593          	addi	a1,a1,-1660 # ffffffffc0206f18 <default_pmm_manager+0xb60>
-ffffffffc020459c:	0a4010ef          	jal	ra,ffffffffc0205640 <memcpy>
+ffffffffc0204554:	8522                	mv	a0,s0
+ffffffffc0204556:	463d                	li	a2,15
+ffffffffc0204558:	00003597          	auipc	a1,0x3
+ffffffffc020455c:	ab058593          	addi	a1,a1,-1360 # ffffffffc0207008 <default_pmm_manager+0xb60>
+ffffffffc0204560:	1cc010ef          	jal	ra,ffffffffc020572c <memcpy>
 }
-ffffffffc02045a0:	6442                	ld	s0,16(sp)
-ffffffffc02045a2:	60e2                	ld	ra,24(sp)
-ffffffffc02045a4:	64a2                	ld	s1,8(sp)
-ffffffffc02045a6:	6902                	ld	s2,0(sp)
+ffffffffc0204564:	6442                	ld	s0,16(sp)
+ffffffffc0204566:	60e2                	ld	ra,24(sp)
+ffffffffc0204568:	64a2                	ld	s1,8(sp)
+ffffffffc020456a:	6902                	ld	s2,0(sp)
     cprintf("proc_init() succeeded!\n");
-ffffffffc02045a8:	00003517          	auipc	a0,0x3
-ffffffffc02045ac:	97850513          	addi	a0,a0,-1672 # ffffffffc0206f20 <default_pmm_manager+0xb68>
+ffffffffc020456c:	00003517          	auipc	a0,0x3
+ffffffffc0204570:	aa450513          	addi	a0,a0,-1372 # ffffffffc0207010 <default_pmm_manager+0xb68>
 }
-ffffffffc02045b0:	6105                	addi	sp,sp,32
+ffffffffc0204574:	6105                	addi	sp,sp,32
     cprintf("proc_init() succeeded!\n");
-ffffffffc02045b2:	be3fb06f          	j	ffffffffc0200194 <cprintf>
+ffffffffc0204576:	c1ffb06f          	j	ffffffffc0200194 <cprintf>
         panic("create init_main failed.\n");
-ffffffffc02045b6:	00003617          	auipc	a2,0x3
-ffffffffc02045ba:	92a60613          	addi	a2,a2,-1750 # ffffffffc0206ee0 <default_pmm_manager+0xb28>
-ffffffffc02045be:	09500593          	li	a1,149
-ffffffffc02045c2:	00003517          	auipc	a0,0x3
-ffffffffc02045c6:	8ae50513          	addi	a0,a0,-1874 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc02045ca:	e85fb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020457a:	00003617          	auipc	a2,0x3
+ffffffffc020457e:	a5660613          	addi	a2,a2,-1450 # ffffffffc0206fd0 <default_pmm_manager+0xb28>
+ffffffffc0204582:	09500593          	li	a1,149
+ffffffffc0204586:	00003517          	auipc	a0,0x3
+ffffffffc020458a:	9da50513          	addi	a0,a0,-1574 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc020458e:	ec1fb0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("cannot alloc idleproc.\n");
-ffffffffc02045ce:	00003617          	auipc	a2,0x3
-ffffffffc02045d2:	8e260613          	addi	a2,a2,-1822 # ffffffffc0206eb0 <default_pmm_manager+0xaf8>
-ffffffffc02045d6:	08600593          	li	a1,134
-ffffffffc02045da:	00003517          	auipc	a0,0x3
-ffffffffc02045de:	89650513          	addi	a0,a0,-1898 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc02045e2:	e6dfb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0204592:	00003617          	auipc	a2,0x3
+ffffffffc0204596:	a0e60613          	addi	a2,a2,-1522 # ffffffffc0206fa0 <default_pmm_manager+0xaf8>
+ffffffffc020459a:	08600593          	li	a1,134
+ffffffffc020459e:	00003517          	auipc	a0,0x3
+ffffffffc02045a2:	9c250513          	addi	a0,a0,-1598 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02045a6:	ea9fb0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc02045e6 <do_exit>:
+ffffffffc02045aa <do_exit>:
 
 
-//lab5 function4 YOUR CODE
+//lab5 function4 YOUR CODE:2413993
 // do_exit - 结束当前进程：释放用户地址空间，转为僵尸态并通知父进程。
 int do_exit(int error_code)
 {
-ffffffffc02045e6:	7179                	addi	sp,sp,-48
-ffffffffc02045e8:	f022                	sd	s0,32(sp)
+ffffffffc02045aa:	7179                	addi	sp,sp,-48
+ffffffffc02045ac:	f022                	sd	s0,32(sp)
     if (current == idleproc)
-ffffffffc02045ea:	000a6417          	auipc	s0,0xa6
-ffffffffc02045ee:	25e40413          	addi	s0,s0,606 # ffffffffc02aa848 <current>
-ffffffffc02045f2:	601c                	ld	a5,0(s0)
+ffffffffc02045ae:	000a6417          	auipc	s0,0xa6
+ffffffffc02045b2:	23240413          	addi	s0,s0,562 # ffffffffc02aa7e0 <current>
+ffffffffc02045b6:	601c                	ld	a5,0(s0)
 {
-ffffffffc02045f4:	f406                	sd	ra,40(sp)
-ffffffffc02045f6:	ec26                	sd	s1,24(sp)
-ffffffffc02045f8:	e84a                	sd	s2,16(sp)
-ffffffffc02045fa:	e44e                	sd	s3,8(sp)
-ffffffffc02045fc:	e052                	sd	s4,0(sp)
+ffffffffc02045b8:	f406                	sd	ra,40(sp)
+ffffffffc02045ba:	ec26                	sd	s1,24(sp)
+ffffffffc02045bc:	e84a                	sd	s2,16(sp)
+ffffffffc02045be:	e44e                	sd	s3,8(sp)
+ffffffffc02045c0:	e052                	sd	s4,0(sp)
     if (current == idleproc)
-ffffffffc02045fe:	000a6717          	auipc	a4,0xa6
-ffffffffc0204602:	25273703          	ld	a4,594(a4) # ffffffffc02aa850 <idleproc>
-ffffffffc0204606:	0ee78363          	beq	a5,a4,ffffffffc02046ec <do_exit+0x106>
+ffffffffc02045c2:	000a6717          	auipc	a4,0xa6
+ffffffffc02045c6:	22673703          	ld	a4,550(a4) # ffffffffc02aa7e8 <idleproc>
+ffffffffc02045ca:	0ee78663          	beq	a5,a4,ffffffffc02046b6 <do_exit+0x10c>
     {
         panic("idleproc exit.\n");
     }
     if (current == initproc)
-ffffffffc020460a:	000a6497          	auipc	s1,0xa6
-ffffffffc020460e:	24e48493          	addi	s1,s1,590 # ffffffffc02aa858 <initproc>
-ffffffffc0204612:	6098                	ld	a4,0(s1)
-ffffffffc0204614:	10e78263          	beq	a5,a4,ffffffffc0204718 <do_exit+0x132>
+ffffffffc02045ce:	000a6497          	auipc	s1,0xa6
+ffffffffc02045d2:	22248493          	addi	s1,s1,546 # ffffffffc02aa7f0 <initproc>
+ffffffffc02045d6:	6098                	ld	a4,0(s1)
+ffffffffc02045d8:	10e78563          	beq	a5,a4,ffffffffc02046e2 <do_exit+0x138>
     {
         panic("initproc exit.\n");
     }
 
     struct mm_struct *mm = current->mm;
-ffffffffc0204618:	0287b983          	ld	s3,40(a5)
-ffffffffc020461c:	892a                	mv	s2,a0
+ffffffffc02045dc:	0287b983          	ld	s3,40(a5)
+ffffffffc02045e0:	892a                	mv	s2,a0
     if (mm != NULL)
-ffffffffc020461e:	000a6a17          	auipc	s4,0xa6
-ffffffffc0204622:	1f2a0a13          	addi	s4,s4,498 # ffffffffc02aa810 <boot_pgdir_pa>
-ffffffffc0204626:	02098663          	beqz	s3,ffffffffc0204652 <do_exit+0x6c>
+ffffffffc02045e2:	000a6a17          	auipc	s4,0xa6
+ffffffffc02045e6:	1c6a0a13          	addi	s4,s4,454 # ffffffffc02aa7a8 <boot_pgdir_pa>
+ffffffffc02045ea:	02098663          	beqz	s3,ffffffffc0204616 <do_exit+0x6c>
     {
         // 先切回内核页表，再销毁用户地址空间。
         write_csr(satp, ((uint64_t)SATP_MODE_SV39 << 60) |
-ffffffffc020462a:	000a3783          	ld	a5,0(s4)
-ffffffffc020462e:	577d                	li	a4,-1
-ffffffffc0204630:	177e                	slli	a4,a4,0x3f
-ffffffffc0204632:	83b1                	srli	a5,a5,0xc
-ffffffffc0204634:	8fd9                	or	a5,a5,a4
-ffffffffc0204636:	18079073          	csrw	satp,a5
+ffffffffc02045ee:	000a3783          	ld	a5,0(s4)
+ffffffffc02045f2:	577d                	li	a4,-1
+ffffffffc02045f4:	177e                	slli	a4,a4,0x3f
+ffffffffc02045f6:	83b1                	srli	a5,a5,0xc
+ffffffffc02045f8:	8fd9                	or	a5,a5,a4
+ffffffffc02045fa:	18079073          	csrw	satp,a5
     asm volatile("sfence.vma");
-ffffffffc020463a:	12000073          	sfence.vma
+ffffffffc02045fe:	12000073          	sfence.vma
     mm->mm_count -= 1;
-ffffffffc020463e:	0309a783          	lw	a5,48(s3)
-ffffffffc0204642:	fff7871b          	addiw	a4,a5,-1
-ffffffffc0204646:	02e9a823          	sw	a4,48(s3)
+ffffffffc0204602:	0309a783          	lw	a5,48(s3)
+ffffffffc0204606:	fff7871b          	addiw	a4,a5,-1
+ffffffffc020460a:	02e9a823          	sw	a4,48(s3)
                             (boot_pgdir_pa >> RISCV_PGSHIFT));
         flush_tlb();
         if (mm_count_dec(mm) == 0)
-ffffffffc020464a:	cf4d                	beqz	a4,ffffffffc0204704 <do_exit+0x11e>
+ffffffffc020460e:	c361                	beqz	a4,ffffffffc02046ce <do_exit+0x124>
         {
             exit_mmap(mm);
             put_pgdir(mm);
             mm_destroy(mm);
         }
         current->mm = NULL;
-ffffffffc020464c:	601c                	ld	a5,0(s0)
-ffffffffc020464e:	0207b423          	sd	zero,40(a5)
+ffffffffc0204610:	601c                	ld	a5,0(s0)
+ffffffffc0204612:	0207b423          	sd	zero,40(a5)
     }
     current->pgdir = boot_pgdir_pa;
-ffffffffc0204652:	601c                	ld	a5,0(s0)
-ffffffffc0204654:	000a3703          	ld	a4,0(s4)
-    current->state = PROC_ZOMBIE;
-ffffffffc0204658:	468d                	li	a3,3
-ffffffffc020465a:	c394                	sw	a3,0(a5)
-    current->pgdir = boot_pgdir_pa;
-ffffffffc020465c:	f7d8                	sd	a4,168(a5)
-    current->exit_code = error_code;
-ffffffffc020465e:	0f27a423          	sw	s2,232(a5)
+ffffffffc0204616:	601c                	ld	a5,0(s0)
+ffffffffc0204618:	000a3703          	ld	a4,0(s4)
+ffffffffc020461c:	f7d8                	sd	a4,168(a5)
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204662:	100027f3          	csrr	a5,sstatus
-ffffffffc0204666:	8b89                	andi	a5,a5,2
+ffffffffc020461e:	100027f3          	csrr	a5,sstatus
+ffffffffc0204622:	8b89                	andi	a5,a5,2
     return 0;
-ffffffffc0204668:	4a01                	li	s4,0
+ffffffffc0204624:	4a01                	li	s4,0
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020466a:	e3f9                	bnez	a5,ffffffffc0204730 <do_exit+0x14a>
+ffffffffc0204626:	ebf1                	bnez	a5,ffffffffc02046fa <do_exit+0x150>
     bool intr_flag;
     struct proc_struct *proc;
     local_intr_save(intr_flag);
     {
+        // 退出状态与父子关系一起发布，避免等待者观察到未完成的退出。
+        current->exit_code = error_code;
+ffffffffc0204628:	601c                	ld	a5,0(s0)
+        current->state = PROC_ZOMBIE;
+ffffffffc020462a:	470d                	li	a4,3
         // 唤醒正在等待子进程的父进程。
         proc = current->parent;
-ffffffffc020466c:	6018                	ld	a4,0(s0)
+ffffffffc020462c:	7388                	ld	a0,32(a5)
+        current->state = PROC_ZOMBIE;
+ffffffffc020462e:	c398                	sw	a4,0(a5)
+        current->exit_code = error_code;
+ffffffffc0204630:	0f27a423          	sw	s2,232(a5)
         if (proc->wait_state == WT_CHILD)
-ffffffffc020466e:	800007b7          	lui	a5,0x80000
-ffffffffc0204672:	0785                	addi	a5,a5,1
-        proc = current->parent;
-ffffffffc0204674:	7308                	ld	a0,32(a4)
-        if (proc->wait_state == WT_CHILD)
-ffffffffc0204676:	0ec52703          	lw	a4,236(a0)
-ffffffffc020467a:	0af70f63          	beq	a4,a5,ffffffffc0204738 <do_exit+0x152>
+ffffffffc0204634:	0ec52703          	lw	a4,236(a0)
+ffffffffc0204638:	800007b7          	lui	a5,0x80000
+ffffffffc020463c:	0785                	addi	a5,a5,1
+ffffffffc020463e:	0cf70263          	beq	a4,a5,ffffffffc0204702 <do_exit+0x158>
         {
             wakeup_proc(proc);
         }
         // 把当前进程的子进程过继给 initproc，避免进程树出现无人管理的分支。
         while (current->cptr != NULL)
-ffffffffc020467e:	601c                	ld	a5,0(s0)
+ffffffffc0204642:	6014                	ld	a3,0(s0)
             }
             proc->parent = initproc;
             initproc->cptr = proc;
             if (proc->state == PROC_ZOMBIE)
             {
                 if (initproc->wait_state == WT_CHILD)
-ffffffffc0204680:	800009b7          	lui	s3,0x80000
+ffffffffc0204644:	800009b7          	lui	s3,0x80000
             if (proc->state == PROC_ZOMBIE)
-ffffffffc0204684:	490d                	li	s2,3
+ffffffffc0204648:	490d                	li	s2,3
         while (current->cptr != NULL)
-ffffffffc0204686:	7bfc                	ld	a5,240(a5)
+ffffffffc020464a:	7afc                	ld	a5,240(a3)
                 if (initproc->wait_state == WT_CHILD)
-ffffffffc0204688:	0985                	addi	s3,s3,1
+ffffffffc020464c:	0985                	addi	s3,s3,1
         while (current->cptr != NULL)
-ffffffffc020468a:	e789                	bnez	a5,ffffffffc0204694 <do_exit+0xae>
-ffffffffc020468c:	a81d                	j	ffffffffc02046c2 <do_exit+0xdc>
-ffffffffc020468e:	601c                	ld	a5,0(s0)
-ffffffffc0204690:	7bfc                	ld	a5,240(a5)
-ffffffffc0204692:	cb85                	beqz	a5,ffffffffc02046c2 <do_exit+0xdc>
-            proc->cptr = proc->optr;
-ffffffffc0204694:	1007b703          	ld	a4,256(a5) # ffffffff80000100 <_binary_obj___user_exit_out_size+0xffffffff7fff4fd0>
+ffffffffc020464e:	e789                	bnez	a5,ffffffffc0204658 <do_exit+0xae>
+ffffffffc0204650:	a835                	j	ffffffffc020468c <do_exit+0xe2>
+ffffffffc0204652:	6014                	ld	a3,0(s0)
+ffffffffc0204654:	7afc                	ld	a5,240(a3)
+ffffffffc0204656:	cb9d                	beqz	a5,ffffffffc020468c <do_exit+0xe2>
+            current->cptr = proc->optr;
+ffffffffc0204658:	1007b703          	ld	a4,256(a5) # ffffffff80000100 <_binary_obj___user_exit_out_size+0xffffffff7fff4fd0>
+ffffffffc020465c:	faf8                	sd	a4,240(a3)
+            if (current->cptr != NULL)
+ffffffffc020465e:	c319                	beqz	a4,ffffffffc0204664 <do_exit+0xba>
+                current->cptr->yptr = NULL;
+ffffffffc0204660:	0e073c23          	sd	zero,248(a4)
             if ((proc->optr = initproc->cptr) != NULL)
-ffffffffc0204698:	6088                	ld	a0,0(s1)
+ffffffffc0204664:	6088                	ld	a0,0(s1)
             proc->yptr = NULL;
-ffffffffc020469a:	0e07bc23          	sd	zero,248(a5)
-            proc->cptr = proc->optr;
-ffffffffc020469e:	fbf8                	sd	a4,240(a5)
+ffffffffc0204666:	0e07bc23          	sd	zero,248(a5)
             if ((proc->optr = initproc->cptr) != NULL)
-ffffffffc02046a0:	7978                	ld	a4,240(a0)
-ffffffffc02046a2:	10e7b023          	sd	a4,256(a5)
-ffffffffc02046a6:	c311                	beqz	a4,ffffffffc02046aa <do_exit+0xc4>
+ffffffffc020466a:	7978                	ld	a4,240(a0)
+ffffffffc020466c:	10e7b023          	sd	a4,256(a5)
+ffffffffc0204670:	c311                	beqz	a4,ffffffffc0204674 <do_exit+0xca>
                 initproc->cptr->yptr = proc;
-ffffffffc02046a8:	ff7c                	sd	a5,248(a4)
+ffffffffc0204672:	ff7c                	sd	a5,248(a4)
             if (proc->state == PROC_ZOMBIE)
-ffffffffc02046aa:	4398                	lw	a4,0(a5)
+ffffffffc0204674:	4398                	lw	a4,0(a5)
             proc->parent = initproc;
-ffffffffc02046ac:	f388                	sd	a0,32(a5)
+ffffffffc0204676:	f388                	sd	a0,32(a5)
             initproc->cptr = proc;
-ffffffffc02046ae:	f97c                	sd	a5,240(a0)
+ffffffffc0204678:	f97c                	sd	a5,240(a0)
             if (proc->state == PROC_ZOMBIE)
-ffffffffc02046b0:	fd271fe3          	bne	a4,s2,ffffffffc020468e <do_exit+0xa8>
+ffffffffc020467a:	fd271ce3          	bne	a4,s2,ffffffffc0204652 <do_exit+0xa8>
                 if (initproc->wait_state == WT_CHILD)
-ffffffffc02046b4:	0ec52783          	lw	a5,236(a0)
-ffffffffc02046b8:	fd379be3          	bne	a5,s3,ffffffffc020468e <do_exit+0xa8>
+ffffffffc020467e:	0ec52783          	lw	a5,236(a0)
+ffffffffc0204682:	fd3798e3          	bne	a5,s3,ffffffffc0204652 <do_exit+0xa8>
                 {
                     wakeup_proc(initproc);
-ffffffffc02046bc:	113000ef          	jal	ra,ffffffffc0204fce <wakeup_proc>
-ffffffffc02046c0:	b7f9                	j	ffffffffc020468e <do_exit+0xa8>
+ffffffffc0204686:	235000ef          	jal	ra,ffffffffc02050ba <wakeup_proc>
+ffffffffc020468a:	b7e1                	j	ffffffffc0204652 <do_exit+0xa8>
     if (flag)
-ffffffffc02046c2:	020a1263          	bnez	s4,ffffffffc02046e6 <do_exit+0x100>
+ffffffffc020468c:	020a1263          	bnez	s4,ffffffffc02046b0 <do_exit+0x106>
             }
         }
     }
     local_intr_restore(intr_flag);
 
     schedule();
-ffffffffc02046c6:	189000ef          	jal	ra,ffffffffc020504e <schedule>
+ffffffffc0204690:	2ab000ef          	jal	ra,ffffffffc020513a <schedule>
     panic("do_exit will not return!! %d.\n", current->pid);
-ffffffffc02046ca:	601c                	ld	a5,0(s0)
-ffffffffc02046cc:	00003617          	auipc	a2,0x3
-ffffffffc02046d0:	88c60613          	addi	a2,a2,-1908 # ffffffffc0206f58 <default_pmm_manager+0xba0>
-ffffffffc02046d4:	23500593          	li	a1,565
-ffffffffc02046d8:	43d4                	lw	a3,4(a5)
-ffffffffc02046da:	00002517          	auipc	a0,0x2
-ffffffffc02046de:	79650513          	addi	a0,a0,1942 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc02046e2:	d6dfb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc0204694:	601c                	ld	a5,0(s0)
+ffffffffc0204696:	00003617          	auipc	a2,0x3
+ffffffffc020469a:	9b260613          	addi	a2,a2,-1614 # ffffffffc0207048 <default_pmm_manager+0xba0>
+ffffffffc020469e:	23600593          	li	a1,566
+ffffffffc02046a2:	43d4                	lw	a3,4(a5)
+ffffffffc02046a4:	00003517          	auipc	a0,0x3
+ffffffffc02046a8:	8bc50513          	addi	a0,a0,-1860 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02046ac:	da3fb0ef          	jal	ra,ffffffffc020044e <__panic>
         intr_enable();
-ffffffffc02046e6:	a88fc0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc02046ea:	bff1                	j	ffffffffc02046c6 <do_exit+0xe0>
+ffffffffc02046b0:	abefc0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc02046b4:	bff1                	j	ffffffffc0204690 <do_exit+0xe6>
         panic("idleproc exit.\n");
-ffffffffc02046ec:	00003617          	auipc	a2,0x3
-ffffffffc02046f0:	84c60613          	addi	a2,a2,-1972 # ffffffffc0206f38 <default_pmm_manager+0xb80>
-ffffffffc02046f4:	1f800593          	li	a1,504
-ffffffffc02046f8:	00002517          	auipc	a0,0x2
-ffffffffc02046fc:	77850513          	addi	a0,a0,1912 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc0204700:	d4ffb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02046b6:	00003617          	auipc	a2,0x3
+ffffffffc02046ba:	97260613          	addi	a2,a2,-1678 # ffffffffc0207028 <default_pmm_manager+0xb80>
+ffffffffc02046be:	1f500593          	li	a1,501
+ffffffffc02046c2:	00003517          	auipc	a0,0x3
+ffffffffc02046c6:	89e50513          	addi	a0,a0,-1890 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02046ca:	d85fb0ef          	jal	ra,ffffffffc020044e <__panic>
             exit_mmap(mm);
-ffffffffc0204704:	854e                	mv	a0,s3
-ffffffffc0204706:	bc2ff0ef          	jal	ra,ffffffffc0203ac8 <exit_mmap>
+ffffffffc02046ce:	854e                	mv	a0,s3
+ffffffffc02046d0:	bc8ff0ef          	jal	ra,ffffffffc0203a98 <exit_mmap>
             put_pgdir(mm);
-ffffffffc020470a:	854e                	mv	a0,s3
-ffffffffc020470c:	86bff0ef          	jal	ra,ffffffffc0203f76 <put_pgdir>
+ffffffffc02046d4:	854e                	mv	a0,s3
+ffffffffc02046d6:	871ff0ef          	jal	ra,ffffffffc0203f46 <put_pgdir>
             mm_destroy(mm);
-ffffffffc0204710:	854e                	mv	a0,s3
-ffffffffc0204712:	a1aff0ef          	jal	ra,ffffffffc020392c <mm_destroy>
-ffffffffc0204716:	bf1d                	j	ffffffffc020464c <do_exit+0x66>
+ffffffffc02046da:	854e                	mv	a0,s3
+ffffffffc02046dc:	a20ff0ef          	jal	ra,ffffffffc02038fc <mm_destroy>
+ffffffffc02046e0:	bf05                	j	ffffffffc0204610 <do_exit+0x66>
         panic("initproc exit.\n");
-ffffffffc0204718:	00003617          	auipc	a2,0x3
-ffffffffc020471c:	83060613          	addi	a2,a2,-2000 # ffffffffc0206f48 <default_pmm_manager+0xb90>
-ffffffffc0204720:	1fc00593          	li	a1,508
-ffffffffc0204724:	00002517          	auipc	a0,0x2
-ffffffffc0204728:	74c50513          	addi	a0,a0,1868 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc020472c:	d23fb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02046e2:	00003617          	auipc	a2,0x3
+ffffffffc02046e6:	95660613          	addi	a2,a2,-1706 # ffffffffc0207038 <default_pmm_manager+0xb90>
+ffffffffc02046ea:	1f900593          	li	a1,505
+ffffffffc02046ee:	00003517          	auipc	a0,0x3
+ffffffffc02046f2:	87250513          	addi	a0,a0,-1934 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02046f6:	d59fb0ef          	jal	ra,ffffffffc020044e <__panic>
         intr_disable();
-ffffffffc0204730:	a44fc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc02046fa:	a7afc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         return 1;
-ffffffffc0204734:	4a05                	li	s4,1
-ffffffffc0204736:	bf1d                	j	ffffffffc020466c <do_exit+0x86>
+ffffffffc02046fe:	4a05                	li	s4,1
+ffffffffc0204700:	b725                	j	ffffffffc0204628 <do_exit+0x7e>
             wakeup_proc(proc);
-ffffffffc0204738:	097000ef          	jal	ra,ffffffffc0204fce <wakeup_proc>
-ffffffffc020473c:	b789                	j	ffffffffc020467e <do_exit+0x98>
+ffffffffc0204702:	1b9000ef          	jal	ra,ffffffffc02050ba <wakeup_proc>
+ffffffffc0204706:	bf35                	j	ffffffffc0204642 <do_exit+0x98>
 
-ffffffffc020473e <do_wait.part.0>:
+ffffffffc0204708 <do_wait.part.0>:
 #endif
     panic("user_main execve failed.\n");
 }
 
 // do_wait - 等待指定子进程（pid 为 0 时等待任一子进程）并回收其资源。
 int do_wait(int pid, int *code_store)
-ffffffffc020473e:	715d                	addi	sp,sp,-80
-ffffffffc0204740:	f84a                	sd	s2,48(sp)
-ffffffffc0204742:	f44e                	sd	s3,40(sp)
+ffffffffc0204708:	711d                	addi	sp,sp,-96
+ffffffffc020470a:	fc4e                	sd	s3,56(sp)
+ffffffffc020470c:	f852                	sd	s4,48(sp)
 
     if (haskid)
     {
         // 有子进程但尚未退出：睡眠等待，被唤醒后重新检查。
         current->state = PROC_SLEEPING;
         current->wait_state = WT_CHILD;
-ffffffffc0204744:	80000937          	lui	s2,0x80000
+ffffffffc020470e:	800009b7          	lui	s3,0x80000
     if (0 < pid && pid < MAX_PID)
-ffffffffc0204748:	6989                	lui	s3,0x2
+ffffffffc0204712:	6a09                	lui	s4,0x2
 int do_wait(int pid, int *code_store)
-ffffffffc020474a:	fc26                	sd	s1,56(sp)
-ffffffffc020474c:	f052                	sd	s4,32(sp)
-ffffffffc020474e:	ec56                	sd	s5,24(sp)
-ffffffffc0204750:	e85a                	sd	s6,16(sp)
-ffffffffc0204752:	e45e                	sd	s7,8(sp)
-ffffffffc0204754:	e486                	sd	ra,72(sp)
-ffffffffc0204756:	e0a2                	sd	s0,64(sp)
-ffffffffc0204758:	84aa                	mv	s1,a0
-ffffffffc020475a:	8a2e                	mv	s4,a1
+ffffffffc0204714:	e4a6                	sd	s1,72(sp)
+ffffffffc0204716:	e0ca                	sd	s2,64(sp)
+ffffffffc0204718:	f456                	sd	s5,40(sp)
+ffffffffc020471a:	f05a                	sd	s6,32(sp)
+ffffffffc020471c:	ec5e                	sd	s7,24(sp)
+ffffffffc020471e:	ec86                	sd	ra,88(sp)
+ffffffffc0204720:	e8a2                	sd	s0,80(sp)
+ffffffffc0204722:	e862                	sd	s8,16(sp)
+ffffffffc0204724:	84aa                	mv	s1,a0
+ffffffffc0204726:	8aae                	mv	s5,a1
         proc = current->cptr;
-ffffffffc020475c:	000a6b97          	auipc	s7,0xa6
-ffffffffc0204760:	0ecb8b93          	addi	s7,s7,236 # ffffffffc02aa848 <current>
+ffffffffc0204728:	000a6917          	auipc	s2,0xa6
+ffffffffc020472c:	0b890913          	addi	s2,s2,184 # ffffffffc02aa7e0 <current>
     if (0 < pid && pid < MAX_PID)
-ffffffffc0204764:	00050b1b          	sext.w	s6,a0
-ffffffffc0204768:	fff50a9b          	addiw	s5,a0,-1
-ffffffffc020476c:	19f9                	addi	s3,s3,-2
+ffffffffc0204730:	00050b9b          	sext.w	s7,a0
+ffffffffc0204734:	fff50b1b          	addiw	s6,a0,-1
+ffffffffc0204738:	1a79                	addi	s4,s4,-2
         current->wait_state = WT_CHILD;
-ffffffffc020476e:	0905                	addi	s2,s2,1
+ffffffffc020473a:	0985                	addi	s3,s3,1
+    if (read_csr(sstatus) & SSTATUS_SIE)
+ffffffffc020473c:	100027f3          	csrr	a5,sstatus
+ffffffffc0204740:	8b89                	andi	a5,a5,2
+    return 0;
+ffffffffc0204742:	4c01                	li	s8,0
+    if (read_csr(sstatus) & SSTATUS_SIE)
+ffffffffc0204744:	eba9                	bnez	a5,ffffffffc0204796 <do_wait.part.0+0x8e>
     if (pid != 0)
-ffffffffc0204770:	ccbd                	beqz	s1,ffffffffc02047ee <do_wait.part.0+0xb0>
+ffffffffc0204746:	cca1                	beqz	s1,ffffffffc020479e <do_wait.part.0+0x96>
     if (0 < pid && pid < MAX_PID)
-ffffffffc0204772:	0359e863          	bltu	s3,s5,ffffffffc02047a2 <do_wait.part.0+0x64>
+ffffffffc0204748:	036a6863          	bltu	s4,s6,ffffffffc0204778 <do_wait.part.0+0x70>
         list_entry_t *list = hash_list + pid_hashfn(pid), *le = list;
-ffffffffc0204776:	45a9                	li	a1,10
-ffffffffc0204778:	855a                	mv	a0,s6
-ffffffffc020477a:	20f000ef          	jal	ra,ffffffffc0205188 <hash32>
-ffffffffc020477e:	02051793          	slli	a5,a0,0x20
-ffffffffc0204782:	01c7d513          	srli	a0,a5,0x1c
-ffffffffc0204786:	000a2797          	auipc	a5,0xa2
-ffffffffc020478a:	04a78793          	addi	a5,a5,74 # ffffffffc02a67d0 <hash_list>
-ffffffffc020478e:	953e                	add	a0,a0,a5
-ffffffffc0204790:	842a                	mv	s0,a0
+ffffffffc020474c:	45a9                	li	a1,10
+ffffffffc020474e:	855e                	mv	a0,s7
+ffffffffc0204750:	325000ef          	jal	ra,ffffffffc0205274 <hash32>
+ffffffffc0204754:	02051793          	slli	a5,a0,0x20
+ffffffffc0204758:	01c7d513          	srli	a0,a5,0x1c
+ffffffffc020475c:	000a2797          	auipc	a5,0xa2
+ffffffffc0204760:	00c78793          	addi	a5,a5,12 # ffffffffc02a6768 <hash_list>
+ffffffffc0204764:	953e                	add	a0,a0,a5
+ffffffffc0204766:	842a                	mv	s0,a0
         while ((le = list_next(le)) != list)
-ffffffffc0204792:	a029                	j	ffffffffc020479c <do_wait.part.0+0x5e>
+ffffffffc0204768:	a029                	j	ffffffffc0204772 <do_wait.part.0+0x6a>
             if (proc->pid == pid)
-ffffffffc0204794:	f2c42783          	lw	a5,-212(s0)
-ffffffffc0204798:	02978163          	beq	a5,s1,ffffffffc02047ba <do_wait.part.0+0x7c>
-ffffffffc020479c:	6400                	ld	s0,8(s0)
+ffffffffc020476a:	f2c42783          	lw	a5,-212(s0)
+ffffffffc020476e:	0e978a63          	beq	a5,s1,ffffffffc0204862 <do_wait.part.0+0x15a>
+ffffffffc0204772:	6400                	ld	s0,8(s0)
         while ((le = list_next(le)) != list)
-ffffffffc020479e:	fe851be3          	bne	a0,s0,ffffffffc0204794 <do_wait.part.0+0x56>
-        {
+ffffffffc0204774:	fe851be3          	bne	a0,s0,ffffffffc020476a <do_wait.part.0+0x62>
             do_exit(-E_KILLED);
         }
         goto repeat;
     }
+    local_intr_restore(intr_flag);
     return -E_BAD_PROC;
-ffffffffc02047a2:	5579                	li	a0,-2
+ffffffffc0204778:	5579                	li	a0,-2
+    if (flag)
+ffffffffc020477a:	140c1463          	bnez	s8,ffffffffc02048c2 <do_wait.part.0+0x1ba>
     }
     local_intr_restore(intr_flag);
     put_kstack(proc);
     kfree(proc);
     return 0;
 }
-ffffffffc02047a4:	60a6                	ld	ra,72(sp)
-ffffffffc02047a6:	6406                	ld	s0,64(sp)
-ffffffffc02047a8:	74e2                	ld	s1,56(sp)
-ffffffffc02047aa:	7942                	ld	s2,48(sp)
-ffffffffc02047ac:	79a2                	ld	s3,40(sp)
-ffffffffc02047ae:	7a02                	ld	s4,32(sp)
-ffffffffc02047b0:	6ae2                	ld	s5,24(sp)
-ffffffffc02047b2:	6b42                	ld	s6,16(sp)
-ffffffffc02047b4:	6ba2                	ld	s7,8(sp)
-ffffffffc02047b6:	6161                	addi	sp,sp,80
-ffffffffc02047b8:	8082                	ret
-        if (proc != NULL && proc->parent == current)
-ffffffffc02047ba:	000bb683          	ld	a3,0(s7)
-ffffffffc02047be:	f4843783          	ld	a5,-184(s0)
-ffffffffc02047c2:	fed790e3          	bne	a5,a3,ffffffffc02047a2 <do_wait.part.0+0x64>
-            if (proc->state == PROC_ZOMBIE)
-ffffffffc02047c6:	f2842703          	lw	a4,-216(s0)
-ffffffffc02047ca:	478d                	li	a5,3
-ffffffffc02047cc:	0ef70b63          	beq	a4,a5,ffffffffc02048c2 <do_wait.part.0+0x184>
-        current->state = PROC_SLEEPING;
-ffffffffc02047d0:	4785                	li	a5,1
-ffffffffc02047d2:	c29c                	sw	a5,0(a3)
-        current->wait_state = WT_CHILD;
-ffffffffc02047d4:	0f26a623          	sw	s2,236(a3)
-        schedule();
-ffffffffc02047d8:	077000ef          	jal	ra,ffffffffc020504e <schedule>
-        if (current->flags & PF_EXITING)
-ffffffffc02047dc:	000bb783          	ld	a5,0(s7)
-ffffffffc02047e0:	0b07a783          	lw	a5,176(a5)
-ffffffffc02047e4:	8b85                	andi	a5,a5,1
-ffffffffc02047e6:	d7c9                	beqz	a5,ffffffffc0204770 <do_wait.part.0+0x32>
-            do_exit(-E_KILLED);
-ffffffffc02047e8:	555d                	li	a0,-9
-ffffffffc02047ea:	dfdff0ef          	jal	ra,ffffffffc02045e6 <do_exit>
-        proc = current->cptr;
-ffffffffc02047ee:	000bb683          	ld	a3,0(s7)
-ffffffffc02047f2:	7ae0                	ld	s0,240(a3)
-        for (; proc != NULL; proc = proc->optr)
-ffffffffc02047f4:	d45d                	beqz	s0,ffffffffc02047a2 <do_wait.part.0+0x64>
-            if (proc->state == PROC_ZOMBIE)
-ffffffffc02047f6:	470d                	li	a4,3
-ffffffffc02047f8:	a021                	j	ffffffffc0204800 <do_wait.part.0+0xc2>
-        for (; proc != NULL; proc = proc->optr)
-ffffffffc02047fa:	10043403          	ld	s0,256(s0)
-ffffffffc02047fe:	d869                	beqz	s0,ffffffffc02047d0 <do_wait.part.0+0x92>
-            if (proc->state == PROC_ZOMBIE)
-ffffffffc0204800:	401c                	lw	a5,0(s0)
-ffffffffc0204802:	fee79ce3          	bne	a5,a4,ffffffffc02047fa <do_wait.part.0+0xbc>
-    if (proc == idleproc || proc == initproc)
-ffffffffc0204806:	000a6797          	auipc	a5,0xa6
-ffffffffc020480a:	04a7b783          	ld	a5,74(a5) # ffffffffc02aa850 <idleproc>
-ffffffffc020480e:	0c878963          	beq	a5,s0,ffffffffc02048e0 <do_wait.part.0+0x1a2>
-ffffffffc0204812:	000a6797          	auipc	a5,0xa6
-ffffffffc0204816:	0467b783          	ld	a5,70(a5) # ffffffffc02aa858 <initproc>
-ffffffffc020481a:	0cf40363          	beq	s0,a5,ffffffffc02048e0 <do_wait.part.0+0x1a2>
-    if (code_store != NULL)
-ffffffffc020481e:	000a0663          	beqz	s4,ffffffffc020482a <do_wait.part.0+0xec>
-        *code_store = proc->exit_code;
-ffffffffc0204822:	0e842783          	lw	a5,232(s0)
-ffffffffc0204826:	00fa2023          	sw	a5,0(s4)
-    if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc020482a:	100027f3          	csrr	a5,sstatus
-ffffffffc020482e:	8b89                	andi	a5,a5,2
-    return 0;
-ffffffffc0204830:	4581                	li	a1,0
-    if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204832:	e7c1                	bnez	a5,ffffffffc02048ba <do_wait.part.0+0x17c>
-    __list_del(listelm->prev, listelm->next);
-ffffffffc0204834:	6c70                	ld	a2,216(s0)
-ffffffffc0204836:	7074                	ld	a3,224(s0)
-    if (proc->optr != NULL)
-ffffffffc0204838:	10043703          	ld	a4,256(s0)
-        proc->optr->yptr = proc->yptr;
-ffffffffc020483c:	7c7c                	ld	a5,248(s0)
-    prev->next = next;
-ffffffffc020483e:	e614                	sd	a3,8(a2)
-    next->prev = prev;
-ffffffffc0204840:	e290                	sd	a2,0(a3)
-    __list_del(listelm->prev, listelm->next);
-ffffffffc0204842:	6470                	ld	a2,200(s0)
-ffffffffc0204844:	6874                	ld	a3,208(s0)
-    prev->next = next;
-ffffffffc0204846:	e614                	sd	a3,8(a2)
-    next->prev = prev;
-ffffffffc0204848:	e290                	sd	a2,0(a3)
-    if (proc->optr != NULL)
-ffffffffc020484a:	c319                	beqz	a4,ffffffffc0204850 <do_wait.part.0+0x112>
-        proc->optr->yptr = proc->yptr;
-ffffffffc020484c:	ff7c                	sd	a5,248(a4)
-    if (proc->yptr != NULL)
-ffffffffc020484e:	7c7c                	ld	a5,248(s0)
-ffffffffc0204850:	c3b5                	beqz	a5,ffffffffc02048b4 <do_wait.part.0+0x176>
-        proc->yptr->optr = proc->optr;
-ffffffffc0204852:	10e7b023          	sd	a4,256(a5)
-    nr_process--;
-ffffffffc0204856:	000a6717          	auipc	a4,0xa6
-ffffffffc020485a:	00a70713          	addi	a4,a4,10 # ffffffffc02aa860 <nr_process>
-ffffffffc020485e:	431c                	lw	a5,0(a4)
-ffffffffc0204860:	37fd                	addiw	a5,a5,-1
-ffffffffc0204862:	c31c                	sw	a5,0(a4)
-    if (flag)
-ffffffffc0204864:	e5a9                	bnez	a1,ffffffffc02048ae <do_wait.part.0+0x170>
-    free_pages(kva2page((void *)(proc->kstack)), KSTACKPAGE);
-ffffffffc0204866:	6814                	ld	a3,16(s0)
-    return pa2page(PADDR(kva));
-ffffffffc0204868:	c02007b7          	lui	a5,0xc0200
-ffffffffc020486c:	04f6ee63          	bltu	a3,a5,ffffffffc02048c8 <do_wait.part.0+0x18a>
-ffffffffc0204870:	000a6797          	auipc	a5,0xa6
-ffffffffc0204874:	fd07b783          	ld	a5,-48(a5) # ffffffffc02aa840 <va_pa_offset>
-ffffffffc0204878:	8e9d                	sub	a3,a3,a5
-    if (PPN(pa) >= npage)
-ffffffffc020487a:	82b1                	srli	a3,a3,0xc
-ffffffffc020487c:	000a6797          	auipc	a5,0xa6
-ffffffffc0204880:	fa47b783          	ld	a5,-92(a5) # ffffffffc02aa820 <npage>
-ffffffffc0204884:	06f6fa63          	bgeu	a3,a5,ffffffffc02048f8 <do_wait.part.0+0x1ba>
-    return &pages[PPN(pa) - nbase];
-ffffffffc0204888:	00003517          	auipc	a0,0x3
-ffffffffc020488c:	c6853503          	ld	a0,-920(a0) # ffffffffc02074f0 <nbase>
-ffffffffc0204890:	8e89                	sub	a3,a3,a0
-ffffffffc0204892:	069a                	slli	a3,a3,0x6
-ffffffffc0204894:	000a6517          	auipc	a0,0xa6
-ffffffffc0204898:	f9453503          	ld	a0,-108(a0) # ffffffffc02aa828 <pages>
-ffffffffc020489c:	9536                	add	a0,a0,a3
-ffffffffc020489e:	4589                	li	a1,2
-ffffffffc02048a0:	cdcfd0ef          	jal	ra,ffffffffc0201d7c <free_pages>
-    kfree(proc);
-ffffffffc02048a4:	8522                	mv	a0,s0
-ffffffffc02048a6:	b6afd0ef          	jal	ra,ffffffffc0201c10 <kfree>
-    return 0;
-ffffffffc02048aa:	4501                	li	a0,0
-ffffffffc02048ac:	bde5                	j	ffffffffc02047a4 <do_wait.part.0+0x66>
-        intr_enable();
-ffffffffc02048ae:	8c0fc0ef          	jal	ra,ffffffffc020096e <intr_enable>
-ffffffffc02048b2:	bf55                	j	ffffffffc0204866 <do_wait.part.0+0x128>
-        proc->parent->cptr = proc->optr;
-ffffffffc02048b4:	701c                	ld	a5,32(s0)
-ffffffffc02048b6:	fbf8                	sd	a4,240(a5)
-ffffffffc02048b8:	bf79                	j	ffffffffc0204856 <do_wait.part.0+0x118>
+ffffffffc020477e:	60e6                	ld	ra,88(sp)
+ffffffffc0204780:	6446                	ld	s0,80(sp)
+ffffffffc0204782:	64a6                	ld	s1,72(sp)
+ffffffffc0204784:	6906                	ld	s2,64(sp)
+ffffffffc0204786:	79e2                	ld	s3,56(sp)
+ffffffffc0204788:	7a42                	ld	s4,48(sp)
+ffffffffc020478a:	7aa2                	ld	s5,40(sp)
+ffffffffc020478c:	7b02                	ld	s6,32(sp)
+ffffffffc020478e:	6be2                	ld	s7,24(sp)
+ffffffffc0204790:	6c42                	ld	s8,16(sp)
+ffffffffc0204792:	6125                	addi	sp,sp,96
+ffffffffc0204794:	8082                	ret
         intr_disable();
-ffffffffc02048ba:	8bafc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0204796:	9defc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         return 1;
-ffffffffc02048be:	4585                	li	a1,1
-ffffffffc02048c0:	bf95                	j	ffffffffc0204834 <do_wait.part.0+0xf6>
-            struct proc_struct *proc = le2proc(le, hash_link);
-ffffffffc02048c2:	f2840413          	addi	s0,s0,-216
-ffffffffc02048c6:	b781                	j	ffffffffc0204806 <do_wait.part.0+0xc8>
+ffffffffc020479a:	4c05                	li	s8,1
+    if (pid != 0)
+ffffffffc020479c:	f4d5                	bnez	s1,ffffffffc0204748 <do_wait.part.0+0x40>
+        proc = current->cptr;
+ffffffffc020479e:	00093683          	ld	a3,0(s2)
+ffffffffc02047a2:	7ae0                	ld	s0,240(a3)
+        for (; proc != NULL; proc = proc->optr)
+ffffffffc02047a4:	d871                	beqz	s0,ffffffffc0204778 <do_wait.part.0+0x70>
+            if (proc->state == PROC_ZOMBIE)
+ffffffffc02047a6:	470d                	li	a4,3
+ffffffffc02047a8:	a021                	j	ffffffffc02047b0 <do_wait.part.0+0xa8>
+        for (; proc != NULL; proc = proc->optr)
+ffffffffc02047aa:	10043403          	ld	s0,256(s0)
+ffffffffc02047ae:	c469                	beqz	s0,ffffffffc0204878 <do_wait.part.0+0x170>
+            if (proc->state == PROC_ZOMBIE)
+ffffffffc02047b0:	401c                	lw	a5,0(s0)
+ffffffffc02047b2:	fee79ce3          	bne	a5,a4,ffffffffc02047aa <do_wait.part.0+0xa2>
+    if (flag)
+ffffffffc02047b6:	0e0c1663          	bnez	s8,ffffffffc02048a2 <do_wait.part.0+0x19a>
+    if (proc == idleproc || proc == initproc)
+ffffffffc02047ba:	000a6797          	auipc	a5,0xa6
+ffffffffc02047be:	02e7b783          	ld	a5,46(a5) # ffffffffc02aa7e8 <idleproc>
+ffffffffc02047c2:	12878163          	beq	a5,s0,ffffffffc02048e4 <do_wait.part.0+0x1dc>
+ffffffffc02047c6:	000a6797          	auipc	a5,0xa6
+ffffffffc02047ca:	02a7b783          	ld	a5,42(a5) # ffffffffc02aa7f0 <initproc>
+ffffffffc02047ce:	10f40b63          	beq	s0,a5,ffffffffc02048e4 <do_wait.part.0+0x1dc>
+    if (code_store != NULL)
+ffffffffc02047d2:	000a8663          	beqz	s5,ffffffffc02047de <do_wait.part.0+0xd6>
+        *code_store = proc->exit_code;
+ffffffffc02047d6:	0e842783          	lw	a5,232(s0)
+ffffffffc02047da:	00faa023          	sw	a5,0(s5)
+    if (read_csr(sstatus) & SSTATUS_SIE)
+ffffffffc02047de:	100027f3          	csrr	a5,sstatus
+ffffffffc02047e2:	8b89                	andi	a5,a5,2
+    return 0;
+ffffffffc02047e4:	4581                	li	a1,0
+    if (read_csr(sstatus) & SSTATUS_SIE)
+ffffffffc02047e6:	e7f9                	bnez	a5,ffffffffc02048b4 <do_wait.part.0+0x1ac>
+    __list_del(listelm->prev, listelm->next);
+ffffffffc02047e8:	6c70                	ld	a2,216(s0)
+ffffffffc02047ea:	7074                	ld	a3,224(s0)
+    if (proc->optr != NULL)
+ffffffffc02047ec:	10043703          	ld	a4,256(s0)
+        proc->optr->yptr = proc->yptr;
+ffffffffc02047f0:	7c7c                	ld	a5,248(s0)
+    prev->next = next;
+ffffffffc02047f2:	e614                	sd	a3,8(a2)
+    next->prev = prev;
+ffffffffc02047f4:	e290                	sd	a2,0(a3)
+    __list_del(listelm->prev, listelm->next);
+ffffffffc02047f6:	6470                	ld	a2,200(s0)
+ffffffffc02047f8:	6874                	ld	a3,208(s0)
+    prev->next = next;
+ffffffffc02047fa:	e614                	sd	a3,8(a2)
+    next->prev = prev;
+ffffffffc02047fc:	e290                	sd	a2,0(a3)
+    if (proc->optr != NULL)
+ffffffffc02047fe:	c319                	beqz	a4,ffffffffc0204804 <do_wait.part.0+0xfc>
+        proc->optr->yptr = proc->yptr;
+ffffffffc0204800:	ff7c                	sd	a5,248(a4)
+    if (proc->yptr != NULL)
+ffffffffc0204802:	7c7c                	ld	a5,248(s0)
+ffffffffc0204804:	c7cd                	beqz	a5,ffffffffc02048ae <do_wait.part.0+0x1a6>
+        proc->yptr->optr = proc->optr;
+ffffffffc0204806:	10e7b023          	sd	a4,256(a5)
+    nr_process--;
+ffffffffc020480a:	000a6717          	auipc	a4,0xa6
+ffffffffc020480e:	fee70713          	addi	a4,a4,-18 # ffffffffc02aa7f8 <nr_process>
+ffffffffc0204812:	431c                	lw	a5,0(a4)
+ffffffffc0204814:	37fd                	addiw	a5,a5,-1
+ffffffffc0204816:	c31c                	sw	a5,0(a4)
+    if (flag)
+ffffffffc0204818:	e9c1                	bnez	a1,ffffffffc02048a8 <do_wait.part.0+0x1a0>
+    free_pages(kva2page((void *)(proc->kstack)), KSTACKPAGE);
+ffffffffc020481a:	6814                	ld	a3,16(s0)
     return pa2page(PADDR(kva));
-ffffffffc02048c8:	00002617          	auipc	a2,0x2
-ffffffffc02048cc:	bd060613          	addi	a2,a2,-1072 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc02048d0:	07700593          	li	a1,119
-ffffffffc02048d4:	00002517          	auipc	a0,0x2
-ffffffffc02048d8:	b4450513          	addi	a0,a0,-1212 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc02048dc:	b73fb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020481c:	c02007b7          	lui	a5,0xc0200
+ffffffffc0204820:	0af6e663          	bltu	a3,a5,ffffffffc02048cc <do_wait.part.0+0x1c4>
+ffffffffc0204824:	000a6797          	auipc	a5,0xa6
+ffffffffc0204828:	fb47b783          	ld	a5,-76(a5) # ffffffffc02aa7d8 <va_pa_offset>
+ffffffffc020482c:	8e9d                	sub	a3,a3,a5
+    if (PPN(pa) >= npage)
+ffffffffc020482e:	82b1                	srli	a3,a3,0xc
+ffffffffc0204830:	000a6797          	auipc	a5,0xa6
+ffffffffc0204834:	f887b783          	ld	a5,-120(a5) # ffffffffc02aa7b8 <npage>
+ffffffffc0204838:	0cf6f263          	bgeu	a3,a5,ffffffffc02048fc <do_wait.part.0+0x1f4>
+    return &pages[PPN(pa) - nbase];
+ffffffffc020483c:	00003517          	auipc	a0,0x3
+ffffffffc0204840:	da453503          	ld	a0,-604(a0) # ffffffffc02075e0 <nbase>
+ffffffffc0204844:	8e89                	sub	a3,a3,a0
+ffffffffc0204846:	069a                	slli	a3,a3,0x6
+ffffffffc0204848:	000a6517          	auipc	a0,0xa6
+ffffffffc020484c:	f7853503          	ld	a0,-136(a0) # ffffffffc02aa7c0 <pages>
+ffffffffc0204850:	9536                	add	a0,a0,a3
+ffffffffc0204852:	4589                	li	a1,2
+ffffffffc0204854:	d28fd0ef          	jal	ra,ffffffffc0201d7c <free_pages>
+    kfree(proc);
+ffffffffc0204858:	8522                	mv	a0,s0
+ffffffffc020485a:	bb6fd0ef          	jal	ra,ffffffffc0201c10 <kfree>
+    return 0;
+ffffffffc020485e:	4501                	li	a0,0
+ffffffffc0204860:	bf39                	j	ffffffffc020477e <do_wait.part.0+0x76>
+        if (proc != NULL && proc->parent == current)
+ffffffffc0204862:	00093683          	ld	a3,0(s2)
+ffffffffc0204866:	f4843783          	ld	a5,-184(s0)
+ffffffffc020486a:	f0d797e3          	bne	a5,a3,ffffffffc0204778 <do_wait.part.0+0x70>
+            if (proc->state == PROC_ZOMBIE)
+ffffffffc020486e:	f2842703          	lw	a4,-216(s0)
+ffffffffc0204872:	478d                	li	a5,3
+ffffffffc0204874:	04f70463          	beq	a4,a5,ffffffffc02048bc <do_wait.part.0+0x1b4>
+        current->state = PROC_SLEEPING;
+ffffffffc0204878:	4785                	li	a5,1
+ffffffffc020487a:	c29c                	sw	a5,0(a3)
+        current->wait_state = WT_CHILD;
+ffffffffc020487c:	0f36a623          	sw	s3,236(a3)
+        schedule();
+ffffffffc0204880:	0bb000ef          	jal	ra,ffffffffc020513a <schedule>
+ffffffffc0204884:	000c1c63          	bnez	s8,ffffffffc020489c <do_wait.part.0+0x194>
+        if (current->flags & PF_EXITING)
+ffffffffc0204888:	00093783          	ld	a5,0(s2)
+ffffffffc020488c:	0b07a783          	lw	a5,176(a5)
+ffffffffc0204890:	8b85                	andi	a5,a5,1
+ffffffffc0204892:	ea0785e3          	beqz	a5,ffffffffc020473c <do_wait.part.0+0x34>
+            do_exit(-E_KILLED);
+ffffffffc0204896:	555d                	li	a0,-9
+ffffffffc0204898:	d13ff0ef          	jal	ra,ffffffffc02045aa <do_exit>
+        intr_enable();
+ffffffffc020489c:	8d2fc0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc02048a0:	b7e5                	j	ffffffffc0204888 <do_wait.part.0+0x180>
+ffffffffc02048a2:	8ccfc0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc02048a6:	bf11                	j	ffffffffc02047ba <do_wait.part.0+0xb2>
+ffffffffc02048a8:	8c6fc0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc02048ac:	b7bd                	j	ffffffffc020481a <do_wait.part.0+0x112>
+        proc->parent->cptr = proc->optr;
+ffffffffc02048ae:	701c                	ld	a5,32(s0)
+ffffffffc02048b0:	fbf8                	sd	a4,240(a5)
+ffffffffc02048b2:	bfa1                	j	ffffffffc020480a <do_wait.part.0+0x102>
+        intr_disable();
+ffffffffc02048b4:	8c0fc0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+        return 1;
+ffffffffc02048b8:	4585                	li	a1,1
+ffffffffc02048ba:	b73d                	j	ffffffffc02047e8 <do_wait.part.0+0xe0>
+            struct proc_struct *proc = le2proc(le, hash_link);
+ffffffffc02048bc:	f2840413          	addi	s0,s0,-216
+ffffffffc02048c0:	bddd                	j	ffffffffc02047b6 <do_wait.part.0+0xae>
+ffffffffc02048c2:	e42a                	sd	a0,8(sp)
+        intr_enable();
+ffffffffc02048c4:	8aafc0ef          	jal	ra,ffffffffc020096e <intr_enable>
+ffffffffc02048c8:	6522                	ld	a0,8(sp)
+ffffffffc02048ca:	bd55                	j	ffffffffc020477e <do_wait.part.0+0x76>
+    return pa2page(PADDR(kva));
+ffffffffc02048cc:	00002617          	auipc	a2,0x2
+ffffffffc02048d0:	cbc60613          	addi	a2,a2,-836 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc02048d4:	07700593          	li	a1,119
+ffffffffc02048d8:	00002517          	auipc	a0,0x2
+ffffffffc02048dc:	c3050513          	addi	a0,a0,-976 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc02048e0:	b6ffb0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("wait idleproc or initproc.\n");
-ffffffffc02048e0:	00002617          	auipc	a2,0x2
-ffffffffc02048e4:	69860613          	addi	a2,a2,1688 # ffffffffc0206f78 <default_pmm_manager+0xbc0>
-ffffffffc02048e8:	37b00593          	li	a1,891
-ffffffffc02048ec:	00002517          	auipc	a0,0x2
-ffffffffc02048f0:	58450513          	addi	a0,a0,1412 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc02048f4:	b5bfb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02048e4:	00002617          	auipc	a2,0x2
+ffffffffc02048e8:	78460613          	addi	a2,a2,1924 # ffffffffc0207068 <default_pmm_manager+0xbc0>
+ffffffffc02048ec:	39800593          	li	a1,920
+ffffffffc02048f0:	00002517          	auipc	a0,0x2
+ffffffffc02048f4:	67050513          	addi	a0,a0,1648 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc02048f8:	b57fb0ef          	jal	ra,ffffffffc020044e <__panic>
         panic("pa2page called with invalid pa");
-ffffffffc02048f8:	00002617          	auipc	a2,0x2
-ffffffffc02048fc:	bc860613          	addi	a2,a2,-1080 # ffffffffc02064c0 <default_pmm_manager+0x108>
-ffffffffc0204900:	06900593          	li	a1,105
-ffffffffc0204904:	00002517          	auipc	a0,0x2
-ffffffffc0204908:	b1450513          	addi	a0,a0,-1260 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc020490c:	b43fb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc02048fc:	00002617          	auipc	a2,0x2
+ffffffffc0204900:	cb460613          	addi	a2,a2,-844 # ffffffffc02065b0 <default_pmm_manager+0x108>
+ffffffffc0204904:	06900593          	li	a1,105
+ffffffffc0204908:	00002517          	auipc	a0,0x2
+ffffffffc020490c:	c0050513          	addi	a0,a0,-1024 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0204910:	b3ffb0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0204910 <init_main>:
+ffffffffc0204914 <init_main>:
 
 // init_main - 启动用户进程，并在其退出后完成启动阶段收尾。
 static int
 init_main(void *arg)
 {
-ffffffffc0204910:	1141                	addi	sp,sp,-16
+ffffffffc0204914:	1141                	addi	sp,sp,-16
     int pid;
     if ((pid = kernel_thread(user_main, NULL, 0)) <= 0)
-ffffffffc0204912:	4601                	li	a2,0
-ffffffffc0204914:	4581                	li	a1,0
-ffffffffc0204916:	00000517          	auipc	a0,0x0
-ffffffffc020491a:	51850513          	addi	a0,a0,1304 # ffffffffc0204e2e <user_main>
+ffffffffc0204916:	4601                	li	a2,0
+ffffffffc0204918:	4581                	li	a1,0
+ffffffffc020491a:	00000517          	auipc	a0,0x0
+ffffffffc020491e:	60050513          	addi	a0,a0,1536 # ffffffffc0204f1a <user_main>
 {
-ffffffffc020491e:	e406                	sd	ra,8(sp)
+ffffffffc0204922:	e406                	sd	ra,8(sp)
     if ((pid = kernel_thread(user_main, NULL, 0)) <= 0)
-ffffffffc0204920:	b0fff0ef          	jal	ra,ffffffffc020442e <kernel_thread>
-ffffffffc0204924:	00a04563          	bgtz	a0,ffffffffc020492e <init_main+0x1e>
-ffffffffc0204928:	a805                	j	ffffffffc0204958 <init_main+0x48>
+ffffffffc0204924:	acfff0ef          	jal	ra,ffffffffc02043f2 <kernel_thread>
+ffffffffc0204928:	00a04563          	bgtz	a0,ffffffffc0204932 <init_main+0x1e>
+ffffffffc020492c:	a03d                	j	ffffffffc020495a <init_main+0x46>
         panic("create user_main failed.\n");
     }
 
     while (do_wait(0, NULL) == 0)
     {
         schedule();
-ffffffffc020492a:	724000ef          	jal	ra,ffffffffc020504e <schedule>
+ffffffffc020492e:	00d000ef          	jal	ra,ffffffffc020513a <schedule>
     if (code_store != NULL)
-ffffffffc020492e:	4581                	li	a1,0
-ffffffffc0204930:	4501                	li	a0,0
-ffffffffc0204932:	e0dff0ef          	jal	ra,ffffffffc020473e <do_wait.part.0>
+ffffffffc0204932:	4581                	li	a1,0
+ffffffffc0204934:	4501                	li	a0,0
+ffffffffc0204936:	dd3ff0ef          	jal	ra,ffffffffc0204708 <do_wait.part.0>
     while (do_wait(0, NULL) == 0)
-ffffffffc0204936:	d975                	beqz	a0,ffffffffc020492a <init_main+0x1a>
+ffffffffc020493a:	d975                	beqz	a0,ffffffffc020492e <init_main+0x1a>
     }
 
     cprintf("all user-mode processes have quit.\n");
-ffffffffc0204938:	00002517          	auipc	a0,0x2
-ffffffffc020493c:	68050513          	addi	a0,a0,1664 # ffffffffc0206fb8 <default_pmm_manager+0xc00>
-ffffffffc0204940:	855fb0ef          	jal	ra,ffffffffc0200194 <cprintf>
-    // init check memory pass
+ffffffffc020493c:	00002517          	auipc	a0,0x2
+ffffffffc0204940:	76c50513          	addi	a0,a0,1900 # ffffffffc02070a8 <default_pmm_manager+0xc00>
+ffffffffc0204944:	851fb0ef          	jal	ra,ffffffffc0200194 <cprintf>
+    // 输出初始化阶段的内存检查结果。
     cprintf("init check memory pass.\n");
-ffffffffc0204944:	00002517          	auipc	a0,0x2
-ffffffffc0204948:	69c50513          	addi	a0,a0,1692 # ffffffffc0206fe0 <default_pmm_manager+0xc28>
-ffffffffc020494c:	849fb0ef          	jal	ra,ffffffffc0200194 <cprintf>
-    return 0;
-}
-ffffffffc0204950:	60a2                	ld	ra,8(sp)
-ffffffffc0204952:	4501                	li	a0,0
-ffffffffc0204954:	0141                	addi	sp,sp,16
-ffffffffc0204956:	8082                	ret
+ffffffffc0204948:	00002517          	auipc	a0,0x2
+ffffffffc020494c:	78850513          	addi	a0,a0,1928 # ffffffffc02070d0 <default_pmm_manager+0xc28>
+ffffffffc0204950:	845fb0ef          	jal	ra,ffffffffc0200194 <cprintf>
+    // initproc 需持续运行，以便接管并回收后续出现的孤儿进程。
+    for (;;)
+    {
+        schedule();
+ffffffffc0204954:	7e6000ef          	jal	ra,ffffffffc020513a <schedule>
+    for (;;)
+ffffffffc0204958:	bff5                	j	ffffffffc0204954 <init_main+0x40>
         panic("create user_main failed.\n");
-ffffffffc0204958:	00002617          	auipc	a2,0x2
-ffffffffc020495c:	64060613          	addi	a2,a2,1600 # ffffffffc0206f98 <default_pmm_manager+0xbe0>
-ffffffffc0204960:	39300593          	li	a1,915
-ffffffffc0204964:	00002517          	auipc	a0,0x2
-ffffffffc0204968:	50c50513          	addi	a0,a0,1292 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc020496c:	ae3fb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020495a:	00002617          	auipc	a2,0x2
+ffffffffc020495e:	72e60613          	addi	a2,a2,1838 # ffffffffc0207088 <default_pmm_manager+0xbe0>
+ffffffffc0204962:	3b000593          	li	a1,944
+ffffffffc0204966:	00002517          	auipc	a0,0x2
+ffffffffc020496a:	5fa50513          	addi	a0,a0,1530 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc020496e:	ae1fb0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0204970 <do_yield>:
+ffffffffc0204972 <do_yield>:
     current->need_resched = 1;
-ffffffffc0204970:	000a6797          	auipc	a5,0xa6
-ffffffffc0204974:	ed87b783          	ld	a5,-296(a5) # ffffffffc02aa848 <current>
-ffffffffc0204978:	4705                	li	a4,1
-ffffffffc020497a:	ef98                	sd	a4,24(a5)
+ffffffffc0204972:	000a6797          	auipc	a5,0xa6
+ffffffffc0204976:	e6e7b783          	ld	a5,-402(a5) # ffffffffc02aa7e0 <current>
+ffffffffc020497a:	4705                	li	a4,1
+ffffffffc020497c:	ef98                	sd	a4,24(a5)
 }
-ffffffffc020497c:	4501                	li	a0,0
-ffffffffc020497e:	8082                	ret
+ffffffffc020497e:	4501                	li	a0,0
+ffffffffc0204980:	8082                	ret
 
-ffffffffc0204980 <do_kill>:
+ffffffffc0204982 <do_kill>:
 {
-ffffffffc0204980:	1141                	addi	sp,sp,-16
+ffffffffc0204982:	7179                	addi	sp,sp,-48
+ffffffffc0204984:	f022                	sd	s0,32(sp)
+ffffffffc0204986:	f406                	sd	ra,40(sp)
+ffffffffc0204988:	ec26                	sd	s1,24(sp)
+ffffffffc020498a:	e84a                	sd	s2,16(sp)
+ffffffffc020498c:	842a                	mv	s0,a0
+    if (read_csr(sstatus) & SSTATUS_SIE)
+ffffffffc020498e:	100027f3          	csrr	a5,sstatus
+ffffffffc0204992:	8b89                	andi	a5,a5,2
     if (0 < pid && pid < MAX_PID)
-ffffffffc0204982:	6789                	lui	a5,0x2
-{
-ffffffffc0204984:	e406                	sd	ra,8(sp)
-ffffffffc0204986:	e022                	sd	s0,0(sp)
-    if (0 < pid && pid < MAX_PID)
-ffffffffc0204988:	fff5071b          	addiw	a4,a0,-1
-ffffffffc020498c:	17f9                	addi	a5,a5,-2
-ffffffffc020498e:	02e7e963          	bltu	a5,a4,ffffffffc02049c0 <do_kill+0x40>
+ffffffffc0204994:	2501                	sext.w	a0,a0
+ffffffffc0204996:	fff4049b          	addiw	s1,s0,-1
+ffffffffc020499a:	ebc9                	bnez	a5,ffffffffc0204a2c <do_kill+0xaa>
+ffffffffc020499c:	6789                	lui	a5,0x2
+ffffffffc020499e:	17f9                	addi	a5,a5,-2
+    return 0;
+ffffffffc02049a0:	4901                	li	s2,0
+ffffffffc02049a2:	0697ed63          	bltu	a5,s1,ffffffffc0204a1c <do_kill+0x9a>
         list_entry_t *list = hash_list + pid_hashfn(pid), *le = list;
-ffffffffc0204992:	842a                	mv	s0,a0
-ffffffffc0204994:	45a9                	li	a1,10
-ffffffffc0204996:	2501                	sext.w	a0,a0
-ffffffffc0204998:	7f0000ef          	jal	ra,ffffffffc0205188 <hash32>
-ffffffffc020499c:	02051793          	slli	a5,a0,0x20
-ffffffffc02049a0:	01c7d513          	srli	a0,a5,0x1c
-ffffffffc02049a4:	000a2797          	auipc	a5,0xa2
-ffffffffc02049a8:	e2c78793          	addi	a5,a5,-468 # ffffffffc02a67d0 <hash_list>
-ffffffffc02049ac:	953e                	add	a0,a0,a5
-ffffffffc02049ae:	87aa                	mv	a5,a0
+ffffffffc02049a6:	45a9                	li	a1,10
+ffffffffc02049a8:	0cd000ef          	jal	ra,ffffffffc0205274 <hash32>
+ffffffffc02049ac:	02051793          	slli	a5,a0,0x20
+ffffffffc02049b0:	01c7d513          	srli	a0,a5,0x1c
+ffffffffc02049b4:	000a2797          	auipc	a5,0xa2
+ffffffffc02049b8:	db478793          	addi	a5,a5,-588 # ffffffffc02a6768 <hash_list>
+ffffffffc02049bc:	953e                	add	a0,a0,a5
+ffffffffc02049be:	87aa                	mv	a5,a0
         while ((le = list_next(le)) != list)
-ffffffffc02049b0:	a029                	j	ffffffffc02049ba <do_kill+0x3a>
+ffffffffc02049c0:	a029                	j	ffffffffc02049ca <do_kill+0x48>
             if (proc->pid == pid)
-ffffffffc02049b2:	f2c7a703          	lw	a4,-212(a5)
-ffffffffc02049b6:	00870b63          	beq	a4,s0,ffffffffc02049cc <do_kill+0x4c>
+ffffffffc02049c2:	f2c7a703          	lw	a4,-212(a5)
+ffffffffc02049c6:	02870163          	beq	a4,s0,ffffffffc02049e8 <do_kill+0x66>
     return listelm->next;
-ffffffffc02049ba:	679c                	ld	a5,8(a5)
+ffffffffc02049ca:	679c                	ld	a5,8(a5)
         while ((le = list_next(le)) != list)
-ffffffffc02049bc:	fef51be3          	bne	a0,a5,ffffffffc02049b2 <do_kill+0x32>
-    return -E_INVAL;
-ffffffffc02049c0:	5475                	li	s0,-3
+ffffffffc02049cc:	fef51be3          	bne	a0,a5,ffffffffc02049c2 <do_kill+0x40>
+    int ret = -E_INVAL;
+ffffffffc02049d0:	5475                	li	s0,-3
+    if (flag)
+ffffffffc02049d2:	00090463          	beqz	s2,ffffffffc02049da <do_kill+0x58>
+        intr_enable();
+ffffffffc02049d6:	f99fb0ef          	jal	ra,ffffffffc020096e <intr_enable>
 }
-ffffffffc02049c2:	60a2                	ld	ra,8(sp)
-ffffffffc02049c4:	8522                	mv	a0,s0
-ffffffffc02049c6:	6402                	ld	s0,0(sp)
-ffffffffc02049c8:	0141                	addi	sp,sp,16
-ffffffffc02049ca:	8082                	ret
+ffffffffc02049da:	70a2                	ld	ra,40(sp)
+ffffffffc02049dc:	8522                	mv	a0,s0
+ffffffffc02049de:	7402                	ld	s0,32(sp)
+ffffffffc02049e0:	64e2                	ld	s1,24(sp)
+ffffffffc02049e2:	6942                	ld	s2,16(sp)
+ffffffffc02049e4:	6145                	addi	sp,sp,48
+ffffffffc02049e6:	8082                	ret
         if (!(proc->flags & PF_EXITING))
-ffffffffc02049cc:	fd87a703          	lw	a4,-40(a5)
-ffffffffc02049d0:	00177693          	andi	a3,a4,1
-ffffffffc02049d4:	e295                	bnez	a3,ffffffffc02049f8 <do_kill+0x78>
-            if (proc->wait_state & WT_INTERRUPTED)
-ffffffffc02049d6:	4bd4                	lw	a3,20(a5)
+ffffffffc02049e8:	fd87a703          	lw	a4,-40(a5)
+        ret = -E_KILLED;
+ffffffffc02049ec:	545d                	li	s0,-9
+        if (!(proc->flags & PF_EXITING))
+ffffffffc02049ee:	00177693          	andi	a3,a4,1
+ffffffffc02049f2:	f2e5                	bnez	a3,ffffffffc02049d2 <do_kill+0x50>
+            if (proc->state == PROC_SLEEPING &&
+ffffffffc02049f4:	f287a683          	lw	a3,-216(a5)
             proc->flags |= PF_EXITING;
-ffffffffc02049d8:	00176713          	ori	a4,a4,1
-ffffffffc02049dc:	fce7ac23          	sw	a4,-40(a5)
-            return 0;
-ffffffffc02049e0:	4401                	li	s0,0
-            if (proc->wait_state & WT_INTERRUPTED)
-ffffffffc02049e2:	fe06d0e3          	bgez	a3,ffffffffc02049c2 <do_kill+0x42>
+ffffffffc02049f8:	00176713          	ori	a4,a4,1
+ffffffffc02049fc:	fce7ac23          	sw	a4,-40(a5)
+            if (proc->state == PROC_SLEEPING &&
+ffffffffc0204a00:	4705                	li	a4,1
+            ret = 0;
+ffffffffc0204a02:	4401                	li	s0,0
+            if (proc->state == PROC_SLEEPING &&
+ffffffffc0204a04:	fce697e3          	bne	a3,a4,ffffffffc02049d2 <do_kill+0x50>
+ffffffffc0204a08:	4bd8                	lw	a4,20(a5)
+ffffffffc0204a0a:	fc0754e3          	bgez	a4,ffffffffc02049d2 <do_kill+0x50>
                 wakeup_proc(proc);
-ffffffffc02049e6:	f2878513          	addi	a0,a5,-216
-ffffffffc02049ea:	5e4000ef          	jal	ra,ffffffffc0204fce <wakeup_proc>
+ffffffffc0204a0e:	f2878513          	addi	a0,a5,-216
+ffffffffc0204a12:	6a8000ef          	jal	ra,ffffffffc02050ba <wakeup_proc>
+    if (flag)
+ffffffffc0204a16:	fc0910e3          	bnez	s2,ffffffffc02049d6 <do_kill+0x54>
+ffffffffc0204a1a:	b7c1                	j	ffffffffc02049da <do_kill+0x58>
+    int ret = -E_INVAL;
+ffffffffc0204a1c:	5475                	li	s0,-3
 }
-ffffffffc02049ee:	60a2                	ld	ra,8(sp)
-ffffffffc02049f0:	8522                	mv	a0,s0
-ffffffffc02049f2:	6402                	ld	s0,0(sp)
-ffffffffc02049f4:	0141                	addi	sp,sp,16
-ffffffffc02049f6:	8082                	ret
-        return -E_KILLED;
-ffffffffc02049f8:	545d                	li	s0,-9
-ffffffffc02049fa:	b7e1                	j	ffffffffc02049c2 <do_kill+0x42>
+ffffffffc0204a1e:	70a2                	ld	ra,40(sp)
+ffffffffc0204a20:	8522                	mv	a0,s0
+ffffffffc0204a22:	7402                	ld	s0,32(sp)
+ffffffffc0204a24:	64e2                	ld	s1,24(sp)
+ffffffffc0204a26:	6942                	ld	s2,16(sp)
+ffffffffc0204a28:	6145                	addi	sp,sp,48
+ffffffffc0204a2a:	8082                	ret
+ffffffffc0204a2c:	e42a                	sd	a0,8(sp)
+        intr_disable();
+ffffffffc0204a2e:	f47fb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+    if (0 < pid && pid < MAX_PID)
+ffffffffc0204a32:	6789                	lui	a5,0x2
+ffffffffc0204a34:	17f9                	addi	a5,a5,-2
+ffffffffc0204a36:	0097e563          	bltu	a5,s1,ffffffffc0204a40 <do_kill+0xbe>
+        return 1;
+ffffffffc0204a3a:	6522                	ld	a0,8(sp)
+ffffffffc0204a3c:	4905                	li	s2,1
+ffffffffc0204a3e:	b7a5                	j	ffffffffc02049a6 <do_kill+0x24>
+    int ret = -E_INVAL;
+ffffffffc0204a40:	5475                	li	s0,-3
+ffffffffc0204a42:	bf51                	j	ffffffffc02049d6 <do_kill+0x54>
 
-ffffffffc02049fc <do_execve>:
+ffffffffc0204a44 <do_execve>:
     struct mm_struct *mm = current->mm;
-ffffffffc02049fc:	000a6797          	auipc	a5,0xa6
-ffffffffc0204a00:	e4c78793          	addi	a5,a5,-436 # ffffffffc02aa848 <current>
-ffffffffc0204a04:	639c                	ld	a5,0(a5)
+ffffffffc0204a44:	000a6797          	auipc	a5,0xa6
+ffffffffc0204a48:	d9c78793          	addi	a5,a5,-612 # ffffffffc02aa7e0 <current>
+ffffffffc0204a4c:	639c                	ld	a5,0(a5)
 {
-ffffffffc0204a06:	7175                	addi	sp,sp,-144
-ffffffffc0204a08:	fca6                	sd	s1,120(sp)
+ffffffffc0204a4e:	7135                	addi	sp,sp,-160
+ffffffffc0204a50:	e14a                	sd	s2,128(sp)
+ffffffffc0204a52:	ed06                	sd	ra,152(sp)
+ffffffffc0204a54:	e922                	sd	s0,144(sp)
+ffffffffc0204a56:	e526                	sd	s1,136(sp)
+ffffffffc0204a58:	fcce                	sd	s3,120(sp)
+ffffffffc0204a5a:	f8d2                	sd	s4,112(sp)
+ffffffffc0204a5c:	f4d6                	sd	s5,104(sp)
+ffffffffc0204a5e:	f0da                	sd	s6,96(sp)
+ffffffffc0204a60:	ecde                	sd	s7,88(sp)
+ffffffffc0204a62:	e8e2                	sd	s8,80(sp)
+ffffffffc0204a64:	e4e6                	sd	s9,72(sp)
+ffffffffc0204a66:	e0ea                	sd	s10,64(sp)
+ffffffffc0204a68:	fc6e                	sd	s11,56(sp)
+ffffffffc0204a6a:	e432                	sd	a2,8(sp)
+ffffffffc0204a6c:	e836                	sd	a3,16(sp)
     struct mm_struct *mm = current->mm;
-ffffffffc0204a0a:	7784                	ld	s1,40(a5)
-{
-ffffffffc0204a0c:	e122                	sd	s0,128(sp)
-ffffffffc0204a0e:	f8ca                	sd	s2,112(sp)
-ffffffffc0204a10:	f46e                	sd	s11,40(sp)
-ffffffffc0204a12:	892a                	mv	s2,a0
-ffffffffc0204a14:	8db2                	mv	s11,a2
-ffffffffc0204a16:	842e                	mv	s0,a1
-    if (!user_mem_check(mm, (uintptr_t)name, len, 0))
-ffffffffc0204a18:	862e                	mv	a2,a1
-ffffffffc0204a1a:	4681                	li	a3,0
-ffffffffc0204a1c:	85aa                	mv	a1,a0
-ffffffffc0204a1e:	8526                	mv	a0,s1
-{
-ffffffffc0204a20:	e506                	sd	ra,136(sp)
-ffffffffc0204a22:	f4ce                	sd	s3,104(sp)
-ffffffffc0204a24:	f0d2                	sd	s4,96(sp)
-ffffffffc0204a26:	ecd6                	sd	s5,88(sp)
-ffffffffc0204a28:	e8da                	sd	s6,80(sp)
-ffffffffc0204a2a:	e4de                	sd	s7,72(sp)
-ffffffffc0204a2c:	e0e2                	sd	s8,64(sp)
-ffffffffc0204a2e:	fc66                	sd	s9,56(sp)
-ffffffffc0204a30:	f86a                	sd	s10,48(sp)
-ffffffffc0204a32:	e46e                	sd	s11,8(sp)
-    if (!user_mem_check(mm, (uintptr_t)name, len, 0))
-ffffffffc0204a34:	c2eff0ef          	jal	ra,ffffffffc0203e62 <user_mem_check>
-ffffffffc0204a38:	30050363          	beqz	a0,ffffffffc0204d3e <do_execve+0x342>
+ffffffffc0204a6e:	0287b903          	ld	s2,40(a5)
+    if (name == NULL || len == 0 || len > PROC_NAME_LEN ||
+ffffffffc0204a72:	3a050d63          	beqz	a0,ffffffffc0204e2c <do_execve+0x3e8>
+ffffffffc0204a76:	fff58793          	addi	a5,a1,-1
+ffffffffc0204a7a:	4739                	li	a4,14
+ffffffffc0204a7c:	84ae                	mv	s1,a1
+ffffffffc0204a7e:	3af76763          	bltu	a4,a5,ffffffffc0204e2c <do_execve+0x3e8>
+ffffffffc0204a82:	842a                	mv	s0,a0
+        !user_mem_check(mm, (uintptr_t)name, len, 0))
+ffffffffc0204a84:	862e                	mv	a2,a1
+ffffffffc0204a86:	4681                	li	a3,0
+ffffffffc0204a88:	85aa                	mv	a1,a0
+ffffffffc0204a8a:	854a                	mv	a0,s2
+ffffffffc0204a8c:	ba6ff0ef          	jal	ra,ffffffffc0203e32 <user_mem_check>
+    if (name == NULL || len == 0 || len > PROC_NAME_LEN ||
+ffffffffc0204a90:	38050e63          	beqz	a0,ffffffffc0204e2c <do_execve+0x3e8>
     memset(local_name, 0, sizeof(local_name));
-ffffffffc0204a3c:	4641                	li	a2,16
-ffffffffc0204a3e:	4581                	li	a1,0
-ffffffffc0204a40:	0808                	addi	a0,sp,16
-ffffffffc0204a42:	3ed000ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0204a94:	4641                	li	a2,16
+ffffffffc0204a96:	4581                	li	a1,0
+ffffffffc0204a98:	1008                	addi	a0,sp,32
+ffffffffc0204a9a:	481000ef          	jal	ra,ffffffffc020571a <memset>
     memcpy(local_name, name, len);
-ffffffffc0204a46:	47bd                	li	a5,15
-ffffffffc0204a48:	8622                	mv	a2,s0
-ffffffffc0204a4a:	2087e463          	bltu	a5,s0,ffffffffc0204c52 <do_execve+0x256>
-ffffffffc0204a4e:	85ca                	mv	a1,s2
-ffffffffc0204a50:	0808                	addi	a0,sp,16
-ffffffffc0204a52:	3ef000ef          	jal	ra,ffffffffc0205640 <memcpy>
+ffffffffc0204a9e:	8626                	mv	a2,s1
+ffffffffc0204aa0:	85a2                	mv	a1,s0
+ffffffffc0204aa2:	1008                	addi	a0,sp,32
+ffffffffc0204aa4:	489000ef          	jal	ra,ffffffffc020572c <memcpy>
     if (mm != NULL)
-ffffffffc0204a56:	20048563          	beqz	s1,ffffffffc0204c60 <do_execve+0x264>
+ffffffffc0204aa8:	2e090463          	beqz	s2,ffffffffc0204d90 <do_execve+0x34c>
         write_csr(satp, ((uint64_t)SATP_MODE_SV39 << 60) |
-ffffffffc0204a5a:	000a6797          	auipc	a5,0xa6
-ffffffffc0204a5e:	db67b783          	ld	a5,-586(a5) # ffffffffc02aa810 <boot_pgdir_pa>
-ffffffffc0204a62:	577d                	li	a4,-1
-ffffffffc0204a64:	177e                	slli	a4,a4,0x3f
-ffffffffc0204a66:	83b1                	srli	a5,a5,0xc
-ffffffffc0204a68:	8fd9                	or	a5,a5,a4
-ffffffffc0204a6a:	18079073          	csrw	satp,a5
+ffffffffc0204aac:	000a6797          	auipc	a5,0xa6
+ffffffffc0204ab0:	cfc7b783          	ld	a5,-772(a5) # ffffffffc02aa7a8 <boot_pgdir_pa>
+ffffffffc0204ab4:	577d                	li	a4,-1
+ffffffffc0204ab6:	177e                	slli	a4,a4,0x3f
+ffffffffc0204ab8:	83b1                	srli	a5,a5,0xc
+ffffffffc0204aba:	8fd9                	or	a5,a5,a4
+ffffffffc0204abc:	18079073          	csrw	satp,a5
     asm volatile("sfence.vma");
-ffffffffc0204a6e:	12000073          	sfence.vma
-ffffffffc0204a72:	589c                	lw	a5,48(s1)
-ffffffffc0204a74:	fff7871b          	addiw	a4,a5,-1
-ffffffffc0204a78:	d898                	sw	a4,48(s1)
+ffffffffc0204ac0:	12000073          	sfence.vma
+ffffffffc0204ac4:	03092783          	lw	a5,48(s2)
+ffffffffc0204ac8:	fff7871b          	addiw	a4,a5,-1
+ffffffffc0204acc:	02e92823          	sw	a4,48(s2)
         if (mm_count_dec(mm) == 0)
-ffffffffc0204a7a:	22070963          	beqz	a4,ffffffffc0204cac <do_execve+0x2b0>
+ffffffffc0204ad0:	2a070663          	beqz	a4,ffffffffc0204d7c <do_execve+0x338>
         current->mm = NULL;
-ffffffffc0204a7e:	000a6797          	auipc	a5,0xa6
-ffffffffc0204a82:	dca78793          	addi	a5,a5,-566 # ffffffffc02aa848 <current>
-ffffffffc0204a86:	639c                	ld	a5,0(a5)
-ffffffffc0204a88:	0207b423          	sd	zero,40(a5)
+ffffffffc0204ad4:	000a6797          	auipc	a5,0xa6
+ffffffffc0204ad8:	d0c78793          	addi	a5,a5,-756 # ffffffffc02aa7e0 <current>
+ffffffffc0204adc:	639c                	ld	a5,0(a5)
+ffffffffc0204ade:	0207b423          	sd	zero,40(a5)
+    if (binary == NULL || size < sizeof(struct elfhdr))
+ffffffffc0204ae2:	66a2                	ld	a3,8(sp)
+ffffffffc0204ae4:	34068263          	beqz	a3,ffffffffc0204e28 <do_execve+0x3e4>
+ffffffffc0204ae8:	6642                	ld	a2,16(sp)
+ffffffffc0204aea:	03f00793          	li	a5,63
+ffffffffc0204aee:	32c7fd63          	bgeu	a5,a2,ffffffffc0204e28 <do_execve+0x3e4>
+    if (elf->e_magic != ELF_MAGIC ||
+ffffffffc0204af2:	4298                	lw	a4,0(a3)
+ffffffffc0204af4:	464c47b7          	lui	a5,0x464c4
+ffffffffc0204af8:	57f78793          	addi	a5,a5,1407 # 464c457f <_binary_obj___user_exit_out_size+0x464b944f>
+ffffffffc0204afc:	32f71663          	bne	a4,a5,ffffffffc0204e28 <do_execve+0x3e4>
+ffffffffc0204b00:	0366d703          	lhu	a4,54(a3)
+ffffffffc0204b04:	03800793          	li	a5,56
+ffffffffc0204b08:	32f71063          	bne	a4,a5,ffffffffc0204e28 <do_execve+0x3e4>
+        elf->e_phoff > size ||
+ffffffffc0204b0c:	729c                	ld	a5,32(a3)
+        elf->e_phentsize != sizeof(struct proghdr) ||
+ffffffffc0204b0e:	30f66d63          	bltu	a2,a5,ffffffffc0204e28 <do_execve+0x3e4>
+        elf->e_phnum > (size - elf->e_phoff) / sizeof(struct proghdr) ||
+ffffffffc0204b12:	40f607b3          	sub	a5,a2,a5
+ffffffffc0204b16:	02e7d7b3          	divu	a5,a5,a4
+ffffffffc0204b1a:	0386d703          	lhu	a4,56(a3)
+        elf->e_phoff > size ||
+ffffffffc0204b1e:	30e7e563          	bltu	a5,a4,ffffffffc0204e28 <do_execve+0x3e4>
+        !USER_ACCESS(elf->e_entry, elf->e_entry + 1))
+ffffffffc0204b22:	6e94                	ld	a3,24(a3)
+ffffffffc0204b24:	ffe007b7          	lui	a5,0xffe00
+        elf->e_phnum > (size - elf->e_phoff) / sizeof(struct proghdr) ||
+ffffffffc0204b28:	7fe00737          	lui	a4,0x7fe00
+        !USER_ACCESS(elf->e_entry, elf->e_entry + 1))
+ffffffffc0204b2c:	97b6                	add	a5,a5,a3
+        elf->e_phnum > (size - elf->e_phoff) / sizeof(struct proghdr) ||
+ffffffffc0204b2e:	2ee7fd63          	bgeu	a5,a4,ffffffffc0204e28 <do_execve+0x3e4>
     if ((mm = mm_create()) == NULL)
-ffffffffc0204a8c:	d61fe0ef          	jal	ra,ffffffffc02037ec <mm_create>
-ffffffffc0204a90:	84aa                	mv	s1,a0
-ffffffffc0204a92:	34050363          	beqz	a0,ffffffffc0204dd8 <do_execve+0x3dc>
+ffffffffc0204b32:	c8bfe0ef          	jal	ra,ffffffffc02037bc <mm_create>
+ffffffffc0204b36:	842a                	mv	s0,a0
+ffffffffc0204b38:	3c050363          	beqz	a0,ffffffffc0204efe <do_execve+0x4ba>
     if ((page = alloc_page()) == NULL)
-ffffffffc0204a96:	4505                	li	a0,1
-ffffffffc0204a98:	aa6fd0ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
-ffffffffc0204a9c:	32050c63          	beqz	a0,ffffffffc0204dd4 <do_execve+0x3d8>
+ffffffffc0204b3c:	4505                	li	a0,1
+ffffffffc0204b3e:	a00fd0ef          	jal	ra,ffffffffc0201d3e <alloc_pages>
+ffffffffc0204b42:	3a050c63          	beqz	a0,ffffffffc0204efa <do_execve+0x4b6>
     return page - pages + nbase;
-ffffffffc0204aa0:	000a6b97          	auipc	s7,0xa6
-ffffffffc0204aa4:	d88b8b93          	addi	s7,s7,-632 # ffffffffc02aa828 <pages>
-ffffffffc0204aa8:	000bb683          	ld	a3,0(s7)
+ffffffffc0204b46:	000a6b17          	auipc	s6,0xa6
+ffffffffc0204b4a:	c7ab0b13          	addi	s6,s6,-902 # ffffffffc02aa7c0 <pages>
+ffffffffc0204b4e:	000b3683          	ld	a3,0(s6)
+ffffffffc0204b52:	00003a17          	auipc	s4,0x3
+ffffffffc0204b56:	a8ea3a03          	ld	s4,-1394(s4) # ffffffffc02075e0 <nbase>
     return KADDR(page2pa(page));
-ffffffffc0204aac:	000a6c17          	auipc	s8,0xa6
-ffffffffc0204ab0:	d74c0c13          	addi	s8,s8,-652 # ffffffffc02aa820 <npage>
+ffffffffc0204b5a:	000a6a97          	auipc	s5,0xa6
+ffffffffc0204b5e:	c5ea8a93          	addi	s5,s5,-930 # ffffffffc02aa7b8 <npage>
     return page - pages + nbase;
-ffffffffc0204ab4:	00003b17          	auipc	s6,0x3
-ffffffffc0204ab8:	a3cb3b03          	ld	s6,-1476(s6) # ffffffffc02074f0 <nbase>
-ffffffffc0204abc:	40d506b3          	sub	a3,a0,a3
-ffffffffc0204ac0:	8699                	srai	a3,a3,0x6
+ffffffffc0204b62:	40d506b3          	sub	a3,a0,a3
+ffffffffc0204b66:	8699                	srai	a3,a3,0x6
+ffffffffc0204b68:	96d2                	add	a3,a3,s4
     return KADDR(page2pa(page));
-ffffffffc0204ac2:	5a7d                	li	s4,-1
-ffffffffc0204ac4:	000c3783          	ld	a5,0(s8)
-    return page - pages + nbase;
-ffffffffc0204ac8:	96da                	add	a3,a3,s6
-    return KADDR(page2pa(page));
-ffffffffc0204aca:	00ca5a13          	srli	s4,s4,0xc
-ffffffffc0204ace:	0146f733          	and	a4,a3,s4
+ffffffffc0204b6a:	000ab703          	ld	a4,0(s5)
+ffffffffc0204b6e:	00c69793          	slli	a5,a3,0xc
+ffffffffc0204b72:	83b1                	srli	a5,a5,0xc
     return page2ppn(page) << PGSHIFT;
-ffffffffc0204ad2:	06b2                	slli	a3,a3,0xc
+ffffffffc0204b74:	06b2                	slli	a3,a3,0xc
     return KADDR(page2pa(page));
-ffffffffc0204ad4:	30f77563          	bgeu	a4,a5,ffffffffc0204dde <do_execve+0x3e2>
-ffffffffc0204ad8:	000a6a97          	auipc	s5,0xa6
-ffffffffc0204adc:	d68a8a93          	addi	s5,s5,-664 # ffffffffc02aa840 <va_pa_offset>
-ffffffffc0204ae0:	000ab403          	ld	s0,0(s5)
+ffffffffc0204b76:	34e7f663          	bgeu	a5,a4,ffffffffc0204ec2 <do_execve+0x47e>
+ffffffffc0204b7a:	000a6997          	auipc	s3,0xa6
+ffffffffc0204b7e:	c5e98993          	addi	s3,s3,-930 # ffffffffc02aa7d8 <va_pa_offset>
+ffffffffc0204b82:	0009b483          	ld	s1,0(s3)
     memcpy(pgdir, boot_pgdir_va, PGSIZE);
-ffffffffc0204ae4:	6605                	lui	a2,0x1
-ffffffffc0204ae6:	000a6597          	auipc	a1,0xa6
-ffffffffc0204aea:	d325b583          	ld	a1,-718(a1) # ffffffffc02aa818 <boot_pgdir_va>
-ffffffffc0204aee:	9436                	add	s0,s0,a3
-ffffffffc0204af0:	8522                	mv	a0,s0
-ffffffffc0204af2:	34f000ef          	jal	ra,ffffffffc0205640 <memcpy>
-    if (elf->e_magic != ELF_MAGIC)
-ffffffffc0204af6:	66a2                	ld	a3,8(sp)
-ffffffffc0204af8:	464c47b7          	lui	a5,0x464c4
-ffffffffc0204afc:	57f78793          	addi	a5,a5,1407 # 464c457f <_binary_obj___user_exit_out_size+0x464b944f>
-ffffffffc0204b00:	4298                	lw	a4,0(a3)
+ffffffffc0204b86:	6605                	lui	a2,0x1
+ffffffffc0204b88:	000a6597          	auipc	a1,0xa6
+ffffffffc0204b8c:	c285b583          	ld	a1,-984(a1) # ffffffffc02aa7b0 <boot_pgdir_va>
+ffffffffc0204b90:	94b6                	add	s1,s1,a3
+ffffffffc0204b92:	8526                	mv	a0,s1
+ffffffffc0204b94:	399000ef          	jal	ra,ffffffffc020572c <memcpy>
+    for (int i = 0; i < elf->e_phnum; i++, ph++)
+ffffffffc0204b98:	66a2                	ld	a3,8(sp)
+ffffffffc0204b9a:	e002                	sd	zero,0(sp)
+ffffffffc0204b9c:	0386d783          	lhu	a5,56(a3)
+    struct proghdr *ph = (struct proghdr *)(binary + elf->e_phoff);
+ffffffffc0204ba0:	0206b903          	ld	s2,32(a3)
     mm->pgdir = pgdir;
-ffffffffc0204b02:	ec80                	sd	s0,24(s1)
-    if (elf->e_magic != ELF_MAGIC)
-ffffffffc0204b04:	18f71263          	bne	a4,a5,ffffffffc0204c88 <do_execve+0x28c>
+ffffffffc0204ba4:	ec04                	sd	s1,24(s0)
     for (int i = 0; i < elf->e_phnum; i++, ph++)
-ffffffffc0204b08:	0386d783          	lhu	a5,56(a3)
-ffffffffc0204b0c:	873e                	mv	a4,a5
-ffffffffc0204b0e:	1a078963          	beqz	a5,ffffffffc0204cc0 <do_execve+0x2c4>
+ffffffffc0204ba6:	873e                	mv	a4,a5
     struct proghdr *ph = (struct proghdr *)(binary + elf->e_phoff);
-ffffffffc0204b12:	67a2                	ld	a5,8(sp)
+ffffffffc0204ba8:	9936                	add	s2,s2,a3
+    for (int i = 0; i < elf->e_phnum; i++, ph++)
+ffffffffc0204baa:	20078763          	beqz	a5,ffffffffc0204db8 <do_execve+0x374>
+ffffffffc0204bae:	5bfd                	li	s7,-1
         for (uintptr_t va = ROUNDDOWN(ph->p_va, PGSIZE); va < seg_end; va += PGSIZE)
-ffffffffc0204b14:	6905                	lui	s2,0x1
+ffffffffc0204bb0:	6485                	lui	s1,0x1
+ffffffffc0204bb2:	00cbdb93          	srli	s7,s7,0xc
+ffffffffc0204bb6:	a819                	j	ffffffffc0204bcc <do_execve+0x188>
     for (int i = 0; i < elf->e_phnum; i++, ph++)
-ffffffffc0204b16:	e002                	sd	zero,0(sp)
-    struct proghdr *ph = (struct proghdr *)(binary + elf->e_phoff);
-ffffffffc0204b18:	0207b983          	ld	s3,32(a5)
-ffffffffc0204b1c:	99be                	add	s3,s3,a5
-ffffffffc0204b1e:	a819                	j	ffffffffc0204b34 <do_execve+0x138>
-    for (int i = 0; i < elf->e_phnum; i++, ph++)
-ffffffffc0204b20:	6782                	ld	a5,0(sp)
-ffffffffc0204b22:	03898993          	addi	s3,s3,56 # 2038 <_binary_obj___user_faultread_out_size-0x7b88>
-ffffffffc0204b26:	0017869b          	addiw	a3,a5,1
-ffffffffc0204b2a:	e036                	sd	a3,0(sp)
-ffffffffc0204b2c:	0007079b          	sext.w	a5,a4
-ffffffffc0204b30:	18f6d863          	bge	a3,a5,ffffffffc0204cc0 <do_execve+0x2c4>
+ffffffffc0204bb8:	6782                	ld	a5,0(sp)
+ffffffffc0204bba:	03890913          	addi	s2,s2,56
+ffffffffc0204bbe:	0017869b          	addiw	a3,a5,1
+ffffffffc0204bc2:	e036                	sd	a3,0(sp)
+ffffffffc0204bc4:	0007079b          	sext.w	a5,a4
+ffffffffc0204bc8:	1ef6d863          	bge	a3,a5,ffffffffc0204db8 <do_execve+0x374>
         if (ph->p_type != ELF_PT_LOAD)
-ffffffffc0204b34:	0009a783          	lw	a5,0(s3)
-ffffffffc0204b38:	4685                	li	a3,1
-ffffffffc0204b3a:	fed793e3          	bne	a5,a3,ffffffffc0204b20 <do_execve+0x124>
-        if (ph->p_filesz > ph->p_memsz)
-ffffffffc0204b3e:	0289b603          	ld	a2,40(s3)
-ffffffffc0204b42:	0209b783          	ld	a5,32(s3)
-ffffffffc0204b46:	1ef66a63          	bltu	a2,a5,ffffffffc0204d3a <do_execve+0x33e>
+ffffffffc0204bcc:	00092783          	lw	a5,0(s2)
+ffffffffc0204bd0:	4685                	li	a3,1
+ffffffffc0204bd2:	fed793e3          	bne	a5,a3,ffffffffc0204bb8 <do_execve+0x174>
+        if (ph->p_filesz > ph->p_memsz || ph->p_offset > size ||
+ffffffffc0204bd6:	02093703          	ld	a4,32(s2)
+ffffffffc0204bda:	02893603          	ld	a2,40(s2)
+ffffffffc0204bde:	16e66663          	bltu	a2,a4,ffffffffc0204d4a <do_execve+0x306>
+ffffffffc0204be2:	00893783          	ld	a5,8(s2)
+ffffffffc0204be6:	66c2                	ld	a3,16(sp)
+ffffffffc0204be8:	16f6e163          	bltu	a3,a5,ffffffffc0204d4a <do_execve+0x306>
+            ph->p_filesz > size - ph->p_offset || ph->p_memsz == 0 ||
+ffffffffc0204bec:	40f687b3          	sub	a5,a3,a5
+        if (ph->p_filesz > ph->p_memsz || ph->p_offset > size ||
+ffffffffc0204bf0:	14e7ed63          	bltu	a5,a4,ffffffffc0204d4a <do_execve+0x306>
+            ph->p_filesz > size - ph->p_offset || ph->p_memsz == 0 ||
+ffffffffc0204bf4:	14060b63          	beqz	a2,ffffffffc0204d4a <do_execve+0x306>
+            ph->p_va > USERTOP || ph->p_memsz > USERTOP - ph->p_va ||
+ffffffffc0204bf8:	01093583          	ld	a1,16(s2)
+ffffffffc0204bfc:	4785                	li	a5,1
+ffffffffc0204bfe:	01f79713          	slli	a4,a5,0x1f
+ffffffffc0204c02:	40b707b3          	sub	a5,a4,a1
+ffffffffc0204c06:	14c7e263          	bltu	a5,a2,ffffffffc0204d4a <do_execve+0x306>
+ffffffffc0204c0a:	ffe007b7          	lui	a5,0xffe00
+ffffffffc0204c0e:	97ae                	add	a5,a5,a1
+ffffffffc0204c10:	7fe006b7          	lui	a3,0x7fe00
+ffffffffc0204c14:	12f6eb63          	bltu	a3,a5,ffffffffc0204d4a <do_execve+0x306>
+            !USER_ACCESS(ph->p_va, ph->p_va + ph->p_memsz))
+ffffffffc0204c18:	00b607b3          	add	a5,a2,a1
+ffffffffc0204c1c:	12f5f763          	bgeu	a1,a5,ffffffffc0204d4a <do_execve+0x306>
+ffffffffc0204c20:	12f76563          	bltu	a4,a5,ffffffffc0204d4a <do_execve+0x306>
         if (ph->p_flags & ELF_PF_X)
-ffffffffc0204b4a:	0049a783          	lw	a5,4(s3)
-ffffffffc0204b4e:	0017f693          	andi	a3,a5,1
-ffffffffc0204b52:	c291                	beqz	a3,ffffffffc0204b56 <do_execve+0x15a>
+ffffffffc0204c24:	00492783          	lw	a5,4(s2)
+ffffffffc0204c28:	0017f693          	andi	a3,a5,1
+        if (ph->p_flags & ELF_PF_W)
+ffffffffc0204c2c:	0027f713          	andi	a4,a5,2
+        if (ph->p_flags & ELF_PF_R)
+ffffffffc0204c30:	8b91                	andi	a5,a5,4
+        if (ph->p_flags & ELF_PF_X)
+ffffffffc0204c32:	10068663          	beqz	a3,ffffffffc0204d3e <do_execve+0x2fa>
+        if (ph->p_flags & ELF_PF_W)
+ffffffffc0204c36:	12070763          	beqz	a4,ffffffffc0204d64 <do_execve+0x320>
             vm_flags |= VM_EXEC;
-ffffffffc0204b54:	4691                	li	a3,4
-        if (ph->p_flags & ELF_PF_W)
-ffffffffc0204b56:	0027f713          	andi	a4,a5,2
-        if (ph->p_flags & ELF_PF_R)
-ffffffffc0204b5a:	8b91                	andi	a5,a5,4
-        if (ph->p_flags & ELF_PF_W)
-ffffffffc0204b5c:	14070063          	beqz	a4,ffffffffc0204c9c <do_execve+0x2a0>
-            vm_flags |= VM_WRITE;
-ffffffffc0204b60:	0026e693          	ori	a3,a3,2
-        if (ph->p_flags & ELF_PF_R)
-ffffffffc0204b64:	12079d63          	bnez	a5,ffffffffc0204c9e <do_execve+0x2a2>
+ffffffffc0204c3a:	4691                	li	a3,4
             vm_flags |= VM_READ;
-ffffffffc0204b68:	0016e693          	ori	a3,a3,1
+ffffffffc0204c3c:	0036e693          	ori	a3,a3,3
         if ((ret = mm_map(mm, ph->p_va, ph->p_memsz, vm_flags, NULL)) != 0)
-ffffffffc0204b6c:	0109b583          	ld	a1,16(s3)
-ffffffffc0204b70:	4701                	li	a4,0
-ffffffffc0204b72:	8526                	mv	a0,s1
-ffffffffc0204b74:	e0bfe0ef          	jal	ra,ffffffffc020397e <mm_map>
-ffffffffc0204b78:	842a                	mv	s0,a0
-ffffffffc0204b7a:	1a051663          	bnez	a0,ffffffffc0204d26 <do_execve+0x32a>
+ffffffffc0204c40:	4701                	li	a4,0
+ffffffffc0204c42:	8522                	mv	a0,s0
+ffffffffc0204c44:	ec36                	sd	a3,24(sp)
+ffffffffc0204c46:	d09fe0ef          	jal	ra,ffffffffc020394e <mm_map>
+ffffffffc0204c4a:	66e2                	ld	a3,24(sp)
+ffffffffc0204c4c:	8c2a                	mv	s8,a0
+ffffffffc0204c4e:	0e051f63          	bnez	a0,ffffffffc0204d4c <do_execve+0x308>
+        if (vm_flags & VM_WRITE) perm |= PTE_W;
+ffffffffc0204c52:	4759                	li	a4,22
+ffffffffc0204c54:	0026f793          	andi	a5,a3,2
+ffffffffc0204c58:	8cba                	mv	s9,a4
+ffffffffc0204c5a:	e399                	bnez	a5,ffffffffc0204c60 <do_execve+0x21c>
+ffffffffc0204c5c:	47c9                	li	a5,18
+ffffffffc0204c5e:	8cbe                	mv	s9,a5
+        if (vm_flags & VM_EXEC) perm |= PTE_X;
+ffffffffc0204c60:	8a91                	andi	a3,a3,4
+ffffffffc0204c62:	c681                	beqz	a3,ffffffffc0204c6a <do_execve+0x226>
+ffffffffc0204c64:	008ce793          	ori	a5,s9,8
+ffffffffc0204c68:	8cbe                	mv	s9,a5
         uintptr_t seg_end = ph->p_va + ph->p_memsz;
-ffffffffc0204b7e:	0109bd03          	ld	s10,16(s3)
-ffffffffc0204b82:	0289b403          	ld	s0,40(s3)
+ffffffffc0204c6a:	01093d03          	ld	s10,16(s2)
+ffffffffc0204c6e:	02893c03          	ld	s8,40(s2)
         for (uintptr_t va = ROUNDDOWN(ph->p_va, PGSIZE); va < seg_end; va += PGSIZE)
-ffffffffc0204b86:	77fd                	lui	a5,0xfffff
-ffffffffc0204b88:	00fd7db3          	and	s11,s10,a5
+ffffffffc0204c72:	77fd                	lui	a5,0xfffff
+ffffffffc0204c74:	00fd7db3          	and	s11,s10,a5
         uintptr_t seg_end = ph->p_va + ph->p_memsz;
-ffffffffc0204b8c:	946a                	add	s0,s0,s10
+ffffffffc0204c78:	9c6a                	add	s8,s8,s10
         for (uintptr_t va = ROUNDDOWN(ph->p_va, PGSIZE); va < seg_end; va += PGSIZE)
-ffffffffc0204b8e:	008de663          	bltu	s11,s0,ffffffffc0204b9a <do_execve+0x19e>
-ffffffffc0204b92:	a889                	j	ffffffffc0204be4 <do_execve+0x1e8>
-ffffffffc0204b94:	9dca                	add	s11,s11,s2
-ffffffffc0204b96:	048df563          	bgeu	s11,s0,ffffffffc0204be0 <do_execve+0x1e4>
+ffffffffc0204c7a:	018de663          	bltu	s11,s8,ffffffffc0204c86 <do_execve+0x242>
+ffffffffc0204c7e:	a889                	j	ffffffffc0204cd0 <do_execve+0x28c>
+ffffffffc0204c80:	9da6                	add	s11,s11,s1
+ffffffffc0204c82:	058df563          	bgeu	s11,s8,ffffffffc0204ccc <do_execve+0x288>
             if (get_page(mm->pgdir, va, NULL) == NULL)
-ffffffffc0204b9a:	6c88                	ld	a0,24(s1)
-ffffffffc0204b9c:	4601                	li	a2,0
-ffffffffc0204b9e:	85ee                	mv	a1,s11
-ffffffffc0204ba0:	c7efd0ef          	jal	ra,ffffffffc020201e <get_page>
-ffffffffc0204ba4:	f965                	bnez	a0,ffffffffc0204b94 <do_execve+0x198>
-                struct Page *page = pgdir_alloc_page(mm->pgdir, va,
-ffffffffc0204ba6:	6c88                	ld	a0,24(s1)
-ffffffffc0204ba8:	4679                	li	a2,30
-ffffffffc0204baa:	85ee                	mv	a1,s11
-ffffffffc0204bac:	97ffe0ef          	jal	ra,ffffffffc020352a <pgdir_alloc_page>
+ffffffffc0204c86:	6c08                	ld	a0,24(s0)
+ffffffffc0204c88:	4601                	li	a2,0
+ffffffffc0204c8a:	85ee                	mv	a1,s11
+ffffffffc0204c8c:	b92fd0ef          	jal	ra,ffffffffc020201e <get_page>
+ffffffffc0204c90:	f965                	bnez	a0,ffffffffc0204c80 <do_execve+0x23c>
+                struct Page *page = pgdir_alloc_page(mm->pgdir, va, perm);
+ffffffffc0204c92:	6c08                	ld	a0,24(s0)
+ffffffffc0204c94:	8666                	mv	a2,s9
+ffffffffc0204c96:	85ee                	mv	a1,s11
+ffffffffc0204c98:	863fe0ef          	jal	ra,ffffffffc02034fa <pgdir_alloc_page>
                 if (page == NULL)
-ffffffffc0204bb0:	16050a63          	beqz	a0,ffffffffc0204d24 <do_execve+0x328>
+ffffffffc0204c9c:	18050063          	beqz	a0,ffffffffc0204e1c <do_execve+0x3d8>
     return page - pages + nbase;
-ffffffffc0204bb4:	000bb683          	ld	a3,0(s7)
+ffffffffc0204ca0:	000b3683          	ld	a3,0(s6)
     return KADDR(page2pa(page));
-ffffffffc0204bb8:	000c3703          	ld	a4,0(s8)
+ffffffffc0204ca4:	000ab703          	ld	a4,0(s5)
     return page - pages + nbase;
-ffffffffc0204bbc:	8d15                	sub	a0,a0,a3
-ffffffffc0204bbe:	8519                	srai	a0,a0,0x6
-ffffffffc0204bc0:	955a                	add	a0,a0,s6
+ffffffffc0204ca8:	8d15                	sub	a0,a0,a3
+ffffffffc0204caa:	8519                	srai	a0,a0,0x6
+ffffffffc0204cac:	9552                	add	a0,a0,s4
     return KADDR(page2pa(page));
-ffffffffc0204bc2:	014576b3          	and	a3,a0,s4
+ffffffffc0204cae:	017576b3          	and	a3,a0,s7
     return page2ppn(page) << PGSHIFT;
-ffffffffc0204bc6:	0532                	slli	a0,a0,0xc
+ffffffffc0204cb2:	0532                	slli	a0,a0,0xc
     return KADDR(page2pa(page));
-ffffffffc0204bc8:	20e6fa63          	bgeu	a3,a4,ffffffffc0204ddc <do_execve+0x3e0>
-ffffffffc0204bcc:	000ab703          	ld	a4,0(s5)
+ffffffffc0204cb4:	20e6f663          	bgeu	a3,a4,ffffffffc0204ec0 <do_execve+0x47c>
+ffffffffc0204cb8:	0009b703          	ld	a4,0(s3)
                 memset(page2kva(page), 0, PGSIZE);
-ffffffffc0204bd0:	6605                	lui	a2,0x1
-ffffffffc0204bd2:	4581                	li	a1,0
-ffffffffc0204bd4:	953a                	add	a0,a0,a4
+ffffffffc0204cbc:	6605                	lui	a2,0x1
+ffffffffc0204cbe:	4581                	li	a1,0
+ffffffffc0204cc0:	953a                	add	a0,a0,a4
         for (uintptr_t va = ROUNDDOWN(ph->p_va, PGSIZE); va < seg_end; va += PGSIZE)
-ffffffffc0204bd6:	9dca                	add	s11,s11,s2
+ffffffffc0204cc2:	9da6                	add	s11,s11,s1
                 memset(page2kva(page), 0, PGSIZE);
-ffffffffc0204bd8:	257000ef          	jal	ra,ffffffffc020562e <memset>
+ffffffffc0204cc4:	257000ef          	jal	ra,ffffffffc020571a <memset>
         for (uintptr_t va = ROUNDDOWN(ph->p_va, PGSIZE); va < seg_end; va += PGSIZE)
-ffffffffc0204bdc:	fa8defe3          	bltu	s11,s0,ffffffffc0204b9a <do_execve+0x19e>
+ffffffffc0204cc8:	fb8defe3          	bltu	s11,s8,ffffffffc0204c86 <do_execve+0x242>
         uintptr_t dst = ph->p_va;
-ffffffffc0204be0:	0109bd03          	ld	s10,16(s3)
+ffffffffc0204ccc:	01093d03          	ld	s10,16(s2)
         uintptr_t src = (uintptr_t)binary + ph->p_offset;
-ffffffffc0204be4:	0089b403          	ld	s0,8(s3)
-ffffffffc0204be8:	67a2                	ld	a5,8(sp)
+ffffffffc0204cd0:	00893c03          	ld	s8,8(s2)
+ffffffffc0204cd4:	67a2                	ld	a5,8(sp)
         size_t left = ph->p_filesz;
-ffffffffc0204bea:	0209bd83          	ld	s11,32(s3)
+ffffffffc0204cd6:	02093d83          	ld	s11,32(s2)
         uintptr_t src = (uintptr_t)binary + ph->p_offset;
-ffffffffc0204bee:	943e                	add	s0,s0,a5
+ffffffffc0204cda:	9c3e                	add	s8,s8,a5
         while (left > 0)
-ffffffffc0204bf0:	040d8e63          	beqz	s11,ffffffffc0204c4c <do_execve+0x250>
+ffffffffc0204cdc:	040d8e63          	beqz	s11,ffffffffc0204d38 <do_execve+0x2f4>
             struct Page *page = get_page(mm->pgdir, dst, NULL);
-ffffffffc0204bf4:	6c88                	ld	a0,24(s1)
-ffffffffc0204bf6:	4601                	li	a2,0
-ffffffffc0204bf8:	85ea                	mv	a1,s10
-ffffffffc0204bfa:	c24fd0ef          	jal	ra,ffffffffc020201e <get_page>
+ffffffffc0204ce0:	6c08                	ld	a0,24(s0)
+ffffffffc0204ce2:	4601                	li	a2,0
+ffffffffc0204ce4:	85ea                	mv	a1,s10
+ffffffffc0204ce6:	b38fd0ef          	jal	ra,ffffffffc020201e <get_page>
             assert(page != NULL);
-ffffffffc0204bfe:	1e050c63          	beqz	a0,ffffffffc0204df6 <do_execve+0x3fa>
+ffffffffc0204cea:	1e050863          	beqz	a0,ffffffffc0204eda <do_execve+0x496>
             size_t off = dst % PGSIZE;
-ffffffffc0204c02:	6785                	lui	a5,0x1
-ffffffffc0204c04:	17fd                	addi	a5,a5,-1
-ffffffffc0204c06:	00fd77b3          	and	a5,s10,a5
+ffffffffc0204cee:	6785                	lui	a5,0x1
+ffffffffc0204cf0:	17fd                	addi	a5,a5,-1
+ffffffffc0204cf2:	00fd77b3          	and	a5,s10,a5
             size_t n = (PGSIZE - off) < left ? (PGSIZE - off) : left;
-ffffffffc0204c0a:	40f90cb3          	sub	s9,s2,a5
-ffffffffc0204c0e:	019df363          	bgeu	s11,s9,ffffffffc0204c14 <do_execve+0x218>
-ffffffffc0204c12:	8cee                	mv	s9,s11
+ffffffffc0204cf6:	40f48cb3          	sub	s9,s1,a5
+ffffffffc0204cfa:	019df363          	bgeu	s11,s9,ffffffffc0204d00 <do_execve+0x2bc>
+ffffffffc0204cfe:	8cee                	mv	s9,s11
     return page - pages + nbase;
-ffffffffc0204c14:	000bb803          	ld	a6,0(s7)
+ffffffffc0204d00:	000b3803          	ld	a6,0(s6)
     return KADDR(page2pa(page));
-ffffffffc0204c18:	000c3583          	ld	a1,0(s8)
+ffffffffc0204d04:	000ab583          	ld	a1,0(s5)
     return page - pages + nbase;
-ffffffffc0204c1c:	41050533          	sub	a0,a0,a6
-ffffffffc0204c20:	8519                	srai	a0,a0,0x6
-ffffffffc0204c22:	955a                	add	a0,a0,s6
+ffffffffc0204d08:	41050533          	sub	a0,a0,a6
+ffffffffc0204d0c:	8519                	srai	a0,a0,0x6
+ffffffffc0204d0e:	9552                	add	a0,a0,s4
     return KADDR(page2pa(page));
-ffffffffc0204c24:	01457833          	and	a6,a0,s4
+ffffffffc0204d10:	01757833          	and	a6,a0,s7
     return page2ppn(page) << PGSHIFT;
-ffffffffc0204c28:	0532                	slli	a0,a0,0xc
+ffffffffc0204d14:	0532                	slli	a0,a0,0xc
     return KADDR(page2pa(page));
-ffffffffc0204c2a:	1ab87963          	bgeu	a6,a1,ffffffffc0204ddc <do_execve+0x3e0>
+ffffffffc0204d16:	1ab87563          	bgeu	a6,a1,ffffffffc0204ec0 <do_execve+0x47c>
             memcpy((void *)((uintptr_t)page2kva(page) + off), (void *)src, n);
-ffffffffc0204c2e:	000ab803          	ld	a6,0(s5)
-ffffffffc0204c32:	85a2                	mv	a1,s0
-ffffffffc0204c34:	8666                	mv	a2,s9
-ffffffffc0204c36:	97c2                	add	a5,a5,a6
-ffffffffc0204c38:	953e                	add	a0,a0,a5
+ffffffffc0204d1a:	0009b803          	ld	a6,0(s3)
+ffffffffc0204d1e:	85e2                	mv	a1,s8
+ffffffffc0204d20:	8666                	mv	a2,s9
+ffffffffc0204d22:	97c2                	add	a5,a5,a6
+ffffffffc0204d24:	953e                	add	a0,a0,a5
             left -= n;
-ffffffffc0204c3a:	419d8db3          	sub	s11,s11,s9
+ffffffffc0204d26:	419d8db3          	sub	s11,s11,s9
             memcpy((void *)((uintptr_t)page2kva(page) + off), (void *)src, n);
-ffffffffc0204c3e:	203000ef          	jal	ra,ffffffffc0205640 <memcpy>
+ffffffffc0204d2a:	203000ef          	jal	ra,ffffffffc020572c <memcpy>
             src += n;
-ffffffffc0204c42:	9466                	add	s0,s0,s9
+ffffffffc0204d2e:	9c66                	add	s8,s8,s9
             dst += n;
-ffffffffc0204c44:	9d66                	add	s10,s10,s9
+ffffffffc0204d30:	9d66                	add	s10,s10,s9
         while (left > 0)
-ffffffffc0204c46:	fa0d97e3          	bnez	s11,ffffffffc0204bf4 <do_execve+0x1f8>
-ffffffffc0204c4a:	67a2                	ld	a5,8(sp)
-ffffffffc0204c4c:	0387d703          	lhu	a4,56(a5) # 1038 <_binary_obj___user_faultread_out_size-0x8b88>
-ffffffffc0204c50:	bdc1                	j	ffffffffc0204b20 <do_execve+0x124>
-    memcpy(local_name, name, len);
-ffffffffc0204c52:	463d                	li	a2,15
-ffffffffc0204c54:	85ca                	mv	a1,s2
-ffffffffc0204c56:	0808                	addi	a0,sp,16
-ffffffffc0204c58:	1e9000ef          	jal	ra,ffffffffc0205640 <memcpy>
-    if (mm != NULL)
-ffffffffc0204c5c:	de049fe3          	bnez	s1,ffffffffc0204a5a <do_execve+0x5e>
-    if (current->mm != NULL)
-ffffffffc0204c60:	000a6797          	auipc	a5,0xa6
-ffffffffc0204c64:	be878793          	addi	a5,a5,-1048 # ffffffffc02aa848 <current>
-ffffffffc0204c68:	639c                	ld	a5,0(a5)
-ffffffffc0204c6a:	779c                	ld	a5,40(a5)
-ffffffffc0204c6c:	e20780e3          	beqz	a5,ffffffffc0204a8c <do_execve+0x90>
-        panic("load_icode: current->mm must be empty.\n");
-ffffffffc0204c70:	00002617          	auipc	a2,0x2
-ffffffffc0204c74:	39060613          	addi	a2,a2,912 # ffffffffc0207000 <default_pmm_manager+0xc48>
-ffffffffc0204c78:	27000593          	li	a1,624
-ffffffffc0204c7c:	00002517          	auipc	a0,0x2
-ffffffffc0204c80:	1f450513          	addi	a0,a0,500 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc0204c84:	fcafb0ef          	jal	ra,ffffffffc020044e <__panic>
-    put_pgdir(mm);
-ffffffffc0204c88:	8526                	mv	a0,s1
-ffffffffc0204c8a:	aecff0ef          	jal	ra,ffffffffc0203f76 <put_pgdir>
-    mm_destroy(mm);
-ffffffffc0204c8e:	8526                	mv	a0,s1
-ffffffffc0204c90:	c9dfe0ef          	jal	ra,ffffffffc020392c <mm_destroy>
-        ret = -E_INVAL_ELF;
-ffffffffc0204c94:	5461                	li	s0,-8
-    do_exit(ret);
-ffffffffc0204c96:	8522                	mv	a0,s0
-ffffffffc0204c98:	94fff0ef          	jal	ra,ffffffffc02045e6 <do_exit>
+ffffffffc0204d32:	fa0d97e3          	bnez	s11,ffffffffc0204ce0 <do_execve+0x29c>
+ffffffffc0204d36:	67a2                	ld	a5,8(sp)
+ffffffffc0204d38:	0387d703          	lhu	a4,56(a5) # 1038 <_binary_obj___user_faultread_out_size-0x8b80>
+ffffffffc0204d3c:	bdb5                	j	ffffffffc0204bb8 <do_execve+0x174>
+        if (ph->p_flags & ELF_PF_W)
+ffffffffc0204d3e:	ee071fe3          	bnez	a4,ffffffffc0204c3c <do_execve+0x1f8>
         if (ph->p_flags & ELF_PF_R)
-ffffffffc0204c9c:	c399                	beqz	a5,ffffffffc0204ca2 <do_execve+0x2a6>
+ffffffffc0204d42:	c781                	beqz	a5,ffffffffc0204d4a <do_execve+0x306>
             vm_flags |= VM_READ;
-ffffffffc0204c9e:	0016e693          	ori	a3,a3,1
-        if (vm_flags & VM_WRITE)
-ffffffffc0204ca2:	0026f793          	andi	a5,a3,2
-ffffffffc0204ca6:	ec0783e3          	beqz	a5,ffffffffc0204b6c <do_execve+0x170>
-ffffffffc0204caa:	bd7d                	j	ffffffffc0204b68 <do_execve+0x16c>
-            exit_mmap(mm);
-ffffffffc0204cac:	8526                	mv	a0,s1
-ffffffffc0204cae:	e1bfe0ef          	jal	ra,ffffffffc0203ac8 <exit_mmap>
-            put_pgdir(mm);
-ffffffffc0204cb2:	8526                	mv	a0,s1
-ffffffffc0204cb4:	ac2ff0ef          	jal	ra,ffffffffc0203f76 <put_pgdir>
-            mm_destroy(mm);
-ffffffffc0204cb8:	8526                	mv	a0,s1
-ffffffffc0204cba:	c73fe0ef          	jal	ra,ffffffffc020392c <mm_destroy>
-ffffffffc0204cbe:	b3c1                	j	ffffffffc0204a7e <do_execve+0x82>
-    if ((ret = mm_map(mm, ustack_top - USTACKSIZE, USTACKSIZE,
-ffffffffc0204cc0:	4701                	li	a4,0
-ffffffffc0204cc2:	46ad                	li	a3,11
-ffffffffc0204cc4:	00100637          	lui	a2,0x100
-ffffffffc0204cc8:	7ff005b7          	lui	a1,0x7ff00
-ffffffffc0204ccc:	8526                	mv	a0,s1
-ffffffffc0204cce:	cb1fe0ef          	jal	ra,ffffffffc020397e <mm_map>
-ffffffffc0204cd2:	842a                	mv	s0,a0
-ffffffffc0204cd4:	e929                	bnez	a0,ffffffffc0204d26 <do_execve+0x32a>
-ffffffffc0204cd6:	597d                	li	s2,-1
-    for (uintptr_t va = ustack_top - USTACKSIZE; va < ustack_top; va += PGSIZE)
-ffffffffc0204cd8:	4985                	li	s3,1
-ffffffffc0204cda:	7ff00d37          	lui	s10,0x7ff00
-ffffffffc0204cde:	00c95c93          	srli	s9,s2,0xc
-ffffffffc0204ce2:	01f99a13          	slli	s4,s3,0x1f
-ffffffffc0204ce6:	a80d                	j	ffffffffc0204d18 <do_execve+0x31c>
-    return page - pages + nbase;
-ffffffffc0204ce8:	000bb683          	ld	a3,0(s7)
-    return KADDR(page2pa(page));
-ffffffffc0204cec:	000c3783          	ld	a5,0(s8)
-    return page - pages + nbase;
-ffffffffc0204cf0:	40d506b3          	sub	a3,a0,a3
-ffffffffc0204cf4:	8699                	srai	a3,a3,0x6
-ffffffffc0204cf6:	96da                	add	a3,a3,s6
-    return KADDR(page2pa(page));
-ffffffffc0204cf8:	0196f733          	and	a4,a3,s9
-    return page2ppn(page) << PGSHIFT;
-ffffffffc0204cfc:	06b2                	slli	a3,a3,0xc
-    return KADDR(page2pa(page));
-ffffffffc0204cfe:	0ef77063          	bgeu	a4,a5,ffffffffc0204dde <do_execve+0x3e2>
-ffffffffc0204d02:	000ab503          	ld	a0,0(s5)
-        memset(page2kva(page), 0, PGSIZE);
-ffffffffc0204d06:	6605                	lui	a2,0x1
-ffffffffc0204d08:	4581                	li	a1,0
-ffffffffc0204d0a:	9536                	add	a0,a0,a3
-ffffffffc0204d0c:	123000ef          	jal	ra,ffffffffc020562e <memset>
-    for (uintptr_t va = ustack_top - USTACKSIZE; va < ustack_top; va += PGSIZE)
-ffffffffc0204d10:	6785                	lui	a5,0x1
-ffffffffc0204d12:	9d3e                	add	s10,s10,a5
-ffffffffc0204d14:	054d0663          	beq	s10,s4,ffffffffc0204d60 <do_execve+0x364>
-        struct Page *page = pgdir_alloc_page(mm->pgdir, va, PTE_U | PTE_R | PTE_W);
-ffffffffc0204d18:	6c88                	ld	a0,24(s1)
-ffffffffc0204d1a:	4659                	li	a2,22
-ffffffffc0204d1c:	85ea                	mv	a1,s10
-ffffffffc0204d1e:	80dfe0ef          	jal	ra,ffffffffc020352a <pgdir_alloc_page>
-        if (page == NULL)
-ffffffffc0204d22:	f179                	bnez	a0,ffffffffc0204ce8 <do_execve+0x2ec>
-                    ret = -E_NO_MEM;
-ffffffffc0204d24:	5471                	li	s0,-4
-    exit_mmap(mm);
-ffffffffc0204d26:	8526                	mv	a0,s1
-ffffffffc0204d28:	da1fe0ef          	jal	ra,ffffffffc0203ac8 <exit_mmap>
-    put_pgdir(mm);
-ffffffffc0204d2c:	8526                	mv	a0,s1
-ffffffffc0204d2e:	a48ff0ef          	jal	ra,ffffffffc0203f76 <put_pgdir>
-    mm_destroy(mm);
-ffffffffc0204d32:	8526                	mv	a0,s1
-ffffffffc0204d34:	bf9fe0ef          	jal	ra,ffffffffc020392c <mm_destroy>
-ffffffffc0204d38:	bfb9                	j	ffffffffc0204c96 <do_execve+0x29a>
+ffffffffc0204d44:	00176693          	ori	a3,a4,1
+        if ((ret = mm_map(mm, ph->p_va, ph->p_memsz, vm_flags, NULL)) != 0)
+ffffffffc0204d48:	bde5                	j	ffffffffc0204c40 <do_execve+0x1fc>
             ret = -E_INVAL_ELF;
-ffffffffc0204d3a:	5461                	li	s0,-8
-ffffffffc0204d3c:	b7ed                	j	ffffffffc0204d26 <do_execve+0x32a>
-        return -E_INVAL;
-ffffffffc0204d3e:	5475                	li	s0,-3
-}
-ffffffffc0204d40:	60aa                	ld	ra,136(sp)
-ffffffffc0204d42:	8522                	mv	a0,s0
-ffffffffc0204d44:	640a                	ld	s0,128(sp)
-ffffffffc0204d46:	74e6                	ld	s1,120(sp)
-ffffffffc0204d48:	7946                	ld	s2,112(sp)
-ffffffffc0204d4a:	79a6                	ld	s3,104(sp)
-ffffffffc0204d4c:	7a06                	ld	s4,96(sp)
-ffffffffc0204d4e:	6ae6                	ld	s5,88(sp)
-ffffffffc0204d50:	6b46                	ld	s6,80(sp)
-ffffffffc0204d52:	6ba6                	ld	s7,72(sp)
-ffffffffc0204d54:	6c06                	ld	s8,64(sp)
-ffffffffc0204d56:	7ce2                	ld	s9,56(sp)
-ffffffffc0204d58:	7d42                	ld	s10,48(sp)
-ffffffffc0204d5a:	7da2                	ld	s11,40(sp)
-ffffffffc0204d5c:	6149                	addi	sp,sp,144
-ffffffffc0204d5e:	8082                	ret
-    current->mm = mm;
-ffffffffc0204d60:	000a6797          	auipc	a5,0xa6
-ffffffffc0204d64:	ae878793          	addi	a5,a5,-1304 # ffffffffc02aa848 <current>
-ffffffffc0204d68:	6398                	ld	a4,0(a5)
-    current->pgdir = PADDR(mm->pgdir);
-ffffffffc0204d6a:	6c94                	ld	a3,24(s1)
-ffffffffc0204d6c:	c02007b7          	lui	a5,0xc0200
-    current->mm = mm;
-ffffffffc0204d70:	f704                	sd	s1,40(a4)
-    current->pgdir = PADDR(mm->pgdir);
-ffffffffc0204d72:	0af6e263          	bltu	a3,a5,ffffffffc0204e16 <do_execve+0x41a>
-ffffffffc0204d76:	000ab783          	ld	a5,0(s5)
-    write_csr(satp, ((uint64_t)SATP_MODE_SV39 << 60) |
-ffffffffc0204d7a:	197e                	slli	s2,s2,0x3f
-    current->pgdir = PADDR(mm->pgdir);
-ffffffffc0204d7c:	8e9d                	sub	a3,a3,a5
-ffffffffc0204d7e:	f754                	sd	a3,168(a4)
-    write_csr(satp, ((uint64_t)SATP_MODE_SV39 << 60) |
-ffffffffc0204d80:	82b1                	srli	a3,a3,0xc
-ffffffffc0204d82:	0126e6b3          	or	a3,a3,s2
-    mm->mm_count = val;
-ffffffffc0204d86:	0334a823          	sw	s3,48(s1)
-ffffffffc0204d8a:	18069073          	csrw	satp,a3
-    asm volatile("sfence.vma");
-ffffffffc0204d8e:	12000073          	sfence.vma
-    current->tf->gpr.sp = ustack_top;
-ffffffffc0204d92:	000a6797          	auipc	a5,0xa6
-ffffffffc0204d96:	ab678793          	addi	a5,a5,-1354 # ffffffffc02aa848 <current>
-ffffffffc0204d9a:	6384                	ld	s1,0(a5)
-    current->tf->epc = elf->e_entry;
-ffffffffc0204d9c:	67a2                	ld	a5,8(sp)
-    current->tf->gpr.sp = ustack_top;
-ffffffffc0204d9e:	70d8                	ld	a4,160(s1)
-    current->tf->epc = elf->e_entry;
-ffffffffc0204da0:	6f9c                	ld	a5,24(a5)
-    current->tf->gpr.sp = ustack_top;
-ffffffffc0204da2:	01a73823          	sd	s10,16(a4)
-    current->tf->epc = elf->e_entry;
-ffffffffc0204da6:	10f73423          	sd	a5,264(a4)
-    current->tf->status = (read_csr(sstatus) & ~SSTATUS_SPP) | SSTATUS_SPIE;
-ffffffffc0204daa:	100027f3          	csrr	a5,sstatus
-ffffffffc0204dae:	edf7f793          	andi	a5,a5,-289
-    memset(proc->name, 0, sizeof(proc->name));
-ffffffffc0204db2:	0b448493          	addi	s1,s1,180
-    current->tf->status = (read_csr(sstatus) & ~SSTATUS_SPP) | SSTATUS_SPIE;
-ffffffffc0204db6:	0207e793          	ori	a5,a5,32
-ffffffffc0204dba:	10f73023          	sd	a5,256(a4)
-    memset(proc->name, 0, sizeof(proc->name));
-ffffffffc0204dbe:	4641                	li	a2,16
-ffffffffc0204dc0:	4581                	li	a1,0
-ffffffffc0204dc2:	8526                	mv	a0,s1
-ffffffffc0204dc4:	06b000ef          	jal	ra,ffffffffc020562e <memset>
-    return memcpy(proc->name, name, PROC_NAME_LEN);
-ffffffffc0204dc8:	463d                	li	a2,15
-ffffffffc0204dca:	080c                	addi	a1,sp,16
-ffffffffc0204dcc:	8526                	mv	a0,s1
-ffffffffc0204dce:	073000ef          	jal	ra,ffffffffc0205640 <memcpy>
-ffffffffc0204dd2:	b7bd                	j	ffffffffc0204d40 <do_execve+0x344>
-    int ret = -E_NO_MEM;
-ffffffffc0204dd4:	5471                	li	s0,-4
-ffffffffc0204dd6:	bfb1                	j	ffffffffc0204d32 <do_execve+0x336>
-ffffffffc0204dd8:	5471                	li	s0,-4
-ffffffffc0204dda:	bd75                	j	ffffffffc0204c96 <do_execve+0x29a>
+ffffffffc0204d4a:	5c61                	li	s8,-8
+    exit_mmap(mm);
+ffffffffc0204d4c:	8522                	mv	a0,s0
+ffffffffc0204d4e:	d4bfe0ef          	jal	ra,ffffffffc0203a98 <exit_mmap>
+    put_pgdir(mm);
+ffffffffc0204d52:	8522                	mv	a0,s0
+ffffffffc0204d54:	9f2ff0ef          	jal	ra,ffffffffc0203f46 <put_pgdir>
+    mm_destroy(mm);
+ffffffffc0204d58:	8522                	mv	a0,s0
+ffffffffc0204d5a:	ba3fe0ef          	jal	ra,ffffffffc02038fc <mm_destroy>
+    do_exit(ret);
+ffffffffc0204d5e:	8562                	mv	a0,s8
+ffffffffc0204d60:	84bff0ef          	jal	ra,ffffffffc02045aa <do_exit>
+        if (ph->p_flags & ELF_PF_R)
+ffffffffc0204d64:	efd5                	bnez	a5,ffffffffc0204e20 <do_execve+0x3dc>
+        if ((ret = mm_map(mm, ph->p_va, ph->p_memsz, vm_flags, NULL)) != 0)
+ffffffffc0204d66:	4701                	li	a4,0
+ffffffffc0204d68:	4691                	li	a3,4
+ffffffffc0204d6a:	8522                	mv	a0,s0
+ffffffffc0204d6c:	be3fe0ef          	jal	ra,ffffffffc020394e <mm_map>
+ffffffffc0204d70:	8c2a                	mv	s8,a0
+ffffffffc0204d72:	fd69                	bnez	a0,ffffffffc0204d4c <do_execve+0x308>
+        uint32_t perm = PTE_U;
+ffffffffc0204d74:	47c1                	li	a5,16
+            vm_flags |= VM_EXEC;
+ffffffffc0204d76:	4691                	li	a3,4
+        uint32_t perm = PTE_U;
+ffffffffc0204d78:	8cbe                	mv	s9,a5
+ffffffffc0204d7a:	b5dd                	j	ffffffffc0204c60 <do_execve+0x21c>
+            exit_mmap(mm);
+ffffffffc0204d7c:	854a                	mv	a0,s2
+ffffffffc0204d7e:	d1bfe0ef          	jal	ra,ffffffffc0203a98 <exit_mmap>
+            put_pgdir(mm);
+ffffffffc0204d82:	854a                	mv	a0,s2
+ffffffffc0204d84:	9c2ff0ef          	jal	ra,ffffffffc0203f46 <put_pgdir>
+            mm_destroy(mm);
+ffffffffc0204d88:	854a                	mv	a0,s2
+ffffffffc0204d8a:	b73fe0ef          	jal	ra,ffffffffc02038fc <mm_destroy>
+ffffffffc0204d8e:	b399                	j	ffffffffc0204ad4 <do_execve+0x90>
+    if (current->mm != NULL)
+ffffffffc0204d90:	000a6797          	auipc	a5,0xa6
+ffffffffc0204d94:	a5078793          	addi	a5,a5,-1456 # ffffffffc02aa7e0 <current>
+ffffffffc0204d98:	639c                	ld	a5,0(a5)
+ffffffffc0204d9a:	779c                	ld	a5,40(a5)
+ffffffffc0204d9c:	d40783e3          	beqz	a5,ffffffffc0204ae2 <do_execve+0x9e>
+        panic("load_icode: current->mm must be empty.\n");
+ffffffffc0204da0:	00002617          	auipc	a2,0x2
+ffffffffc0204da4:	35060613          	addi	a2,a2,848 # ffffffffc02070f0 <default_pmm_manager+0xc48>
+ffffffffc0204da8:	27600593          	li	a1,630
+ffffffffc0204dac:	00002517          	auipc	a0,0x2
+ffffffffc0204db0:	1b450513          	addi	a0,a0,436 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc0204db4:	e9afb0ef          	jal	ra,ffffffffc020044e <__panic>
+    if ((ret = mm_map(mm, ustack_top - USTACKSIZE, USTACKSIZE,
+ffffffffc0204db8:	4701                	li	a4,0
+ffffffffc0204dba:	46ad                	li	a3,11
+ffffffffc0204dbc:	00100637          	lui	a2,0x100
+ffffffffc0204dc0:	7ff005b7          	lui	a1,0x7ff00
+ffffffffc0204dc4:	8522                	mv	a0,s0
+ffffffffc0204dc6:	b89fe0ef          	jal	ra,ffffffffc020394e <mm_map>
+ffffffffc0204dca:	8c2a                	mv	s8,a0
+ffffffffc0204dcc:	f141                	bnez	a0,ffffffffc0204d4c <do_execve+0x308>
+ffffffffc0204dce:	54fd                	li	s1,-1
+    for (uintptr_t va = ustack_top - USTACKSIZE; va < ustack_top; va += PGSIZE)
+ffffffffc0204dd0:	4905                	li	s2,1
+ffffffffc0204dd2:	7ff00d37          	lui	s10,0x7ff00
+ffffffffc0204dd6:	00c4dc93          	srli	s9,s1,0xc
+ffffffffc0204dda:	01f91b93          	slli	s7,s2,0x1f
+ffffffffc0204dde:	a80d                	j	ffffffffc0204e10 <do_execve+0x3cc>
+    return page - pages + nbase;
+ffffffffc0204de0:	000b3683          	ld	a3,0(s6)
     return KADDR(page2pa(page));
-ffffffffc0204ddc:	86aa                	mv	a3,a0
-ffffffffc0204dde:	00001617          	auipc	a2,0x1
-ffffffffc0204de2:	61260613          	addi	a2,a2,1554 # ffffffffc02063f0 <default_pmm_manager+0x38>
-ffffffffc0204de6:	07100593          	li	a1,113
-ffffffffc0204dea:	00001517          	auipc	a0,0x1
-ffffffffc0204dee:	62e50513          	addi	a0,a0,1582 # ffffffffc0206418 <default_pmm_manager+0x60>
-ffffffffc0204df2:	e5cfb0ef          	jal	ra,ffffffffc020044e <__panic>
-            assert(page != NULL);
-ffffffffc0204df6:	00002697          	auipc	a3,0x2
-ffffffffc0204dfa:	23268693          	addi	a3,a3,562 # ffffffffc0207028 <default_pmm_manager+0xc70>
-ffffffffc0204dfe:	00001617          	auipc	a2,0x1
-ffffffffc0204e02:	20a60613          	addi	a2,a2,522 # ffffffffc0206008 <commands+0x748>
-ffffffffc0204e06:	2ba00593          	li	a1,698
-ffffffffc0204e0a:	00002517          	auipc	a0,0x2
-ffffffffc0204e0e:	06650513          	addi	a0,a0,102 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc0204e12:	e3cfb0ef          	jal	ra,ffffffffc020044e <__panic>
-    current->pgdir = PADDR(mm->pgdir);
-ffffffffc0204e16:	00001617          	auipc	a2,0x1
-ffffffffc0204e1a:	68260613          	addi	a2,a2,1666 # ffffffffc0206498 <default_pmm_manager+0xe0>
-ffffffffc0204e1e:	2d800593          	li	a1,728
-ffffffffc0204e22:	00002517          	auipc	a0,0x2
-ffffffffc0204e26:	04e50513          	addi	a0,a0,78 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc0204e2a:	e24fb0ef          	jal	ra,ffffffffc020044e <__panic>
-
-ffffffffc0204e2e <user_main>:
-{
-ffffffffc0204e2e:	1141                	addi	sp,sp,-16
-ffffffffc0204e30:	e022                	sd	s0,0(sp)
-    KERNEL_EXECVE(exit);
-ffffffffc0204e32:	000a6417          	auipc	s0,0xa6
-ffffffffc0204e36:	a1640413          	addi	s0,s0,-1514 # ffffffffc02aa848 <current>
-ffffffffc0204e3a:	601c                	ld	a5,0(s0)
-ffffffffc0204e3c:	00002617          	auipc	a2,0x2
-ffffffffc0204e40:	1fc60613          	addi	a2,a2,508 # ffffffffc0207038 <default_pmm_manager+0xc80>
-ffffffffc0204e44:	00002517          	auipc	a0,0x2
-ffffffffc0204e48:	1fc50513          	addi	a0,a0,508 # ffffffffc0207040 <default_pmm_manager+0xc88>
-ffffffffc0204e4c:	43cc                	lw	a1,4(a5)
-{
-ffffffffc0204e4e:	e406                	sd	ra,8(sp)
-    KERNEL_EXECVE(exit);
-ffffffffc0204e50:	b44fb0ef          	jal	ra,ffffffffc0200194 <cprintf>
-    int64_t ret = 0, len = strlen(name);
-ffffffffc0204e54:	00002517          	auipc	a0,0x2
-ffffffffc0204e58:	1e450513          	addi	a0,a0,484 # ffffffffc0207038 <default_pmm_manager+0xc80>
-ffffffffc0204e5c:	730000ef          	jal	ra,ffffffffc020558c <strlen>
-ffffffffc0204e60:	85aa                	mv	a1,a0
-    ret = do_execve(name, len, binary, size);
-ffffffffc0204e62:	3fe06697          	auipc	a3,0x3fe06
-ffffffffc0204e66:	2ce68693          	addi	a3,a3,718 # b130 <_binary_obj___user_exit_out_size>
-ffffffffc0204e6a:	00025617          	auipc	a2,0x25
-ffffffffc0204e6e:	6ee60613          	addi	a2,a2,1774 # ffffffffc022a558 <_binary_obj___user_exit_out_start>
-ffffffffc0204e72:	00002517          	auipc	a0,0x2
-ffffffffc0204e76:	1c650513          	addi	a0,a0,454 # ffffffffc0207038 <default_pmm_manager+0xc80>
-ffffffffc0204e7a:	b83ff0ef          	jal	ra,ffffffffc02049fc <do_execve>
-    if (ret < 0)
-ffffffffc0204e7e:	00054763          	bltz	a0,ffffffffc0204e8c <user_main+0x5e>
-        : "r"(current->tf)
-ffffffffc0204e82:	601c                	ld	a5,0(s0)
-    asm volatile(
-ffffffffc0204e84:	73dc                	ld	a5,160(a5)
-ffffffffc0204e86:	813e                	mv	sp,a5
-ffffffffc0204e88:	824fc06f          	j	ffffffffc0200eac <__trapret>
-    panic("user_main execve failed.\n");
-ffffffffc0204e8c:	00002617          	auipc	a2,0x2
-ffffffffc0204e90:	1dc60613          	addi	a2,a2,476 # ffffffffc0207068 <default_pmm_manager+0xcb0>
-ffffffffc0204e94:	33e00593          	li	a1,830
-ffffffffc0204e98:	00002517          	auipc	a0,0x2
-ffffffffc0204e9c:	fd850513          	addi	a0,a0,-40 # ffffffffc0206e70 <default_pmm_manager+0xab8>
-ffffffffc0204ea0:	daefb0ef          	jal	ra,ffffffffc020044e <__panic>
-
-ffffffffc0204ea4 <do_wait>:
-{
-ffffffffc0204ea4:	1101                	addi	sp,sp,-32
-ffffffffc0204ea6:	e822                	sd	s0,16(sp)
-ffffffffc0204ea8:	e426                	sd	s1,8(sp)
-ffffffffc0204eaa:	ec06                	sd	ra,24(sp)
-ffffffffc0204eac:	842e                	mv	s0,a1
-ffffffffc0204eae:	84aa                	mv	s1,a0
-    if (code_store != NULL)
-ffffffffc0204eb0:	c999                	beqz	a1,ffffffffc0204ec6 <do_wait+0x22>
-    struct mm_struct *mm = current->mm;
-ffffffffc0204eb2:	000a6797          	auipc	a5,0xa6
-ffffffffc0204eb6:	9967b783          	ld	a5,-1642(a5) # ffffffffc02aa848 <current>
-        if (!user_mem_check(mm, (uintptr_t)code_store, sizeof(int), 1))
-ffffffffc0204eba:	7788                	ld	a0,40(a5)
-ffffffffc0204ebc:	4685                	li	a3,1
-ffffffffc0204ebe:	4611                	li	a2,4
-ffffffffc0204ec0:	fa3fe0ef          	jal	ra,ffffffffc0203e62 <user_mem_check>
-ffffffffc0204ec4:	c909                	beqz	a0,ffffffffc0204ed6 <do_wait+0x32>
-ffffffffc0204ec6:	85a2                	mv	a1,s0
+ffffffffc0204de4:	000ab783          	ld	a5,0(s5)
+    return page - pages + nbase;
+ffffffffc0204de8:	40d506b3          	sub	a3,a0,a3
+ffffffffc0204dec:	8699                	srai	a3,a3,0x6
+ffffffffc0204dee:	96d2                	add	a3,a3,s4
+    return KADDR(page2pa(page));
+ffffffffc0204df0:	0196f733          	and	a4,a3,s9
+    return page2ppn(page) << PGSHIFT;
+ffffffffc0204df4:	06b2                	slli	a3,a3,0xc
+    return KADDR(page2pa(page));
+ffffffffc0204df6:	0cf77663          	bgeu	a4,a5,ffffffffc0204ec2 <do_execve+0x47e>
+ffffffffc0204dfa:	0009b503          	ld	a0,0(s3)
+        memset(page2kva(page), 0, PGSIZE);
+ffffffffc0204dfe:	6605                	lui	a2,0x1
+ffffffffc0204e00:	4581                	li	a1,0
+ffffffffc0204e02:	9536                	add	a0,a0,a3
+ffffffffc0204e04:	117000ef          	jal	ra,ffffffffc020571a <memset>
+    for (uintptr_t va = ustack_top - USTACKSIZE; va < ustack_top; va += PGSIZE)
+ffffffffc0204e08:	6785                	lui	a5,0x1
+ffffffffc0204e0a:	9d3e                	add	s10,s10,a5
+ffffffffc0204e0c:	057d0163          	beq	s10,s7,ffffffffc0204e4e <do_execve+0x40a>
+        struct Page *page = pgdir_alloc_page(mm->pgdir, va, PTE_U | PTE_R | PTE_W);
+ffffffffc0204e10:	6c08                	ld	a0,24(s0)
+ffffffffc0204e12:	4659                	li	a2,22
+ffffffffc0204e14:	85ea                	mv	a1,s10
+ffffffffc0204e16:	ee4fe0ef          	jal	ra,ffffffffc02034fa <pgdir_alloc_page>
+        if (page == NULL)
+ffffffffc0204e1a:	f179                	bnez	a0,ffffffffc0204de0 <do_execve+0x39c>
+                    ret = -E_NO_MEM;
+ffffffffc0204e1c:	5c71                	li	s8,-4
+ffffffffc0204e1e:	b73d                	j	ffffffffc0204d4c <do_execve+0x308>
+            vm_flags |= VM_EXEC;
+ffffffffc0204e20:	4711                	li	a4,4
+            vm_flags |= VM_READ;
+ffffffffc0204e22:	00176693          	ori	a3,a4,1
+        if ((ret = mm_map(mm, ph->p_va, ph->p_memsz, vm_flags, NULL)) != 0)
+ffffffffc0204e26:	bd29                	j	ffffffffc0204c40 <do_execve+0x1fc>
+        return -E_INVAL_ELF;
+ffffffffc0204e28:	5c61                	li	s8,-8
+ffffffffc0204e2a:	bf15                	j	ffffffffc0204d5e <do_execve+0x31a>
+        return -E_INVAL;
+ffffffffc0204e2c:	5c75                	li	s8,-3
 }
-ffffffffc0204ec8:	6442                	ld	s0,16(sp)
-ffffffffc0204eca:	60e2                	ld	ra,24(sp)
-ffffffffc0204ecc:	8526                	mv	a0,s1
-ffffffffc0204ece:	64a2                	ld	s1,8(sp)
-ffffffffc0204ed0:	6105                	addi	sp,sp,32
-ffffffffc0204ed2:	86dff06f          	j	ffffffffc020473e <do_wait.part.0>
-ffffffffc0204ed6:	60e2                	ld	ra,24(sp)
-ffffffffc0204ed8:	6442                	ld	s0,16(sp)
-ffffffffc0204eda:	64a2                	ld	s1,8(sp)
-ffffffffc0204edc:	5575                	li	a0,-3
-ffffffffc0204ede:	6105                	addi	sp,sp,32
-ffffffffc0204ee0:	8082                	ret
+ffffffffc0204e2e:	60ea                	ld	ra,152(sp)
+ffffffffc0204e30:	644a                	ld	s0,144(sp)
+ffffffffc0204e32:	64aa                	ld	s1,136(sp)
+ffffffffc0204e34:	690a                	ld	s2,128(sp)
+ffffffffc0204e36:	79e6                	ld	s3,120(sp)
+ffffffffc0204e38:	7a46                	ld	s4,112(sp)
+ffffffffc0204e3a:	7aa6                	ld	s5,104(sp)
+ffffffffc0204e3c:	7b06                	ld	s6,96(sp)
+ffffffffc0204e3e:	6be6                	ld	s7,88(sp)
+ffffffffc0204e40:	6ca6                	ld	s9,72(sp)
+ffffffffc0204e42:	6d06                	ld	s10,64(sp)
+ffffffffc0204e44:	7de2                	ld	s11,56(sp)
+ffffffffc0204e46:	8562                	mv	a0,s8
+ffffffffc0204e48:	6c46                	ld	s8,80(sp)
+ffffffffc0204e4a:	610d                	addi	sp,sp,160
+ffffffffc0204e4c:	8082                	ret
+    current->mm = mm;
+ffffffffc0204e4e:	000a6797          	auipc	a5,0xa6
+ffffffffc0204e52:	99278793          	addi	a5,a5,-1646 # ffffffffc02aa7e0 <current>
+ffffffffc0204e56:	6398                	ld	a4,0(a5)
+    current->pgdir = PADDR(mm->pgdir);
+ffffffffc0204e58:	6c14                	ld	a3,24(s0)
+ffffffffc0204e5a:	c02007b7          	lui	a5,0xc0200
+    current->mm = mm;
+ffffffffc0204e5e:	f700                	sd	s0,40(a4)
+    current->pgdir = PADDR(mm->pgdir);
+ffffffffc0204e60:	0af6e163          	bltu	a3,a5,ffffffffc0204f02 <do_execve+0x4be>
+ffffffffc0204e64:	0009b783          	ld	a5,0(s3)
+    write_csr(satp, ((uint64_t)SATP_MODE_SV39 << 60) |
+ffffffffc0204e68:	14fe                	slli	s1,s1,0x3f
+    current->pgdir = PADDR(mm->pgdir);
+ffffffffc0204e6a:	8e9d                	sub	a3,a3,a5
+ffffffffc0204e6c:	f754                	sd	a3,168(a4)
+    write_csr(satp, ((uint64_t)SATP_MODE_SV39 << 60) |
+ffffffffc0204e6e:	82b1                	srli	a3,a3,0xc
+ffffffffc0204e70:	8ec5                	or	a3,a3,s1
+    mm->mm_count = val;
+ffffffffc0204e72:	03242823          	sw	s2,48(s0)
+ffffffffc0204e76:	18069073          	csrw	satp,a3
+    asm volatile("sfence.vma");
+ffffffffc0204e7a:	12000073          	sfence.vma
+    current->tf->gpr.sp = ustack_top;
+ffffffffc0204e7e:	000a6797          	auipc	a5,0xa6
+ffffffffc0204e82:	96278793          	addi	a5,a5,-1694 # ffffffffc02aa7e0 <current>
+ffffffffc0204e86:	6380                	ld	s0,0(a5)
+    current->tf->epc = elf->e_entry;
+ffffffffc0204e88:	67a2                	ld	a5,8(sp)
+    current->tf->gpr.sp = ustack_top;
+ffffffffc0204e8a:	7058                	ld	a4,160(s0)
+    current->tf->epc = elf->e_entry;
+ffffffffc0204e8c:	6f9c                	ld	a5,24(a5)
+    current->tf->gpr.sp = ustack_top;
+ffffffffc0204e8e:	01a73823          	sd	s10,16(a4) # 7fe00010 <_binary_obj___user_exit_out_size+0x7fdf4ee0>
+    current->tf->epc = elf->e_entry;
+ffffffffc0204e92:	10f73423          	sd	a5,264(a4)
+    current->tf->status = (read_csr(sstatus) & ~SSTATUS_SPP) | SSTATUS_SPIE;
+ffffffffc0204e96:	100027f3          	csrr	a5,sstatus
+ffffffffc0204e9a:	edf7f793          	andi	a5,a5,-289
+    memset(proc->name, 0, sizeof(proc->name));
+ffffffffc0204e9e:	0b440413          	addi	s0,s0,180
+    current->tf->status = (read_csr(sstatus) & ~SSTATUS_SPP) | SSTATUS_SPIE;
+ffffffffc0204ea2:	0207e793          	ori	a5,a5,32
+ffffffffc0204ea6:	10f73023          	sd	a5,256(a4)
+    memset(proc->name, 0, sizeof(proc->name));
+ffffffffc0204eaa:	4641                	li	a2,16
+ffffffffc0204eac:	4581                	li	a1,0
+ffffffffc0204eae:	8522                	mv	a0,s0
+ffffffffc0204eb0:	06b000ef          	jal	ra,ffffffffc020571a <memset>
+    return memcpy(proc->name, name, PROC_NAME_LEN);
+ffffffffc0204eb4:	463d                	li	a2,15
+ffffffffc0204eb6:	100c                	addi	a1,sp,32
+ffffffffc0204eb8:	8522                	mv	a0,s0
+ffffffffc0204eba:	073000ef          	jal	ra,ffffffffc020572c <memcpy>
+ffffffffc0204ebe:	bf85                	j	ffffffffc0204e2e <do_execve+0x3ea>
+    return KADDR(page2pa(page));
+ffffffffc0204ec0:	86aa                	mv	a3,a0
+ffffffffc0204ec2:	00001617          	auipc	a2,0x1
+ffffffffc0204ec6:	61e60613          	addi	a2,a2,1566 # ffffffffc02064e0 <default_pmm_manager+0x38>
+ffffffffc0204eca:	07100593          	li	a1,113
+ffffffffc0204ece:	00001517          	auipc	a0,0x1
+ffffffffc0204ed2:	63a50513          	addi	a0,a0,1594 # ffffffffc0206508 <default_pmm_manager+0x60>
+ffffffffc0204ed6:	d78fb0ef          	jal	ra,ffffffffc020044e <__panic>
+            assert(page != NULL);
+ffffffffc0204eda:	00002697          	auipc	a3,0x2
+ffffffffc0204ede:	23e68693          	addi	a3,a3,574 # ffffffffc0207118 <default_pmm_manager+0xc70>
+ffffffffc0204ee2:	00001617          	auipc	a2,0x1
+ffffffffc0204ee6:	21660613          	addi	a2,a2,534 # ffffffffc02060f8 <commands+0x748>
+ffffffffc0204eea:	2d600593          	li	a1,726
+ffffffffc0204eee:	00002517          	auipc	a0,0x2
+ffffffffc0204ef2:	07250513          	addi	a0,a0,114 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc0204ef6:	d58fb0ef          	jal	ra,ffffffffc020044e <__panic>
+    int ret = -E_NO_MEM;
+ffffffffc0204efa:	5c71                	li	s8,-4
+ffffffffc0204efc:	bdb1                	j	ffffffffc0204d58 <do_execve+0x314>
+ffffffffc0204efe:	5c71                	li	s8,-4
+ffffffffc0204f00:	bdb9                	j	ffffffffc0204d5e <do_execve+0x31a>
+    current->pgdir = PADDR(mm->pgdir);
+ffffffffc0204f02:	00001617          	auipc	a2,0x1
+ffffffffc0204f06:	68660613          	addi	a2,a2,1670 # ffffffffc0206588 <default_pmm_manager+0xe0>
+ffffffffc0204f0a:	2f400593          	li	a1,756
+ffffffffc0204f0e:	00002517          	auipc	a0,0x2
+ffffffffc0204f12:	05250513          	addi	a0,a0,82 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc0204f16:	d38fb0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc0204ee2 <proc_run>:
+ffffffffc0204f1a <user_main>:
+{
+ffffffffc0204f1a:	1141                	addi	sp,sp,-16
+ffffffffc0204f1c:	e022                	sd	s0,0(sp)
+    KERNEL_EXECVE2(TEST, TESTSTART, TESTSIZE);
+ffffffffc0204f1e:	000a6417          	auipc	s0,0xa6
+ffffffffc0204f22:	8c240413          	addi	s0,s0,-1854 # ffffffffc02aa7e0 <current>
+ffffffffc0204f26:	601c                	ld	a5,0(s0)
+ffffffffc0204f28:	00002617          	auipc	a2,0x2
+ffffffffc0204f2c:	20060613          	addi	a2,a2,512 # ffffffffc0207128 <default_pmm_manager+0xc80>
+ffffffffc0204f30:	00002517          	auipc	a0,0x2
+ffffffffc0204f34:	20050513          	addi	a0,a0,512 # ffffffffc0207130 <default_pmm_manager+0xc88>
+ffffffffc0204f38:	43cc                	lw	a1,4(a5)
+{
+ffffffffc0204f3a:	e406                	sd	ra,8(sp)
+    KERNEL_EXECVE2(TEST, TESTSTART, TESTSIZE);
+ffffffffc0204f3c:	a58fb0ef          	jal	ra,ffffffffc0200194 <cprintf>
+    int64_t ret = 0, len = strlen(name);
+ffffffffc0204f40:	00002517          	auipc	a0,0x2
+ffffffffc0204f44:	1e850513          	addi	a0,a0,488 # ffffffffc0207128 <default_pmm_manager+0xc80>
+ffffffffc0204f48:	730000ef          	jal	ra,ffffffffc0205678 <strlen>
+ffffffffc0204f4c:	85aa                	mv	a1,a0
+    ret = do_execve(name, len, binary, size);
+ffffffffc0204f4e:	3fe06697          	auipc	a3,0x3fe06
+ffffffffc0204f52:	1e268693          	addi	a3,a3,482 # b130 <_binary_obj___user_exit_out_size>
+ffffffffc0204f56:	00025617          	auipc	a2,0x25
+ffffffffc0204f5a:	5ea60613          	addi	a2,a2,1514 # ffffffffc022a540 <_binary_obj___user_exit_out_start>
+ffffffffc0204f5e:	00002517          	auipc	a0,0x2
+ffffffffc0204f62:	1ca50513          	addi	a0,a0,458 # ffffffffc0207128 <default_pmm_manager+0xc80>
+ffffffffc0204f66:	adfff0ef          	jal	ra,ffffffffc0204a44 <do_execve>
+    if (ret < 0)
+ffffffffc0204f6a:	00054763          	bltz	a0,ffffffffc0204f78 <user_main+0x5e>
+        : "r"(current->tf)
+ffffffffc0204f6e:	601c                	ld	a5,0(s0)
+    asm volatile(
+ffffffffc0204f70:	73dc                	ld	a5,160(a5)
+ffffffffc0204f72:	813e                	mv	sp,a5
+ffffffffc0204f74:	f39fb06f          	j	ffffffffc0200eac <__trapret>
+    panic("user_main execve failed.\n");
+ffffffffc0204f78:	00002617          	auipc	a2,0x2
+ffffffffc0204f7c:	1e060613          	addi	a2,a2,480 # ffffffffc0207158 <default_pmm_manager+0xcb0>
+ffffffffc0204f80:	35600593          	li	a1,854
+ffffffffc0204f84:	00002517          	auipc	a0,0x2
+ffffffffc0204f88:	fdc50513          	addi	a0,a0,-36 # ffffffffc0206f60 <default_pmm_manager+0xab8>
+ffffffffc0204f8c:	cc2fb0ef          	jal	ra,ffffffffc020044e <__panic>
+
+ffffffffc0204f90 <do_wait>:
+{
+ffffffffc0204f90:	1101                	addi	sp,sp,-32
+ffffffffc0204f92:	e822                	sd	s0,16(sp)
+ffffffffc0204f94:	e426                	sd	s1,8(sp)
+ffffffffc0204f96:	ec06                	sd	ra,24(sp)
+ffffffffc0204f98:	842e                	mv	s0,a1
+ffffffffc0204f9a:	84aa                	mv	s1,a0
+    if (code_store != NULL)
+ffffffffc0204f9c:	c999                	beqz	a1,ffffffffc0204fb2 <do_wait+0x22>
+    struct mm_struct *mm = current->mm;
+ffffffffc0204f9e:	000a6797          	auipc	a5,0xa6
+ffffffffc0204fa2:	8427b783          	ld	a5,-1982(a5) # ffffffffc02aa7e0 <current>
+        if (!user_mem_check(mm, (uintptr_t)code_store, sizeof(int), 1))
+ffffffffc0204fa6:	7788                	ld	a0,40(a5)
+ffffffffc0204fa8:	4685                	li	a3,1
+ffffffffc0204faa:	4611                	li	a2,4
+ffffffffc0204fac:	e87fe0ef          	jal	ra,ffffffffc0203e32 <user_mem_check>
+ffffffffc0204fb0:	c909                	beqz	a0,ffffffffc0204fc2 <do_wait+0x32>
+ffffffffc0204fb2:	85a2                	mv	a1,s0
+}
+ffffffffc0204fb4:	6442                	ld	s0,16(sp)
+ffffffffc0204fb6:	60e2                	ld	ra,24(sp)
+ffffffffc0204fb8:	8526                	mv	a0,s1
+ffffffffc0204fba:	64a2                	ld	s1,8(sp)
+ffffffffc0204fbc:	6105                	addi	sp,sp,32
+ffffffffc0204fbe:	f4aff06f          	j	ffffffffc0204708 <do_wait.part.0>
+ffffffffc0204fc2:	60e2                	ld	ra,24(sp)
+ffffffffc0204fc4:	6442                	ld	s0,16(sp)
+ffffffffc0204fc6:	64a2                	ld	s1,8(sp)
+ffffffffc0204fc8:	5575                	li	a0,-3
+ffffffffc0204fca:	6105                	addi	sp,sp,32
+ffffffffc0204fcc:	8082                	ret
+
+ffffffffc0204fce <proc_run>:
+    }
+}
 
 // 进程调度与切换（Lab4 遗留代码，在 Lab5 中继续使用）。
 void proc_run(struct proc_struct *proc)
 {
-ffffffffc0204ee2:	7179                	addi	sp,sp,-48
-ffffffffc0204ee4:	f026                	sd	s1,32(sp)
+ffffffffc0204fce:	7179                	addi	sp,sp,-48
+ffffffffc0204fd0:	f026                	sd	s1,32(sp)
     if (proc == current)
-ffffffffc0204ee6:	000a6497          	auipc	s1,0xa6
-ffffffffc0204eea:	96248493          	addi	s1,s1,-1694 # ffffffffc02aa848 <current>
-ffffffffc0204eee:	6094                	ld	a3,0(s1)
+ffffffffc0204fd2:	000a6497          	auipc	s1,0xa6
+ffffffffc0204fd6:	80e48493          	addi	s1,s1,-2034 # ffffffffc02aa7e0 <current>
+ffffffffc0204fda:	6094                	ld	a3,0(s1)
 {
-ffffffffc0204ef0:	f406                	sd	ra,40(sp)
-ffffffffc0204ef2:	ec4a                	sd	s2,24(sp)
+ffffffffc0204fdc:	f406                	sd	ra,40(sp)
+ffffffffc0204fde:	ec4a                	sd	s2,24(sp)
     if (proc == current)
-ffffffffc0204ef4:	02a68963          	beq	a3,a0,ffffffffc0204f26 <proc_run+0x44>
+ffffffffc0204fe0:	02a68963          	beq	a3,a0,ffffffffc0205012 <proc_run+0x44>
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204ef8:	100027f3          	csrr	a5,sstatus
-ffffffffc0204efc:	8b89                	andi	a5,a5,2
+ffffffffc0204fe4:	100027f3          	csrr	a5,sstatus
+ffffffffc0204fe8:	8b89                	andi	a5,a5,2
     return 0;
-ffffffffc0204efe:	4901                	li	s2,0
+ffffffffc0204fea:	4901                	li	s2,0
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204f00:	ef95                	bnez	a5,ffffffffc0204f3c <proc_run+0x5a>
+ffffffffc0204fec:	ef95                	bnez	a5,ffffffffc0205028 <proc_run+0x5a>
 
     struct proc_struct *prev = current;
     current = proc;
 
     uint64_t satp = ((uint64_t)SATP_MODE_SV39 << 60) |
                     (proc->pgdir >> RISCV_PGSHIFT);
-ffffffffc0204f02:	755c                	ld	a5,168(a0)
+ffffffffc0204fee:	755c                	ld	a5,168(a0)
     uint64_t satp = ((uint64_t)SATP_MODE_SV39 << 60) |
-ffffffffc0204f04:	577d                	li	a4,-1
-ffffffffc0204f06:	177e                	slli	a4,a4,0x3f
+ffffffffc0204ff0:	577d                	li	a4,-1
+ffffffffc0204ff2:	177e                	slli	a4,a4,0x3f
                     (proc->pgdir >> RISCV_PGSHIFT);
-ffffffffc0204f08:	83b1                	srli	a5,a5,0xc
+ffffffffc0204ff4:	83b1                	srli	a5,a5,0xc
     current = proc;
-ffffffffc0204f0a:	e088                	sd	a0,0(s1)
+ffffffffc0204ff6:	e088                	sd	a0,0(s1)
     uint64_t satp = ((uint64_t)SATP_MODE_SV39 << 60) |
-ffffffffc0204f0c:	8fd9                	or	a5,a5,a4
+ffffffffc0204ff8:	8fd9                	or	a5,a5,a4
     write_csr(satp, satp);
-ffffffffc0204f0e:	18079073          	csrw	satp,a5
+ffffffffc0204ffa:	18079073          	csrw	satp,a5
     asm volatile("sfence.vma");
-ffffffffc0204f12:	12000073          	sfence.vma
+ffffffffc0204ffe:	12000073          	sfence.vma
     flush_tlb();
     switch_to(&prev->context, &proc->context);
-ffffffffc0204f16:	03050593          	addi	a1,a0,48
-ffffffffc0204f1a:	03068513          	addi	a0,a3,48
-ffffffffc0204f1e:	046000ef          	jal	ra,ffffffffc0204f64 <switch_to>
+ffffffffc0205002:	03050593          	addi	a1,a0,48
+ffffffffc0205006:	03068513          	addi	a0,a3,48
+ffffffffc020500a:	046000ef          	jal	ra,ffffffffc0205050 <switch_to>
     if (flag)
-ffffffffc0204f22:	00091763          	bnez	s2,ffffffffc0204f30 <proc_run+0x4e>
+ffffffffc020500e:	00091763          	bnez	s2,ffffffffc020501c <proc_run+0x4e>
 
     local_intr_restore(intr_flag);
 }
-ffffffffc0204f26:	70a2                	ld	ra,40(sp)
-ffffffffc0204f28:	7482                	ld	s1,32(sp)
-ffffffffc0204f2a:	6962                	ld	s2,24(sp)
-ffffffffc0204f2c:	6145                	addi	sp,sp,48
-ffffffffc0204f2e:	8082                	ret
-ffffffffc0204f30:	70a2                	ld	ra,40(sp)
-ffffffffc0204f32:	7482                	ld	s1,32(sp)
-ffffffffc0204f34:	6962                	ld	s2,24(sp)
-ffffffffc0204f36:	6145                	addi	sp,sp,48
+ffffffffc0205012:	70a2                	ld	ra,40(sp)
+ffffffffc0205014:	7482                	ld	s1,32(sp)
+ffffffffc0205016:	6962                	ld	s2,24(sp)
+ffffffffc0205018:	6145                	addi	sp,sp,48
+ffffffffc020501a:	8082                	ret
+ffffffffc020501c:	70a2                	ld	ra,40(sp)
+ffffffffc020501e:	7482                	ld	s1,32(sp)
+ffffffffc0205020:	6962                	ld	s2,24(sp)
+ffffffffc0205022:	6145                	addi	sp,sp,48
         intr_enable();
-ffffffffc0204f38:	a37fb06f          	j	ffffffffc020096e <intr_enable>
-ffffffffc0204f3c:	e42a                	sd	a0,8(sp)
+ffffffffc0205024:	94bfb06f          	j	ffffffffc020096e <intr_enable>
+ffffffffc0205028:	e42a                	sd	a0,8(sp)
         intr_disable();
-ffffffffc0204f3e:	a37fb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc020502a:	94bfb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
     struct proc_struct *prev = current;
-ffffffffc0204f42:	6094                	ld	a3,0(s1)
+ffffffffc020502e:	6094                	ld	a3,0(s1)
         return 1;
-ffffffffc0204f44:	6522                	ld	a0,8(sp)
-ffffffffc0204f46:	4905                	li	s2,1
-ffffffffc0204f48:	bf6d                	j	ffffffffc0204f02 <proc_run+0x20>
+ffffffffc0205030:	6522                	ld	a0,8(sp)
+ffffffffc0205032:	4905                	li	s2,1
+ffffffffc0205034:	bf6d                	j	ffffffffc0204fee <proc_run+0x20>
 
-ffffffffc0204f4a <cpu_idle>:
+ffffffffc0205036 <cpu_idle>:
 
 void cpu_idle(void)
 {
-ffffffffc0204f4a:	1141                	addi	sp,sp,-16
-ffffffffc0204f4c:	e022                	sd	s0,0(sp)
-ffffffffc0204f4e:	e406                	sd	ra,8(sp)
-ffffffffc0204f50:	000a6417          	auipc	s0,0xa6
-ffffffffc0204f54:	8f840413          	addi	s0,s0,-1800 # ffffffffc02aa848 <current>
+ffffffffc0205036:	1141                	addi	sp,sp,-16
+ffffffffc0205038:	e022                	sd	s0,0(sp)
+ffffffffc020503a:	e406                	sd	ra,8(sp)
+ffffffffc020503c:	000a5417          	auipc	s0,0xa5
+ffffffffc0205040:	7a440413          	addi	s0,s0,1956 # ffffffffc02aa7e0 <current>
     for (;;)
     {
         if (current->need_resched)
-ffffffffc0204f58:	6018                	ld	a4,0(s0)
-ffffffffc0204f5a:	6f1c                	ld	a5,24(a4)
-ffffffffc0204f5c:	dffd                	beqz	a5,ffffffffc0204f5a <cpu_idle+0x10>
+ffffffffc0205044:	6018                	ld	a4,0(s0)
+ffffffffc0205046:	6f1c                	ld	a5,24(a4)
+ffffffffc0205048:	dffd                	beqz	a5,ffffffffc0205046 <cpu_idle+0x10>
         {
             schedule();
-ffffffffc0204f5e:	0f0000ef          	jal	ra,ffffffffc020504e <schedule>
-ffffffffc0204f62:	bfdd                	j	ffffffffc0204f58 <cpu_idle+0xe>
+ffffffffc020504a:	0f0000ef          	jal	ra,ffffffffc020513a <schedule>
+ffffffffc020504e:	bfdd                	j	ffffffffc0205044 <cpu_idle+0xe>
 
-ffffffffc0204f64 <switch_to>:
+ffffffffc0205050 <switch_to>:
     .text
     .align 2
     .globl switch_to
     .type switch_to, @function
 switch_to:
     sd ra, 0(a0)
-ffffffffc0204f64:	00153023          	sd	ra,0(a0)
+ffffffffc0205050:	00153023          	sd	ra,0(a0)
     sd sp, 8(a0)
-ffffffffc0204f68:	00253423          	sd	sp,8(a0)
+ffffffffc0205054:	00253423          	sd	sp,8(a0)
     sd s0, 16(a0)
-ffffffffc0204f6c:	e900                	sd	s0,16(a0)
+ffffffffc0205058:	e900                	sd	s0,16(a0)
     sd s1, 24(a0)
-ffffffffc0204f6e:	ed04                	sd	s1,24(a0)
+ffffffffc020505a:	ed04                	sd	s1,24(a0)
     sd s2, 32(a0)
-ffffffffc0204f70:	03253023          	sd	s2,32(a0)
+ffffffffc020505c:	03253023          	sd	s2,32(a0)
     sd s3, 40(a0)
-ffffffffc0204f74:	03353423          	sd	s3,40(a0)
+ffffffffc0205060:	03353423          	sd	s3,40(a0)
     sd s4, 48(a0)
-ffffffffc0204f78:	03453823          	sd	s4,48(a0)
+ffffffffc0205064:	03453823          	sd	s4,48(a0)
     sd s5, 56(a0)
-ffffffffc0204f7c:	03553c23          	sd	s5,56(a0)
+ffffffffc0205068:	03553c23          	sd	s5,56(a0)
     sd s6, 64(a0)
-ffffffffc0204f80:	05653023          	sd	s6,64(a0)
+ffffffffc020506c:	05653023          	sd	s6,64(a0)
     sd s7, 72(a0)
-ffffffffc0204f84:	05753423          	sd	s7,72(a0)
+ffffffffc0205070:	05753423          	sd	s7,72(a0)
     sd s8, 80(a0)
-ffffffffc0204f88:	05853823          	sd	s8,80(a0)
+ffffffffc0205074:	05853823          	sd	s8,80(a0)
     sd s9, 88(a0)
-ffffffffc0204f8c:	05953c23          	sd	s9,88(a0)
+ffffffffc0205078:	05953c23          	sd	s9,88(a0)
     sd s10, 96(a0)
-ffffffffc0204f90:	07a53023          	sd	s10,96(a0)
+ffffffffc020507c:	07a53023          	sd	s10,96(a0)
     sd s11, 104(a0)
-ffffffffc0204f94:	07b53423          	sd	s11,104(a0)
+ffffffffc0205080:	07b53423          	sd	s11,104(a0)
 
     ld ra, 0(a1)
-ffffffffc0204f98:	0005b083          	ld	ra,0(a1) # 7ff00000 <_binary_obj___user_exit_out_size+0x7fef4ed0>
+ffffffffc0205084:	0005b083          	ld	ra,0(a1) # 7ff00000 <_binary_obj___user_exit_out_size+0x7fef4ed0>
     ld sp, 8(a1)
-ffffffffc0204f9c:	0085b103          	ld	sp,8(a1)
+ffffffffc0205088:	0085b103          	ld	sp,8(a1)
     ld s0, 16(a1)
-ffffffffc0204fa0:	6980                	ld	s0,16(a1)
+ffffffffc020508c:	6980                	ld	s0,16(a1)
     ld s1, 24(a1)
-ffffffffc0204fa2:	6d84                	ld	s1,24(a1)
+ffffffffc020508e:	6d84                	ld	s1,24(a1)
     ld s2, 32(a1)
-ffffffffc0204fa4:	0205b903          	ld	s2,32(a1)
+ffffffffc0205090:	0205b903          	ld	s2,32(a1)
     ld s3, 40(a1)
-ffffffffc0204fa8:	0285b983          	ld	s3,40(a1)
+ffffffffc0205094:	0285b983          	ld	s3,40(a1)
     ld s4, 48(a1)
-ffffffffc0204fac:	0305ba03          	ld	s4,48(a1)
+ffffffffc0205098:	0305ba03          	ld	s4,48(a1)
     ld s5, 56(a1)
-ffffffffc0204fb0:	0385ba83          	ld	s5,56(a1)
+ffffffffc020509c:	0385ba83          	ld	s5,56(a1)
     ld s6, 64(a1)
-ffffffffc0204fb4:	0405bb03          	ld	s6,64(a1)
+ffffffffc02050a0:	0405bb03          	ld	s6,64(a1)
     ld s7, 72(a1)
-ffffffffc0204fb8:	0485bb83          	ld	s7,72(a1)
+ffffffffc02050a4:	0485bb83          	ld	s7,72(a1)
     ld s8, 80(a1)
-ffffffffc0204fbc:	0505bc03          	ld	s8,80(a1)
+ffffffffc02050a8:	0505bc03          	ld	s8,80(a1)
     ld s9, 88(a1)
-ffffffffc0204fc0:	0585bc83          	ld	s9,88(a1)
+ffffffffc02050ac:	0585bc83          	ld	s9,88(a1)
     ld s10, 96(a1)
-ffffffffc0204fc4:	0605bd03          	ld	s10,96(a1)
+ffffffffc02050b0:	0605bd03          	ld	s10,96(a1)
     ld s11, 104(a1)
-ffffffffc0204fc8:	0685bd83          	ld	s11,104(a1)
+ffffffffc02050b4:	0685bd83          	ld	s11,104(a1)
     ret
-ffffffffc0204fcc:	8082                	ret
+ffffffffc02050b8:	8082                	ret
 
-ffffffffc0204fce <wakeup_proc>:
+ffffffffc02050ba <wakeup_proc>:
 #include <sched.h>
 #include <assert.h>
 
 void wakeup_proc(struct proc_struct *proc)
 {
     assert(proc->state != PROC_ZOMBIE);
-ffffffffc0204fce:	4118                	lw	a4,0(a0)
+ffffffffc02050ba:	4118                	lw	a4,0(a0)
 {
-ffffffffc0204fd0:	1101                	addi	sp,sp,-32
-ffffffffc0204fd2:	ec06                	sd	ra,24(sp)
-ffffffffc0204fd4:	e822                	sd	s0,16(sp)
-ffffffffc0204fd6:	e426                	sd	s1,8(sp)
+ffffffffc02050bc:	1101                	addi	sp,sp,-32
+ffffffffc02050be:	ec06                	sd	ra,24(sp)
+ffffffffc02050c0:	e822                	sd	s0,16(sp)
+ffffffffc02050c2:	e426                	sd	s1,8(sp)
     assert(proc->state != PROC_ZOMBIE);
-ffffffffc0204fd8:	478d                	li	a5,3
-ffffffffc0204fda:	04f70b63          	beq	a4,a5,ffffffffc0205030 <wakeup_proc+0x62>
-ffffffffc0204fde:	842a                	mv	s0,a0
+ffffffffc02050c4:	478d                	li	a5,3
+ffffffffc02050c6:	04f70b63          	beq	a4,a5,ffffffffc020511c <wakeup_proc+0x62>
+ffffffffc02050ca:	842a                	mv	s0,a0
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204fe0:	100027f3          	csrr	a5,sstatus
-ffffffffc0204fe4:	8b89                	andi	a5,a5,2
+ffffffffc02050cc:	100027f3          	csrr	a5,sstatus
+ffffffffc02050d0:	8b89                	andi	a5,a5,2
     return 0;
-ffffffffc0204fe6:	4481                	li	s1,0
+ffffffffc02050d2:	4481                	li	s1,0
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0204fe8:	ef9d                	bnez	a5,ffffffffc0205026 <wakeup_proc+0x58>
+ffffffffc02050d4:	ef9d                	bnez	a5,ffffffffc0205112 <wakeup_proc+0x58>
     bool intr_flag;
     local_intr_save(intr_flag);
     {
         if (proc->state != PROC_RUNNABLE)
-ffffffffc0204fea:	4789                	li	a5,2
-ffffffffc0204fec:	02f70163          	beq	a4,a5,ffffffffc020500e <wakeup_proc+0x40>
+ffffffffc02050d6:	4789                	li	a5,2
+ffffffffc02050d8:	02f70163          	beq	a4,a5,ffffffffc02050fa <wakeup_proc+0x40>
         {
             proc->state = PROC_RUNNABLE;
-ffffffffc0204ff0:	c01c                	sw	a5,0(s0)
+ffffffffc02050dc:	c01c                	sw	a5,0(s0)
             proc->wait_state = 0;
-ffffffffc0204ff2:	0e042623          	sw	zero,236(s0)
+ffffffffc02050de:	0e042623          	sw	zero,236(s0)
     if (flag)
-ffffffffc0204ff6:	e491                	bnez	s1,ffffffffc0205002 <wakeup_proc+0x34>
+ffffffffc02050e2:	e491                	bnez	s1,ffffffffc02050ee <wakeup_proc+0x34>
         {
             warn("wakeup runnable process.\n");
         }
     }
     local_intr_restore(intr_flag);
 }
-ffffffffc0204ff8:	60e2                	ld	ra,24(sp)
-ffffffffc0204ffa:	6442                	ld	s0,16(sp)
-ffffffffc0204ffc:	64a2                	ld	s1,8(sp)
-ffffffffc0204ffe:	6105                	addi	sp,sp,32
-ffffffffc0205000:	8082                	ret
-ffffffffc0205002:	6442                	ld	s0,16(sp)
-ffffffffc0205004:	60e2                	ld	ra,24(sp)
-ffffffffc0205006:	64a2                	ld	s1,8(sp)
-ffffffffc0205008:	6105                	addi	sp,sp,32
+ffffffffc02050e4:	60e2                	ld	ra,24(sp)
+ffffffffc02050e6:	6442                	ld	s0,16(sp)
+ffffffffc02050e8:	64a2                	ld	s1,8(sp)
+ffffffffc02050ea:	6105                	addi	sp,sp,32
+ffffffffc02050ec:	8082                	ret
+ffffffffc02050ee:	6442                	ld	s0,16(sp)
+ffffffffc02050f0:	60e2                	ld	ra,24(sp)
+ffffffffc02050f2:	64a2                	ld	s1,8(sp)
+ffffffffc02050f4:	6105                	addi	sp,sp,32
         intr_enable();
-ffffffffc020500a:	965fb06f          	j	ffffffffc020096e <intr_enable>
+ffffffffc02050f6:	879fb06f          	j	ffffffffc020096e <intr_enable>
             warn("wakeup runnable process.\n");
-ffffffffc020500e:	00002617          	auipc	a2,0x2
-ffffffffc0205012:	0b260613          	addi	a2,a2,178 # ffffffffc02070c0 <default_pmm_manager+0xd08>
-ffffffffc0205016:	45d1                	li	a1,20
-ffffffffc0205018:	00002517          	auipc	a0,0x2
-ffffffffc020501c:	09050513          	addi	a0,a0,144 # ffffffffc02070a8 <default_pmm_manager+0xcf0>
-ffffffffc0205020:	c96fb0ef          	jal	ra,ffffffffc02004b6 <__warn>
-ffffffffc0205024:	bfc9                	j	ffffffffc0204ff6 <wakeup_proc+0x28>
+ffffffffc02050fa:	00002617          	auipc	a2,0x2
+ffffffffc02050fe:	0b660613          	addi	a2,a2,182 # ffffffffc02071b0 <default_pmm_manager+0xd08>
+ffffffffc0205102:	45d1                	li	a1,20
+ffffffffc0205104:	00002517          	auipc	a0,0x2
+ffffffffc0205108:	09450513          	addi	a0,a0,148 # ffffffffc0207198 <default_pmm_manager+0xcf0>
+ffffffffc020510c:	baafb0ef          	jal	ra,ffffffffc02004b6 <__warn>
+ffffffffc0205110:	bfc9                	j	ffffffffc02050e2 <wakeup_proc+0x28>
         intr_disable();
-ffffffffc0205026:	94ffb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc0205112:	863fb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         if (proc->state != PROC_RUNNABLE)
-ffffffffc020502a:	4018                	lw	a4,0(s0)
+ffffffffc0205116:	4018                	lw	a4,0(s0)
         return 1;
-ffffffffc020502c:	4485                	li	s1,1
-ffffffffc020502e:	bf75                	j	ffffffffc0204fea <wakeup_proc+0x1c>
+ffffffffc0205118:	4485                	li	s1,1
+ffffffffc020511a:	bf75                	j	ffffffffc02050d6 <wakeup_proc+0x1c>
     assert(proc->state != PROC_ZOMBIE);
-ffffffffc0205030:	00002697          	auipc	a3,0x2
-ffffffffc0205034:	05868693          	addi	a3,a3,88 # ffffffffc0207088 <default_pmm_manager+0xcd0>
-ffffffffc0205038:	00001617          	auipc	a2,0x1
-ffffffffc020503c:	fd060613          	addi	a2,a2,-48 # ffffffffc0206008 <commands+0x748>
-ffffffffc0205040:	45a5                	li	a1,9
-ffffffffc0205042:	00002517          	auipc	a0,0x2
-ffffffffc0205046:	06650513          	addi	a0,a0,102 # ffffffffc02070a8 <default_pmm_manager+0xcf0>
-ffffffffc020504a:	c04fb0ef          	jal	ra,ffffffffc020044e <__panic>
+ffffffffc020511c:	00002697          	auipc	a3,0x2
+ffffffffc0205120:	05c68693          	addi	a3,a3,92 # ffffffffc0207178 <default_pmm_manager+0xcd0>
+ffffffffc0205124:	00001617          	auipc	a2,0x1
+ffffffffc0205128:	fd460613          	addi	a2,a2,-44 # ffffffffc02060f8 <commands+0x748>
+ffffffffc020512c:	45a5                	li	a1,9
+ffffffffc020512e:	00002517          	auipc	a0,0x2
+ffffffffc0205132:	06a50513          	addi	a0,a0,106 # ffffffffc0207198 <default_pmm_manager+0xcf0>
+ffffffffc0205136:	b18fb0ef          	jal	ra,ffffffffc020044e <__panic>
 
-ffffffffc020504e <schedule>:
+ffffffffc020513a <schedule>:
 
 //lab4 请补充你在lab4中的代码
 void schedule(void)
 {
-ffffffffc020504e:	1141                	addi	sp,sp,-16
-ffffffffc0205050:	e406                	sd	ra,8(sp)
-ffffffffc0205052:	e022                	sd	s0,0(sp)
+ffffffffc020513a:	1141                	addi	sp,sp,-16
+ffffffffc020513c:	e406                	sd	ra,8(sp)
+ffffffffc020513e:	e022                	sd	s0,0(sp)
     if (read_csr(sstatus) & SSTATUS_SIE)
-ffffffffc0205054:	100027f3          	csrr	a5,sstatus
-ffffffffc0205058:	8b89                	andi	a5,a5,2
-ffffffffc020505a:	4401                	li	s0,0
-ffffffffc020505c:	e7ad                	bnez	a5,ffffffffc02050c6 <schedule+0x78>
+ffffffffc0205140:	100027f3          	csrr	a5,sstatus
+ffffffffc0205144:	8b89                	andi	a5,a5,2
+ffffffffc0205146:	4401                	li	s0,0
+ffffffffc0205148:	e7ad                	bnez	a5,ffffffffc02051b2 <schedule+0x78>
     bool intr_flag;
     local_intr_save(intr_flag);
 
     struct proc_struct *prev = current;
-ffffffffc020505e:	000a5817          	auipc	a6,0xa5
-ffffffffc0205062:	7ea83803          	ld	a6,2026(a6) # ffffffffc02aa848 <current>
+ffffffffc020514a:	000a5817          	auipc	a6,0xa5
+ffffffffc020514e:	69683803          	ld	a6,1686(a6) # ffffffffc02aa7e0 <current>
     prev->need_resched = 0;
-ffffffffc0205066:	00083c23          	sd	zero,24(a6)
+ffffffffc0205152:	00083c23          	sd	zero,24(a6)
 
     list_entry_t *head = &proc_list;
     // 从当前进程的下一个开始扫描；idleproc 不在 proc_list 中，从表头开始。
     list_entry_t *start = (prev == idleproc) ? head : &prev->list_link;
-ffffffffc020506a:	000a5517          	auipc	a0,0xa5
-ffffffffc020506e:	7e653503          	ld	a0,2022(a0) # ffffffffc02aa850 <idleproc>
-ffffffffc0205072:	000a5697          	auipc	a3,0xa5
-ffffffffc0205076:	75e68693          	addi	a3,a3,1886 # ffffffffc02aa7d0 <proc_list>
-ffffffffc020507a:	01050463          	beq	a0,a6,ffffffffc0205082 <schedule+0x34>
-ffffffffc020507e:	0c880693          	addi	a3,a6,200
+ffffffffc0205156:	000a5517          	auipc	a0,0xa5
+ffffffffc020515a:	69253503          	ld	a0,1682(a0) # ffffffffc02aa7e8 <idleproc>
+ffffffffc020515e:	000a5697          	auipc	a3,0xa5
+ffffffffc0205162:	60a68693          	addi	a3,a3,1546 # ffffffffc02aa768 <proc_list>
+ffffffffc0205166:	01050463          	beq	a0,a6,ffffffffc020516e <schedule+0x34>
+ffffffffc020516a:	0c880693          	addi	a3,a6,200
     list_entry_t *le = start;
-ffffffffc0205082:	87b6                	mv	a5,a3
+ffffffffc020516e:	87b6                	mv	a5,a3
     struct proc_struct *next = idleproc;
 
     while ((le = list_next(le)) != start)
     {
         if (le == head)
-ffffffffc0205084:	000a5617          	auipc	a2,0xa5
-ffffffffc0205088:	74c60613          	addi	a2,a2,1868 # ffffffffc02aa7d0 <proc_list>
+ffffffffc0205170:	000a5617          	auipc	a2,0xa5
+ffffffffc0205174:	5f860613          	addi	a2,a2,1528 # ffffffffc02aa768 <proc_list>
         {
             continue;
         }
         struct proc_struct *proc = le2proc(le, list_link);
         if (proc->state == PROC_RUNNABLE)
-ffffffffc020508c:	4589                	li	a1,2
-ffffffffc020508e:	679c                	ld	a5,8(a5)
+ffffffffc0205178:	4589                	li	a1,2
+ffffffffc020517a:	679c                	ld	a5,8(a5)
     while ((le = list_next(le)) != start)
-ffffffffc0205090:	00f68a63          	beq	a3,a5,ffffffffc02050a4 <schedule+0x56>
+ffffffffc020517c:	00f68a63          	beq	a3,a5,ffffffffc0205190 <schedule+0x56>
         if (le == head)
-ffffffffc0205094:	fec78de3          	beq	a5,a2,ffffffffc020508e <schedule+0x40>
+ffffffffc0205180:	fec78de3          	beq	a5,a2,ffffffffc020517a <schedule+0x40>
         if (proc->state == PROC_RUNNABLE)
-ffffffffc0205098:	f387a703          	lw	a4,-200(a5)
-ffffffffc020509c:	feb719e3          	bne	a4,a1,ffffffffc020508e <schedule+0x40>
+ffffffffc0205184:	f387a703          	lw	a4,-200(a5)
+ffffffffc0205188:	feb719e3          	bne	a4,a1,ffffffffc020517a <schedule+0x40>
         struct proc_struct *proc = le2proc(le, list_link);
-ffffffffc02050a0:	f3878513          	addi	a0,a5,-200
+ffffffffc020518c:	f3878513          	addi	a0,a5,-200
             next = proc;
             break;
         }
     }
 
     next->runs++;
-ffffffffc02050a4:	451c                	lw	a5,8(a0)
-ffffffffc02050a6:	2785                	addiw	a5,a5,1
-ffffffffc02050a8:	c51c                	sw	a5,8(a0)
+ffffffffc0205190:	451c                	lw	a5,8(a0)
+ffffffffc0205192:	2785                	addiw	a5,a5,1
+ffffffffc0205194:	c51c                	sw	a5,8(a0)
     if (next != prev)
-ffffffffc02050aa:	01050463          	beq	a0,a6,ffffffffc02050b2 <schedule+0x64>
+ffffffffc0205196:	01050463          	beq	a0,a6,ffffffffc020519e <schedule+0x64>
     {
         proc_run(next);
-ffffffffc02050ae:	e35ff0ef          	jal	ra,ffffffffc0204ee2 <proc_run>
+ffffffffc020519a:	e35ff0ef          	jal	ra,ffffffffc0204fce <proc_run>
     if (flag)
-ffffffffc02050b2:	e409                	bnez	s0,ffffffffc02050bc <schedule+0x6e>
+ffffffffc020519e:	e409                	bnez	s0,ffffffffc02051a8 <schedule+0x6e>
     }
 
     local_intr_restore(intr_flag);
 }
-ffffffffc02050b4:	60a2                	ld	ra,8(sp)
-ffffffffc02050b6:	6402                	ld	s0,0(sp)
-ffffffffc02050b8:	0141                	addi	sp,sp,16
-ffffffffc02050ba:	8082                	ret
-ffffffffc02050bc:	6402                	ld	s0,0(sp)
-ffffffffc02050be:	60a2                	ld	ra,8(sp)
-ffffffffc02050c0:	0141                	addi	sp,sp,16
+ffffffffc02051a0:	60a2                	ld	ra,8(sp)
+ffffffffc02051a2:	6402                	ld	s0,0(sp)
+ffffffffc02051a4:	0141                	addi	sp,sp,16
+ffffffffc02051a6:	8082                	ret
+ffffffffc02051a8:	6402                	ld	s0,0(sp)
+ffffffffc02051aa:	60a2                	ld	ra,8(sp)
+ffffffffc02051ac:	0141                	addi	sp,sp,16
         intr_enable();
-ffffffffc02050c2:	8adfb06f          	j	ffffffffc020096e <intr_enable>
+ffffffffc02051ae:	fc0fb06f          	j	ffffffffc020096e <intr_enable>
         intr_disable();
-ffffffffc02050c6:	8affb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
+ffffffffc02051b2:	fc2fb0ef          	jal	ra,ffffffffc0200974 <intr_disable>
         return 1;
-ffffffffc02050ca:	4405                	li	s0,1
-ffffffffc02050cc:	bf49                	j	ffffffffc020505e <schedule+0x10>
+ffffffffc02051b6:	4405                	li	s0,1
+ffffffffc02051b8:	bf49                	j	ffffffffc020514a <schedule+0x10>
 
-ffffffffc02050ce <sys_getpid>:
+ffffffffc02051ba <sys_getpid>:
     return do_kill(pid);
 }
 
 static int sys_getpid(uint64_t arg[])
 {
     return current->pid;
-ffffffffc02050ce:	000a5797          	auipc	a5,0xa5
-ffffffffc02050d2:	77a7b783          	ld	a5,1914(a5) # ffffffffc02aa848 <current>
+ffffffffc02051ba:	000a5797          	auipc	a5,0xa5
+ffffffffc02051be:	6267b783          	ld	a5,1574(a5) # ffffffffc02aa7e0 <current>
 }
-ffffffffc02050d6:	43c8                	lw	a0,4(a5)
-ffffffffc02050d8:	8082                	ret
+ffffffffc02051c2:	43c8                	lw	a0,4(a5)
+ffffffffc02051c4:	8082                	ret
 
-ffffffffc02050da <sys_pgdir>:
+ffffffffc02051c6 <sys_pgdir>:
     cputchar(c);
     return 0;
 }
 
 static int sys_pgdir(uint64_t arg[])
 {
-ffffffffc02050da:	1141                	addi	sp,sp,-16
-ffffffffc02050dc:	e406                	sd	ra,8(sp)
+ffffffffc02051c6:	1141                	addi	sp,sp,-16
+ffffffffc02051c8:	e406                	sd	ra,8(sp)
     print_pgdir();
-ffffffffc02050de:	d0efe0ef          	jal	ra,ffffffffc02035ec <print_pgdir>
+ffffffffc02051ca:	bf2fe0ef          	jal	ra,ffffffffc02035bc <print_pgdir>
     return 0;
 }
-ffffffffc02050e2:	60a2                	ld	ra,8(sp)
-ffffffffc02050e4:	4501                	li	a0,0
-ffffffffc02050e6:	0141                	addi	sp,sp,16
-ffffffffc02050e8:	8082                	ret
+ffffffffc02051ce:	60a2                	ld	ra,8(sp)
+ffffffffc02051d0:	4501                	li	a0,0
+ffffffffc02051d2:	0141                	addi	sp,sp,16
+ffffffffc02051d4:	8082                	ret
 
-ffffffffc02050ea <sys_putc>:
+ffffffffc02051d6 <sys_putc>:
     cputchar(c);
-ffffffffc02050ea:	4108                	lw	a0,0(a0)
+ffffffffc02051d6:	4108                	lw	a0,0(a0)
 {
-ffffffffc02050ec:	1141                	addi	sp,sp,-16
-ffffffffc02050ee:	e406                	sd	ra,8(sp)
+ffffffffc02051d8:	1141                	addi	sp,sp,-16
+ffffffffc02051da:	e406                	sd	ra,8(sp)
     cputchar(c);
-ffffffffc02050f0:	8dafb0ef          	jal	ra,ffffffffc02001ca <cputchar>
+ffffffffc02051dc:	feffa0ef          	jal	ra,ffffffffc02001ca <cputchar>
 }
-ffffffffc02050f4:	60a2                	ld	ra,8(sp)
-ffffffffc02050f6:	4501                	li	a0,0
-ffffffffc02050f8:	0141                	addi	sp,sp,16
-ffffffffc02050fa:	8082                	ret
+ffffffffc02051e0:	60a2                	ld	ra,8(sp)
+ffffffffc02051e2:	4501                	li	a0,0
+ffffffffc02051e4:	0141                	addi	sp,sp,16
+ffffffffc02051e6:	8082                	ret
 
-ffffffffc02050fc <sys_kill>:
+ffffffffc02051e8 <sys_kill>:
     return do_kill(pid);
-ffffffffc02050fc:	4108                	lw	a0,0(a0)
-ffffffffc02050fe:	883ff06f          	j	ffffffffc0204980 <do_kill>
+ffffffffc02051e8:	4108                	lw	a0,0(a0)
+ffffffffc02051ea:	f98ff06f          	j	ffffffffc0204982 <do_kill>
 
-ffffffffc0205102 <sys_yield>:
+ffffffffc02051ee <sys_yield>:
     return do_yield();
-ffffffffc0205102:	86fff06f          	j	ffffffffc0204970 <do_yield>
+ffffffffc02051ee:	f84ff06f          	j	ffffffffc0204972 <do_yield>
 
-ffffffffc0205106 <sys_exec>:
+ffffffffc02051f2 <sys_exec>:
     return do_execve(name, len, binary, size);
-ffffffffc0205106:	6d14                	ld	a3,24(a0)
-ffffffffc0205108:	6910                	ld	a2,16(a0)
-ffffffffc020510a:	650c                	ld	a1,8(a0)
-ffffffffc020510c:	6108                	ld	a0,0(a0)
-ffffffffc020510e:	8efff06f          	j	ffffffffc02049fc <do_execve>
+ffffffffc02051f2:	6d14                	ld	a3,24(a0)
+ffffffffc02051f4:	6910                	ld	a2,16(a0)
+ffffffffc02051f6:	650c                	ld	a1,8(a0)
+ffffffffc02051f8:	6108                	ld	a0,0(a0)
+ffffffffc02051fa:	84bff06f          	j	ffffffffc0204a44 <do_execve>
 
-ffffffffc0205112 <sys_wait>:
+ffffffffc02051fe <sys_wait>:
     return do_wait(pid, store);
-ffffffffc0205112:	650c                	ld	a1,8(a0)
-ffffffffc0205114:	4108                	lw	a0,0(a0)
-ffffffffc0205116:	d8fff06f          	j	ffffffffc0204ea4 <do_wait>
+ffffffffc02051fe:	650c                	ld	a1,8(a0)
+ffffffffc0205200:	4108                	lw	a0,0(a0)
+ffffffffc0205202:	d8fff06f          	j	ffffffffc0204f90 <do_wait>
 
-ffffffffc020511a <sys_fork>:
+ffffffffc0205206 <sys_fork>:
     struct trapframe *tf = current->tf;
-ffffffffc020511a:	000a5797          	auipc	a5,0xa5
-ffffffffc020511e:	72e7b783          	ld	a5,1838(a5) # ffffffffc02aa848 <current>
-ffffffffc0205122:	73d0                	ld	a2,160(a5)
+ffffffffc0205206:	000a5797          	auipc	a5,0xa5
+ffffffffc020520a:	5da7b783          	ld	a5,1498(a5) # ffffffffc02aa7e0 <current>
+ffffffffc020520e:	73d0                	ld	a2,160(a5)
     return do_fork(0, stack, tf);
-ffffffffc0205124:	4501                	li	a0,0
-ffffffffc0205126:	6a0c                	ld	a1,16(a2)
-ffffffffc0205128:	ec5fe06f          	j	ffffffffc0203fec <do_fork>
+ffffffffc0205210:	4501                	li	a0,0
+ffffffffc0205212:	6a0c                	ld	a1,16(a2)
+ffffffffc0205214:	da9fe06f          	j	ffffffffc0203fbc <do_fork>
 
-ffffffffc020512c <sys_exit>:
+ffffffffc0205218 <sys_exit>:
     return do_exit(error_code);
-ffffffffc020512c:	4108                	lw	a0,0(a0)
-ffffffffc020512e:	cb8ff06f          	j	ffffffffc02045e6 <do_exit>
+ffffffffc0205218:	4108                	lw	a0,0(a0)
+ffffffffc020521a:	b90ff06f          	j	ffffffffc02045aa <do_exit>
 
-ffffffffc0205132 <syscall>:
+ffffffffc020521e <syscall>:
 
 // syscall - 从当前进程的 trapframe 取出系统调用号和参数并分发。
 void syscall(void)
 {
-ffffffffc0205132:	7139                	addi	sp,sp,-64
+ffffffffc020521e:	7139                	addi	sp,sp,-64
     struct trapframe *tf = current->tf;
-ffffffffc0205134:	000a5797          	auipc	a5,0xa5
-ffffffffc0205138:	7147b783          	ld	a5,1812(a5) # ffffffffc02aa848 <current>
+ffffffffc0205220:	000a5797          	auipc	a5,0xa5
+ffffffffc0205224:	5c07b783          	ld	a5,1472(a5) # ffffffffc02aa7e0 <current>
 {
-ffffffffc020513c:	f822                	sd	s0,48(sp)
+ffffffffc0205228:	f822                	sd	s0,48(sp)
     struct trapframe *tf = current->tf;
-ffffffffc020513e:	73c0                	ld	s0,160(a5)
+ffffffffc020522a:	73c0                	ld	s0,160(a5)
 {
-ffffffffc0205140:	fc06                	sd	ra,56(sp)
+ffffffffc020522c:	fc06                	sd	ra,56(sp)
     uint64_t arg[5];
     int num = tf->gpr.a0;
 
     if (num >= 0 && num < NUM_SYSCALLS && syscalls[num] != NULL)
-ffffffffc0205142:	477d                	li	a4,31
-ffffffffc0205144:	483c                	lw	a5,80(s0)
-ffffffffc0205146:	02f76b63          	bltu	a4,a5,ffffffffc020517c <syscall+0x4a>
-ffffffffc020514a:	078e                	slli	a5,a5,0x3
-ffffffffc020514c:	00002717          	auipc	a4,0x2
-ffffffffc0205150:	f9470713          	addi	a4,a4,-108 # ffffffffc02070e0 <syscalls>
-ffffffffc0205154:	97ba                	add	a5,a5,a4
-ffffffffc0205156:	639c                	ld	a5,0(a5)
-ffffffffc0205158:	c395                	beqz	a5,ffffffffc020517c <syscall+0x4a>
+ffffffffc020522e:	477d                	li	a4,31
+ffffffffc0205230:	483c                	lw	a5,80(s0)
+ffffffffc0205232:	02f76b63          	bltu	a4,a5,ffffffffc0205268 <syscall+0x4a>
+ffffffffc0205236:	078e                	slli	a5,a5,0x3
+ffffffffc0205238:	00002717          	auipc	a4,0x2
+ffffffffc020523c:	f9870713          	addi	a4,a4,-104 # ffffffffc02071d0 <syscalls>
+ffffffffc0205240:	97ba                	add	a5,a5,a4
+ffffffffc0205242:	639c                	ld	a5,0(a5)
+ffffffffc0205244:	c395                	beqz	a5,ffffffffc0205268 <syscall+0x4a>
     {
         arg[0] = tf->gpr.a1;
-ffffffffc020515a:	6c28                	ld	a0,88(s0)
+ffffffffc0205246:	6c28                	ld	a0,88(s0)
         arg[1] = tf->gpr.a2;
-ffffffffc020515c:	702c                	ld	a1,96(s0)
+ffffffffc0205248:	702c                	ld	a1,96(s0)
         arg[2] = tf->gpr.a3;
-ffffffffc020515e:	7430                	ld	a2,104(s0)
+ffffffffc020524a:	7430                	ld	a2,104(s0)
         arg[3] = tf->gpr.a4;
-ffffffffc0205160:	7834                	ld	a3,112(s0)
+ffffffffc020524c:	7834                	ld	a3,112(s0)
         arg[4] = tf->gpr.a5;
-ffffffffc0205162:	7c38                	ld	a4,120(s0)
+ffffffffc020524e:	7c38                	ld	a4,120(s0)
         arg[0] = tf->gpr.a1;
-ffffffffc0205164:	e42a                	sd	a0,8(sp)
+ffffffffc0205250:	e42a                	sd	a0,8(sp)
         arg[1] = tf->gpr.a2;
-ffffffffc0205166:	e82e                	sd	a1,16(sp)
+ffffffffc0205252:	e82e                	sd	a1,16(sp)
         arg[2] = tf->gpr.a3;
-ffffffffc0205168:	ec32                	sd	a2,24(sp)
+ffffffffc0205254:	ec32                	sd	a2,24(sp)
         arg[3] = tf->gpr.a4;
-ffffffffc020516a:	f036                	sd	a3,32(sp)
+ffffffffc0205256:	f036                	sd	a3,32(sp)
         arg[4] = tf->gpr.a5;
-ffffffffc020516c:	f43a                	sd	a4,40(sp)
+ffffffffc0205258:	f43a                	sd	a4,40(sp)
         // 返回值写回 a0，异常返回后用户程序从 a0 读取结果。
         tf->gpr.a0 = syscalls[num](arg);
-ffffffffc020516e:	0028                	addi	a0,sp,8
-ffffffffc0205170:	9782                	jalr	a5
+ffffffffc020525a:	0028                	addi	a0,sp,8
+ffffffffc020525c:	9782                	jalr	a5
         return;
     }
     // 非法或未实现的系统调用号统一返回 -E_INVAL。
     tf->gpr.a0 = -E_INVAL;
 }
-ffffffffc0205172:	70e2                	ld	ra,56(sp)
+ffffffffc020525e:	70e2                	ld	ra,56(sp)
         tf->gpr.a0 = syscalls[num](arg);
-ffffffffc0205174:	e828                	sd	a0,80(s0)
+ffffffffc0205260:	e828                	sd	a0,80(s0)
 }
-ffffffffc0205176:	7442                	ld	s0,48(sp)
-ffffffffc0205178:	6121                	addi	sp,sp,64
-ffffffffc020517a:	8082                	ret
+ffffffffc0205262:	7442                	ld	s0,48(sp)
+ffffffffc0205264:	6121                	addi	sp,sp,64
+ffffffffc0205266:	8082                	ret
     tf->gpr.a0 = -E_INVAL;
-ffffffffc020517c:	57f5                	li	a5,-3
+ffffffffc0205268:	57f5                	li	a5,-3
 }
-ffffffffc020517e:	70e2                	ld	ra,56(sp)
+ffffffffc020526a:	70e2                	ld	ra,56(sp)
     tf->gpr.a0 = -E_INVAL;
-ffffffffc0205180:	e83c                	sd	a5,80(s0)
+ffffffffc020526c:	e83c                	sd	a5,80(s0)
 }
-ffffffffc0205182:	7442                	ld	s0,48(sp)
-ffffffffc0205184:	6121                	addi	sp,sp,64
-ffffffffc0205186:	8082                	ret
+ffffffffc020526e:	7442                	ld	s0,48(sp)
+ffffffffc0205270:	6121                	addi	sp,sp,64
+ffffffffc0205272:	8082                	ret
 
-ffffffffc0205188 <hash32>:
+ffffffffc0205274 <hash32>:
  *
  * High bits are more random, so we use them.
  * */
 uint32_t
 hash32(uint32_t val, unsigned int bits) {
     uint32_t hash = val * GOLDEN_RATIO_PRIME_32;
-ffffffffc0205188:	9e3707b7          	lui	a5,0x9e370
-ffffffffc020518c:	2785                	addiw	a5,a5,1
-ffffffffc020518e:	02a7853b          	mulw	a0,a5,a0
+ffffffffc0205274:	9e3707b7          	lui	a5,0x9e370
+ffffffffc0205278:	2785                	addiw	a5,a5,1
+ffffffffc020527a:	02a7853b          	mulw	a0,a5,a0
     return (hash >> (32 - bits));
-ffffffffc0205192:	02000793          	li	a5,32
-ffffffffc0205196:	9f8d                	subw	a5,a5,a1
+ffffffffc020527e:	02000793          	li	a5,32
+ffffffffc0205282:	9f8d                	subw	a5,a5,a1
 }
-ffffffffc0205198:	00f5553b          	srlw	a0,a0,a5
-ffffffffc020519c:	8082                	ret
+ffffffffc0205284:	00f5553b          	srlw	a0,a0,a5
+ffffffffc0205288:	8082                	ret
 
-ffffffffc020519e <printnum>:
+ffffffffc020528a <printnum>:
  * */
 static void
 printnum(void (*putch)(int, void*), void *putdat,
         unsigned long long num, unsigned base, int width, int padc) {
     unsigned long long result = num;
     unsigned mod = do_div(result, base);
-ffffffffc020519e:	02069813          	slli	a6,a3,0x20
+ffffffffc020528a:	02069813          	slli	a6,a3,0x20
         unsigned long long num, unsigned base, int width, int padc) {
-ffffffffc02051a2:	7179                	addi	sp,sp,-48
+ffffffffc020528e:	7179                	addi	sp,sp,-48
     unsigned mod = do_div(result, base);
-ffffffffc02051a4:	02085813          	srli	a6,a6,0x20
+ffffffffc0205290:	02085813          	srli	a6,a6,0x20
         unsigned long long num, unsigned base, int width, int padc) {
-ffffffffc02051a8:	e052                	sd	s4,0(sp)
+ffffffffc0205294:	e052                	sd	s4,0(sp)
     unsigned mod = do_div(result, base);
-ffffffffc02051aa:	03067a33          	remu	s4,a2,a6
+ffffffffc0205296:	03067a33          	remu	s4,a2,a6
         unsigned long long num, unsigned base, int width, int padc) {
-ffffffffc02051ae:	f022                	sd	s0,32(sp)
-ffffffffc02051b0:	ec26                	sd	s1,24(sp)
-ffffffffc02051b2:	e84a                	sd	s2,16(sp)
-ffffffffc02051b4:	f406                	sd	ra,40(sp)
-ffffffffc02051b6:	e44e                	sd	s3,8(sp)
-ffffffffc02051b8:	84aa                	mv	s1,a0
-ffffffffc02051ba:	892e                	mv	s2,a1
+ffffffffc020529a:	f022                	sd	s0,32(sp)
+ffffffffc020529c:	ec26                	sd	s1,24(sp)
+ffffffffc020529e:	e84a                	sd	s2,16(sp)
+ffffffffc02052a0:	f406                	sd	ra,40(sp)
+ffffffffc02052a2:	e44e                	sd	s3,8(sp)
+ffffffffc02052a4:	84aa                	mv	s1,a0
+ffffffffc02052a6:	892e                	mv	s2,a1
     // first recursively print all preceding (more significant) digits
     if (num >= base) {
         printnum(putch, putdat, result, base, width - 1, padc);
     } else {
         // print any needed pad characters before first digit
         while (-- width > 0)
-ffffffffc02051bc:	fff7041b          	addiw	s0,a4,-1
+ffffffffc02052a8:	fff7041b          	addiw	s0,a4,-1
     unsigned mod = do_div(result, base);
-ffffffffc02051c0:	2a01                	sext.w	s4,s4
+ffffffffc02052ac:	2a01                	sext.w	s4,s4
     if (num >= base) {
-ffffffffc02051c2:	03067e63          	bgeu	a2,a6,ffffffffc02051fe <printnum+0x60>
-ffffffffc02051c6:	89be                	mv	s3,a5
+ffffffffc02052ae:	03067e63          	bgeu	a2,a6,ffffffffc02052ea <printnum+0x60>
+ffffffffc02052b2:	89be                	mv	s3,a5
         while (-- width > 0)
-ffffffffc02051c8:	00805763          	blez	s0,ffffffffc02051d6 <printnum+0x38>
-ffffffffc02051cc:	347d                	addiw	s0,s0,-1
+ffffffffc02052b4:	00805763          	blez	s0,ffffffffc02052c2 <printnum+0x38>
+ffffffffc02052b8:	347d                	addiw	s0,s0,-1
             putch(padc, putdat);
-ffffffffc02051ce:	85ca                	mv	a1,s2
-ffffffffc02051d0:	854e                	mv	a0,s3
-ffffffffc02051d2:	9482                	jalr	s1
+ffffffffc02052ba:	85ca                	mv	a1,s2
+ffffffffc02052bc:	854e                	mv	a0,s3
+ffffffffc02052be:	9482                	jalr	s1
         while (-- width > 0)
-ffffffffc02051d4:	fc65                	bnez	s0,ffffffffc02051cc <printnum+0x2e>
+ffffffffc02052c0:	fc65                	bnez	s0,ffffffffc02052b8 <printnum+0x2e>
     }
     // then print this (the least significant) digit
     putch("0123456789abcdef"[mod], putdat);
-ffffffffc02051d6:	1a02                	slli	s4,s4,0x20
-ffffffffc02051d8:	00002797          	auipc	a5,0x2
-ffffffffc02051dc:	00878793          	addi	a5,a5,8 # ffffffffc02071e0 <syscalls+0x100>
-ffffffffc02051e0:	020a5a13          	srli	s4,s4,0x20
-ffffffffc02051e4:	9a3e                	add	s4,s4,a5
+ffffffffc02052c2:	1a02                	slli	s4,s4,0x20
+ffffffffc02052c4:	00002797          	auipc	a5,0x2
+ffffffffc02052c8:	00c78793          	addi	a5,a5,12 # ffffffffc02072d0 <syscalls+0x100>
+ffffffffc02052cc:	020a5a13          	srli	s4,s4,0x20
+ffffffffc02052d0:	9a3e                	add	s4,s4,a5
     // Crashes if num >= base. No idea what going on here
     // Here is a quick fix
     // update: Stack grows downward and destory the SBI
     // sbi_console_putchar("0123456789abcdef"[mod]);
     // (*(int *)putdat)++;
 }
-ffffffffc02051e6:	7402                	ld	s0,32(sp)
+ffffffffc02052d2:	7402                	ld	s0,32(sp)
     putch("0123456789abcdef"[mod], putdat);
-ffffffffc02051e8:	000a4503          	lbu	a0,0(s4)
+ffffffffc02052d4:	000a4503          	lbu	a0,0(s4)
 }
-ffffffffc02051ec:	70a2                	ld	ra,40(sp)
-ffffffffc02051ee:	69a2                	ld	s3,8(sp)
-ffffffffc02051f0:	6a02                	ld	s4,0(sp)
+ffffffffc02052d8:	70a2                	ld	ra,40(sp)
+ffffffffc02052da:	69a2                	ld	s3,8(sp)
+ffffffffc02052dc:	6a02                	ld	s4,0(sp)
     putch("0123456789abcdef"[mod], putdat);
-ffffffffc02051f2:	85ca                	mv	a1,s2
-ffffffffc02051f4:	87a6                	mv	a5,s1
+ffffffffc02052de:	85ca                	mv	a1,s2
+ffffffffc02052e0:	87a6                	mv	a5,s1
 }
-ffffffffc02051f6:	6942                	ld	s2,16(sp)
-ffffffffc02051f8:	64e2                	ld	s1,24(sp)
-ffffffffc02051fa:	6145                	addi	sp,sp,48
+ffffffffc02052e2:	6942                	ld	s2,16(sp)
+ffffffffc02052e4:	64e2                	ld	s1,24(sp)
+ffffffffc02052e6:	6145                	addi	sp,sp,48
     putch("0123456789abcdef"[mod], putdat);
-ffffffffc02051fc:	8782                	jr	a5
+ffffffffc02052e8:	8782                	jr	a5
         printnum(putch, putdat, result, base, width - 1, padc);
-ffffffffc02051fe:	03065633          	divu	a2,a2,a6
-ffffffffc0205202:	8722                	mv	a4,s0
-ffffffffc0205204:	f9bff0ef          	jal	ra,ffffffffc020519e <printnum>
-ffffffffc0205208:	b7f9                	j	ffffffffc02051d6 <printnum+0x38>
+ffffffffc02052ea:	03065633          	divu	a2,a2,a6
+ffffffffc02052ee:	8722                	mv	a4,s0
+ffffffffc02052f0:	f9bff0ef          	jal	ra,ffffffffc020528a <printnum>
+ffffffffc02052f4:	b7f9                	j	ffffffffc02052c2 <printnum+0x38>
 
-ffffffffc020520a <vprintfmt>:
+ffffffffc02052f6 <vprintfmt>:
  *
  * Call this function if you are already dealing with a va_list.
  * Or you probably want printfmt() instead.
  * */
 void
 vprintfmt(void (*putch)(int, void*), void *putdat, const char *fmt, va_list ap) {
-ffffffffc020520a:	7119                	addi	sp,sp,-128
-ffffffffc020520c:	f4a6                	sd	s1,104(sp)
-ffffffffc020520e:	f0ca                	sd	s2,96(sp)
-ffffffffc0205210:	ecce                	sd	s3,88(sp)
-ffffffffc0205212:	e8d2                	sd	s4,80(sp)
-ffffffffc0205214:	e4d6                	sd	s5,72(sp)
-ffffffffc0205216:	e0da                	sd	s6,64(sp)
-ffffffffc0205218:	fc5e                	sd	s7,56(sp)
-ffffffffc020521a:	f06a                	sd	s10,32(sp)
-ffffffffc020521c:	fc86                	sd	ra,120(sp)
-ffffffffc020521e:	f8a2                	sd	s0,112(sp)
-ffffffffc0205220:	f862                	sd	s8,48(sp)
-ffffffffc0205222:	f466                	sd	s9,40(sp)
-ffffffffc0205224:	ec6e                	sd	s11,24(sp)
-ffffffffc0205226:	892a                	mv	s2,a0
-ffffffffc0205228:	84ae                	mv	s1,a1
-ffffffffc020522a:	8d32                	mv	s10,a2
-ffffffffc020522c:	8a36                	mv	s4,a3
+ffffffffc02052f6:	7119                	addi	sp,sp,-128
+ffffffffc02052f8:	f4a6                	sd	s1,104(sp)
+ffffffffc02052fa:	f0ca                	sd	s2,96(sp)
+ffffffffc02052fc:	ecce                	sd	s3,88(sp)
+ffffffffc02052fe:	e8d2                	sd	s4,80(sp)
+ffffffffc0205300:	e4d6                	sd	s5,72(sp)
+ffffffffc0205302:	e0da                	sd	s6,64(sp)
+ffffffffc0205304:	fc5e                	sd	s7,56(sp)
+ffffffffc0205306:	f06a                	sd	s10,32(sp)
+ffffffffc0205308:	fc86                	sd	ra,120(sp)
+ffffffffc020530a:	f8a2                	sd	s0,112(sp)
+ffffffffc020530c:	f862                	sd	s8,48(sp)
+ffffffffc020530e:	f466                	sd	s9,40(sp)
+ffffffffc0205310:	ec6e                	sd	s11,24(sp)
+ffffffffc0205312:	892a                	mv	s2,a0
+ffffffffc0205314:	84ae                	mv	s1,a1
+ffffffffc0205316:	8d32                	mv	s10,a2
+ffffffffc0205318:	8a36                	mv	s4,a3
     register int ch, err;
     unsigned long long num;
     int base, width, precision, lflag, altflag;
 
     while (1) {
         while ((ch = *(unsigned char *)fmt ++) != '%') {
-ffffffffc020522e:	02500993          	li	s3,37
+ffffffffc020531a:	02500993          	li	s3,37
             putch(ch, putdat);
         }
 
         // Process a %-escape sequence
         char padc = ' ';
         width = precision = -1;
-ffffffffc0205232:	5b7d                	li	s6,-1
-ffffffffc0205234:	00002a97          	auipc	s5,0x2
-ffffffffc0205238:	fd8a8a93          	addi	s5,s5,-40 # ffffffffc020720c <syscalls+0x12c>
+ffffffffc020531e:	5b7d                	li	s6,-1
+ffffffffc0205320:	00002a97          	auipc	s5,0x2
+ffffffffc0205324:	fdca8a93          	addi	s5,s5,-36 # ffffffffc02072fc <syscalls+0x12c>
         case 'e':
             err = va_arg(ap, int);
             if (err < 0) {
                 err = -err;
             }
             if (err > MAXERROR || (p = error_string[err]) == NULL) {
-ffffffffc020523c:	00002b97          	auipc	s7,0x2
-ffffffffc0205240:	1ecb8b93          	addi	s7,s7,492 # ffffffffc0207428 <error_string>
+ffffffffc0205328:	00002b97          	auipc	s7,0x2
+ffffffffc020532c:	1f0b8b93          	addi	s7,s7,496 # ffffffffc0207518 <error_string>
         while ((ch = *(unsigned char *)fmt ++) != '%') {
-ffffffffc0205244:	000d4503          	lbu	a0,0(s10) # 7ff00000 <_binary_obj___user_exit_out_size+0x7fef4ed0>
-ffffffffc0205248:	001d0413          	addi	s0,s10,1
-ffffffffc020524c:	01350a63          	beq	a0,s3,ffffffffc0205260 <vprintfmt+0x56>
+ffffffffc0205330:	000d4503          	lbu	a0,0(s10) # 7ff00000 <_binary_obj___user_exit_out_size+0x7fef4ed0>
+ffffffffc0205334:	001d0413          	addi	s0,s10,1
+ffffffffc0205338:	01350a63          	beq	a0,s3,ffffffffc020534c <vprintfmt+0x56>
             if (ch == '\0') {
-ffffffffc0205250:	c121                	beqz	a0,ffffffffc0205290 <vprintfmt+0x86>
+ffffffffc020533c:	c121                	beqz	a0,ffffffffc020537c <vprintfmt+0x86>
             putch(ch, putdat);
-ffffffffc0205252:	85a6                	mv	a1,s1
+ffffffffc020533e:	85a6                	mv	a1,s1
         while ((ch = *(unsigned char *)fmt ++) != '%') {
-ffffffffc0205254:	0405                	addi	s0,s0,1
+ffffffffc0205340:	0405                	addi	s0,s0,1
             putch(ch, putdat);
-ffffffffc0205256:	9902                	jalr	s2
+ffffffffc0205342:	9902                	jalr	s2
         while ((ch = *(unsigned char *)fmt ++) != '%') {
-ffffffffc0205258:	fff44503          	lbu	a0,-1(s0)
-ffffffffc020525c:	ff351ae3          	bne	a0,s3,ffffffffc0205250 <vprintfmt+0x46>
+ffffffffc0205344:	fff44503          	lbu	a0,-1(s0)
+ffffffffc0205348:	ff351ae3          	bne	a0,s3,ffffffffc020533c <vprintfmt+0x46>
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205260:	00044603          	lbu	a2,0(s0)
+ffffffffc020534c:	00044603          	lbu	a2,0(s0)
         char padc = ' ';
-ffffffffc0205264:	02000793          	li	a5,32
+ffffffffc0205350:	02000793          	li	a5,32
         lflag = altflag = 0;
-ffffffffc0205268:	4c81                	li	s9,0
-ffffffffc020526a:	4881                	li	a7,0
+ffffffffc0205354:	4c81                	li	s9,0
+ffffffffc0205356:	4881                	li	a7,0
         width = precision = -1;
-ffffffffc020526c:	5c7d                	li	s8,-1
-ffffffffc020526e:	5dfd                	li	s11,-1
-ffffffffc0205270:	05500513          	li	a0,85
+ffffffffc0205358:	5c7d                	li	s8,-1
+ffffffffc020535a:	5dfd                	li	s11,-1
+ffffffffc020535c:	05500513          	li	a0,85
                 if (ch < '0' || ch > '9') {
-ffffffffc0205274:	4825                	li	a6,9
+ffffffffc0205360:	4825                	li	a6,9
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205276:	fdd6059b          	addiw	a1,a2,-35
-ffffffffc020527a:	0ff5f593          	zext.b	a1,a1
-ffffffffc020527e:	00140d13          	addi	s10,s0,1
-ffffffffc0205282:	04b56263          	bltu	a0,a1,ffffffffc02052c6 <vprintfmt+0xbc>
-ffffffffc0205286:	058a                	slli	a1,a1,0x2
-ffffffffc0205288:	95d6                	add	a1,a1,s5
-ffffffffc020528a:	4194                	lw	a3,0(a1)
-ffffffffc020528c:	96d6                	add	a3,a3,s5
-ffffffffc020528e:	8682                	jr	a3
+ffffffffc0205362:	fdd6059b          	addiw	a1,a2,-35
+ffffffffc0205366:	0ff5f593          	zext.b	a1,a1
+ffffffffc020536a:	00140d13          	addi	s10,s0,1
+ffffffffc020536e:	04b56263          	bltu	a0,a1,ffffffffc02053b2 <vprintfmt+0xbc>
+ffffffffc0205372:	058a                	slli	a1,a1,0x2
+ffffffffc0205374:	95d6                	add	a1,a1,s5
+ffffffffc0205376:	4194                	lw	a3,0(a1)
+ffffffffc0205378:	96d6                	add	a3,a3,s5
+ffffffffc020537a:	8682                	jr	a3
             for (fmt --; fmt[-1] != '%'; fmt --)
                 /* do nothing */;
             break;
         }
     }
 }
-ffffffffc0205290:	70e6                	ld	ra,120(sp)
-ffffffffc0205292:	7446                	ld	s0,112(sp)
-ffffffffc0205294:	74a6                	ld	s1,104(sp)
-ffffffffc0205296:	7906                	ld	s2,96(sp)
-ffffffffc0205298:	69e6                	ld	s3,88(sp)
-ffffffffc020529a:	6a46                	ld	s4,80(sp)
-ffffffffc020529c:	6aa6                	ld	s5,72(sp)
-ffffffffc020529e:	6b06                	ld	s6,64(sp)
-ffffffffc02052a0:	7be2                	ld	s7,56(sp)
-ffffffffc02052a2:	7c42                	ld	s8,48(sp)
-ffffffffc02052a4:	7ca2                	ld	s9,40(sp)
-ffffffffc02052a6:	7d02                	ld	s10,32(sp)
-ffffffffc02052a8:	6de2                	ld	s11,24(sp)
-ffffffffc02052aa:	6109                	addi	sp,sp,128
-ffffffffc02052ac:	8082                	ret
+ffffffffc020537c:	70e6                	ld	ra,120(sp)
+ffffffffc020537e:	7446                	ld	s0,112(sp)
+ffffffffc0205380:	74a6                	ld	s1,104(sp)
+ffffffffc0205382:	7906                	ld	s2,96(sp)
+ffffffffc0205384:	69e6                	ld	s3,88(sp)
+ffffffffc0205386:	6a46                	ld	s4,80(sp)
+ffffffffc0205388:	6aa6                	ld	s5,72(sp)
+ffffffffc020538a:	6b06                	ld	s6,64(sp)
+ffffffffc020538c:	7be2                	ld	s7,56(sp)
+ffffffffc020538e:	7c42                	ld	s8,48(sp)
+ffffffffc0205390:	7ca2                	ld	s9,40(sp)
+ffffffffc0205392:	7d02                	ld	s10,32(sp)
+ffffffffc0205394:	6de2                	ld	s11,24(sp)
+ffffffffc0205396:	6109                	addi	sp,sp,128
+ffffffffc0205398:	8082                	ret
             padc = '0';
-ffffffffc02052ae:	87b2                	mv	a5,a2
+ffffffffc020539a:	87b2                	mv	a5,a2
             goto reswitch;
-ffffffffc02052b0:	00144603          	lbu	a2,1(s0)
+ffffffffc020539c:	00144603          	lbu	a2,1(s0)
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc02052b4:	846a                	mv	s0,s10
-ffffffffc02052b6:	00140d13          	addi	s10,s0,1
-ffffffffc02052ba:	fdd6059b          	addiw	a1,a2,-35
-ffffffffc02052be:	0ff5f593          	zext.b	a1,a1
-ffffffffc02052c2:	fcb572e3          	bgeu	a0,a1,ffffffffc0205286 <vprintfmt+0x7c>
+ffffffffc02053a0:	846a                	mv	s0,s10
+ffffffffc02053a2:	00140d13          	addi	s10,s0,1
+ffffffffc02053a6:	fdd6059b          	addiw	a1,a2,-35
+ffffffffc02053aa:	0ff5f593          	zext.b	a1,a1
+ffffffffc02053ae:	fcb572e3          	bgeu	a0,a1,ffffffffc0205372 <vprintfmt+0x7c>
             putch('%', putdat);
-ffffffffc02052c6:	85a6                	mv	a1,s1
-ffffffffc02052c8:	02500513          	li	a0,37
-ffffffffc02052cc:	9902                	jalr	s2
+ffffffffc02053b2:	85a6                	mv	a1,s1
+ffffffffc02053b4:	02500513          	li	a0,37
+ffffffffc02053b8:	9902                	jalr	s2
             for (fmt --; fmt[-1] != '%'; fmt --)
-ffffffffc02052ce:	fff44783          	lbu	a5,-1(s0)
-ffffffffc02052d2:	8d22                	mv	s10,s0
-ffffffffc02052d4:	f73788e3          	beq	a5,s3,ffffffffc0205244 <vprintfmt+0x3a>
-ffffffffc02052d8:	ffed4783          	lbu	a5,-2(s10)
-ffffffffc02052dc:	1d7d                	addi	s10,s10,-1
-ffffffffc02052de:	ff379de3          	bne	a5,s3,ffffffffc02052d8 <vprintfmt+0xce>
-ffffffffc02052e2:	b78d                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc02053ba:	fff44783          	lbu	a5,-1(s0)
+ffffffffc02053be:	8d22                	mv	s10,s0
+ffffffffc02053c0:	f73788e3          	beq	a5,s3,ffffffffc0205330 <vprintfmt+0x3a>
+ffffffffc02053c4:	ffed4783          	lbu	a5,-2(s10)
+ffffffffc02053c8:	1d7d                	addi	s10,s10,-1
+ffffffffc02053ca:	ff379de3          	bne	a5,s3,ffffffffc02053c4 <vprintfmt+0xce>
+ffffffffc02053ce:	b78d                	j	ffffffffc0205330 <vprintfmt+0x3a>
                 precision = precision * 10 + ch - '0';
-ffffffffc02052e4:	fd060c1b          	addiw	s8,a2,-48
+ffffffffc02053d0:	fd060c1b          	addiw	s8,a2,-48
                 ch = *fmt;
-ffffffffc02052e8:	00144603          	lbu	a2,1(s0)
+ffffffffc02053d4:	00144603          	lbu	a2,1(s0)
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc02052ec:	846a                	mv	s0,s10
+ffffffffc02053d8:	846a                	mv	s0,s10
                 if (ch < '0' || ch > '9') {
-ffffffffc02052ee:	fd06069b          	addiw	a3,a2,-48
+ffffffffc02053da:	fd06069b          	addiw	a3,a2,-48
                 ch = *fmt;
-ffffffffc02052f2:	0006059b          	sext.w	a1,a2
+ffffffffc02053de:	0006059b          	sext.w	a1,a2
                 if (ch < '0' || ch > '9') {
-ffffffffc02052f6:	02d86463          	bltu	a6,a3,ffffffffc020531e <vprintfmt+0x114>
+ffffffffc02053e2:	02d86463          	bltu	a6,a3,ffffffffc020540a <vprintfmt+0x114>
                 ch = *fmt;
-ffffffffc02052fa:	00144603          	lbu	a2,1(s0)
+ffffffffc02053e6:	00144603          	lbu	a2,1(s0)
                 precision = precision * 10 + ch - '0';
-ffffffffc02052fe:	002c169b          	slliw	a3,s8,0x2
-ffffffffc0205302:	0186873b          	addw	a4,a3,s8
-ffffffffc0205306:	0017171b          	slliw	a4,a4,0x1
-ffffffffc020530a:	9f2d                	addw	a4,a4,a1
+ffffffffc02053ea:	002c169b          	slliw	a3,s8,0x2
+ffffffffc02053ee:	0186873b          	addw	a4,a3,s8
+ffffffffc02053f2:	0017171b          	slliw	a4,a4,0x1
+ffffffffc02053f6:	9f2d                	addw	a4,a4,a1
                 if (ch < '0' || ch > '9') {
-ffffffffc020530c:	fd06069b          	addiw	a3,a2,-48
+ffffffffc02053f8:	fd06069b          	addiw	a3,a2,-48
             for (precision = 0; ; ++ fmt) {
-ffffffffc0205310:	0405                	addi	s0,s0,1
+ffffffffc02053fc:	0405                	addi	s0,s0,1
                 precision = precision * 10 + ch - '0';
-ffffffffc0205312:	fd070c1b          	addiw	s8,a4,-48
+ffffffffc02053fe:	fd070c1b          	addiw	s8,a4,-48
                 ch = *fmt;
-ffffffffc0205316:	0006059b          	sext.w	a1,a2
+ffffffffc0205402:	0006059b          	sext.w	a1,a2
                 if (ch < '0' || ch > '9') {
-ffffffffc020531a:	fed870e3          	bgeu	a6,a3,ffffffffc02052fa <vprintfmt+0xf0>
+ffffffffc0205406:	fed870e3          	bgeu	a6,a3,ffffffffc02053e6 <vprintfmt+0xf0>
             if (width < 0)
-ffffffffc020531e:	f40ddce3          	bgez	s11,ffffffffc0205276 <vprintfmt+0x6c>
+ffffffffc020540a:	f40ddce3          	bgez	s11,ffffffffc0205362 <vprintfmt+0x6c>
                 width = precision, precision = -1;
-ffffffffc0205322:	8de2                	mv	s11,s8
-ffffffffc0205324:	5c7d                	li	s8,-1
-ffffffffc0205326:	bf81                	j	ffffffffc0205276 <vprintfmt+0x6c>
+ffffffffc020540e:	8de2                	mv	s11,s8
+ffffffffc0205410:	5c7d                	li	s8,-1
+ffffffffc0205412:	bf81                	j	ffffffffc0205362 <vprintfmt+0x6c>
             if (width < 0)
-ffffffffc0205328:	fffdc693          	not	a3,s11
-ffffffffc020532c:	96fd                	srai	a3,a3,0x3f
-ffffffffc020532e:	00ddfdb3          	and	s11,s11,a3
+ffffffffc0205414:	fffdc693          	not	a3,s11
+ffffffffc0205418:	96fd                	srai	a3,a3,0x3f
+ffffffffc020541a:	00ddfdb3          	and	s11,s11,a3
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205332:	00144603          	lbu	a2,1(s0)
-ffffffffc0205336:	2d81                	sext.w	s11,s11
-ffffffffc0205338:	846a                	mv	s0,s10
+ffffffffc020541e:	00144603          	lbu	a2,1(s0)
+ffffffffc0205422:	2d81                	sext.w	s11,s11
+ffffffffc0205424:	846a                	mv	s0,s10
             goto reswitch;
-ffffffffc020533a:	bf35                	j	ffffffffc0205276 <vprintfmt+0x6c>
+ffffffffc0205426:	bf35                	j	ffffffffc0205362 <vprintfmt+0x6c>
             precision = va_arg(ap, int);
-ffffffffc020533c:	000a2c03          	lw	s8,0(s4)
+ffffffffc0205428:	000a2c03          	lw	s8,0(s4)
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205340:	00144603          	lbu	a2,1(s0)
+ffffffffc020542c:	00144603          	lbu	a2,1(s0)
             precision = va_arg(ap, int);
-ffffffffc0205344:	0a21                	addi	s4,s4,8
+ffffffffc0205430:	0a21                	addi	s4,s4,8
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205346:	846a                	mv	s0,s10
+ffffffffc0205432:	846a                	mv	s0,s10
             goto process_precision;
-ffffffffc0205348:	bfd9                	j	ffffffffc020531e <vprintfmt+0x114>
+ffffffffc0205434:	bfd9                	j	ffffffffc020540a <vprintfmt+0x114>
     if (lflag >= 2) {
-ffffffffc020534a:	4705                	li	a4,1
+ffffffffc0205436:	4705                	li	a4,1
             precision = va_arg(ap, int);
-ffffffffc020534c:	008a0593          	addi	a1,s4,8
+ffffffffc0205438:	008a0593          	addi	a1,s4,8
     if (lflag >= 2) {
-ffffffffc0205350:	01174463          	blt	a4,a7,ffffffffc0205358 <vprintfmt+0x14e>
+ffffffffc020543c:	01174463          	blt	a4,a7,ffffffffc0205444 <vprintfmt+0x14e>
     else if (lflag) {
-ffffffffc0205354:	1a088e63          	beqz	a7,ffffffffc0205510 <vprintfmt+0x306>
+ffffffffc0205440:	1a088e63          	beqz	a7,ffffffffc02055fc <vprintfmt+0x306>
         return va_arg(*ap, unsigned long);
-ffffffffc0205358:	000a3603          	ld	a2,0(s4)
-ffffffffc020535c:	46c1                	li	a3,16
-ffffffffc020535e:	8a2e                	mv	s4,a1
+ffffffffc0205444:	000a3603          	ld	a2,0(s4)
+ffffffffc0205448:	46c1                	li	a3,16
+ffffffffc020544a:	8a2e                	mv	s4,a1
             printnum(putch, putdat, num, base, width, padc);
-ffffffffc0205360:	2781                	sext.w	a5,a5
-ffffffffc0205362:	876e                	mv	a4,s11
-ffffffffc0205364:	85a6                	mv	a1,s1
-ffffffffc0205366:	854a                	mv	a0,s2
-ffffffffc0205368:	e37ff0ef          	jal	ra,ffffffffc020519e <printnum>
+ffffffffc020544c:	2781                	sext.w	a5,a5
+ffffffffc020544e:	876e                	mv	a4,s11
+ffffffffc0205450:	85a6                	mv	a1,s1
+ffffffffc0205452:	854a                	mv	a0,s2
+ffffffffc0205454:	e37ff0ef          	jal	ra,ffffffffc020528a <printnum>
             break;
-ffffffffc020536c:	bde1                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc0205458:	bde1                	j	ffffffffc0205330 <vprintfmt+0x3a>
             putch(va_arg(ap, int), putdat);
-ffffffffc020536e:	000a2503          	lw	a0,0(s4)
-ffffffffc0205372:	85a6                	mv	a1,s1
-ffffffffc0205374:	0a21                	addi	s4,s4,8
-ffffffffc0205376:	9902                	jalr	s2
+ffffffffc020545a:	000a2503          	lw	a0,0(s4)
+ffffffffc020545e:	85a6                	mv	a1,s1
+ffffffffc0205460:	0a21                	addi	s4,s4,8
+ffffffffc0205462:	9902                	jalr	s2
             break;
-ffffffffc0205378:	b5f1                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc0205464:	b5f1                	j	ffffffffc0205330 <vprintfmt+0x3a>
     if (lflag >= 2) {
-ffffffffc020537a:	4705                	li	a4,1
+ffffffffc0205466:	4705                	li	a4,1
             precision = va_arg(ap, int);
-ffffffffc020537c:	008a0593          	addi	a1,s4,8
+ffffffffc0205468:	008a0593          	addi	a1,s4,8
     if (lflag >= 2) {
-ffffffffc0205380:	01174463          	blt	a4,a7,ffffffffc0205388 <vprintfmt+0x17e>
+ffffffffc020546c:	01174463          	blt	a4,a7,ffffffffc0205474 <vprintfmt+0x17e>
     else if (lflag) {
-ffffffffc0205384:	18088163          	beqz	a7,ffffffffc0205506 <vprintfmt+0x2fc>
+ffffffffc0205470:	18088163          	beqz	a7,ffffffffc02055f2 <vprintfmt+0x2fc>
         return va_arg(*ap, unsigned long);
-ffffffffc0205388:	000a3603          	ld	a2,0(s4)
-ffffffffc020538c:	46a9                	li	a3,10
-ffffffffc020538e:	8a2e                	mv	s4,a1
-ffffffffc0205390:	bfc1                	j	ffffffffc0205360 <vprintfmt+0x156>
+ffffffffc0205474:	000a3603          	ld	a2,0(s4)
+ffffffffc0205478:	46a9                	li	a3,10
+ffffffffc020547a:	8a2e                	mv	s4,a1
+ffffffffc020547c:	bfc1                	j	ffffffffc020544c <vprintfmt+0x156>
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205392:	00144603          	lbu	a2,1(s0)
+ffffffffc020547e:	00144603          	lbu	a2,1(s0)
             altflag = 1;
-ffffffffc0205396:	4c85                	li	s9,1
+ffffffffc0205482:	4c85                	li	s9,1
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc0205398:	846a                	mv	s0,s10
+ffffffffc0205484:	846a                	mv	s0,s10
             goto reswitch;
-ffffffffc020539a:	bdf1                	j	ffffffffc0205276 <vprintfmt+0x6c>
+ffffffffc0205486:	bdf1                	j	ffffffffc0205362 <vprintfmt+0x6c>
             putch(ch, putdat);
-ffffffffc020539c:	85a6                	mv	a1,s1
-ffffffffc020539e:	02500513          	li	a0,37
-ffffffffc02053a2:	9902                	jalr	s2
+ffffffffc0205488:	85a6                	mv	a1,s1
+ffffffffc020548a:	02500513          	li	a0,37
+ffffffffc020548e:	9902                	jalr	s2
             break;
-ffffffffc02053a4:	b545                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc0205490:	b545                	j	ffffffffc0205330 <vprintfmt+0x3a>
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc02053a6:	00144603          	lbu	a2,1(s0)
+ffffffffc0205492:	00144603          	lbu	a2,1(s0)
             lflag ++;
-ffffffffc02053aa:	2885                	addiw	a7,a7,1
+ffffffffc0205496:	2885                	addiw	a7,a7,1
         switch (ch = *(unsigned char *)fmt ++) {
-ffffffffc02053ac:	846a                	mv	s0,s10
+ffffffffc0205498:	846a                	mv	s0,s10
             goto reswitch;
-ffffffffc02053ae:	b5e1                	j	ffffffffc0205276 <vprintfmt+0x6c>
+ffffffffc020549a:	b5e1                	j	ffffffffc0205362 <vprintfmt+0x6c>
     if (lflag >= 2) {
-ffffffffc02053b0:	4705                	li	a4,1
+ffffffffc020549c:	4705                	li	a4,1
             precision = va_arg(ap, int);
-ffffffffc02053b2:	008a0593          	addi	a1,s4,8
+ffffffffc020549e:	008a0593          	addi	a1,s4,8
     if (lflag >= 2) {
-ffffffffc02053b6:	01174463          	blt	a4,a7,ffffffffc02053be <vprintfmt+0x1b4>
+ffffffffc02054a2:	01174463          	blt	a4,a7,ffffffffc02054aa <vprintfmt+0x1b4>
     else if (lflag) {
-ffffffffc02053ba:	14088163          	beqz	a7,ffffffffc02054fc <vprintfmt+0x2f2>
+ffffffffc02054a6:	14088163          	beqz	a7,ffffffffc02055e8 <vprintfmt+0x2f2>
         return va_arg(*ap, unsigned long);
-ffffffffc02053be:	000a3603          	ld	a2,0(s4)
-ffffffffc02053c2:	46a1                	li	a3,8
-ffffffffc02053c4:	8a2e                	mv	s4,a1
-ffffffffc02053c6:	bf69                	j	ffffffffc0205360 <vprintfmt+0x156>
+ffffffffc02054aa:	000a3603          	ld	a2,0(s4)
+ffffffffc02054ae:	46a1                	li	a3,8
+ffffffffc02054b0:	8a2e                	mv	s4,a1
+ffffffffc02054b2:	bf69                	j	ffffffffc020544c <vprintfmt+0x156>
             putch('0', putdat);
-ffffffffc02053c8:	03000513          	li	a0,48
-ffffffffc02053cc:	85a6                	mv	a1,s1
-ffffffffc02053ce:	e03e                	sd	a5,0(sp)
-ffffffffc02053d0:	9902                	jalr	s2
+ffffffffc02054b4:	03000513          	li	a0,48
+ffffffffc02054b8:	85a6                	mv	a1,s1
+ffffffffc02054ba:	e03e                	sd	a5,0(sp)
+ffffffffc02054bc:	9902                	jalr	s2
             putch('x', putdat);
-ffffffffc02053d2:	85a6                	mv	a1,s1
-ffffffffc02053d4:	07800513          	li	a0,120
-ffffffffc02053d8:	9902                	jalr	s2
+ffffffffc02054be:	85a6                	mv	a1,s1
+ffffffffc02054c0:	07800513          	li	a0,120
+ffffffffc02054c4:	9902                	jalr	s2
             num = (unsigned long long)(uintptr_t)va_arg(ap, void *);
-ffffffffc02053da:	0a21                	addi	s4,s4,8
+ffffffffc02054c6:	0a21                	addi	s4,s4,8
             goto number;
-ffffffffc02053dc:	6782                	ld	a5,0(sp)
-ffffffffc02053de:	46c1                	li	a3,16
+ffffffffc02054c8:	6782                	ld	a5,0(sp)
+ffffffffc02054ca:	46c1                	li	a3,16
             num = (unsigned long long)(uintptr_t)va_arg(ap, void *);
-ffffffffc02053e0:	ff8a3603          	ld	a2,-8(s4)
+ffffffffc02054cc:	ff8a3603          	ld	a2,-8(s4)
             goto number;
-ffffffffc02053e4:	bfb5                	j	ffffffffc0205360 <vprintfmt+0x156>
+ffffffffc02054d0:	bfb5                	j	ffffffffc020544c <vprintfmt+0x156>
             if ((p = va_arg(ap, char *)) == NULL) {
-ffffffffc02053e6:	000a3403          	ld	s0,0(s4)
-ffffffffc02053ea:	008a0713          	addi	a4,s4,8
-ffffffffc02053ee:	e03a                	sd	a4,0(sp)
-ffffffffc02053f0:	14040263          	beqz	s0,ffffffffc0205534 <vprintfmt+0x32a>
+ffffffffc02054d2:	000a3403          	ld	s0,0(s4)
+ffffffffc02054d6:	008a0713          	addi	a4,s4,8
+ffffffffc02054da:	e03a                	sd	a4,0(sp)
+ffffffffc02054dc:	14040263          	beqz	s0,ffffffffc0205620 <vprintfmt+0x32a>
             if (width > 0 && padc != '-') {
-ffffffffc02053f4:	0fb05763          	blez	s11,ffffffffc02054e2 <vprintfmt+0x2d8>
-ffffffffc02053f8:	02d00693          	li	a3,45
-ffffffffc02053fc:	0cd79163          	bne	a5,a3,ffffffffc02054be <vprintfmt+0x2b4>
+ffffffffc02054e0:	0fb05763          	blez	s11,ffffffffc02055ce <vprintfmt+0x2d8>
+ffffffffc02054e4:	02d00693          	li	a3,45
+ffffffffc02054e8:	0cd79163          	bne	a5,a3,ffffffffc02055aa <vprintfmt+0x2b4>
             for (; (ch = *p ++) != '\0' && (precision < 0 || -- precision >= 0); width --) {
-ffffffffc0205400:	00044783          	lbu	a5,0(s0)
-ffffffffc0205404:	0007851b          	sext.w	a0,a5
-ffffffffc0205408:	cf85                	beqz	a5,ffffffffc0205440 <vprintfmt+0x236>
-ffffffffc020540a:	00140a13          	addi	s4,s0,1
+ffffffffc02054ec:	00044783          	lbu	a5,0(s0)
+ffffffffc02054f0:	0007851b          	sext.w	a0,a5
+ffffffffc02054f4:	cf85                	beqz	a5,ffffffffc020552c <vprintfmt+0x236>
+ffffffffc02054f6:	00140a13          	addi	s4,s0,1
                 if (altflag && (ch < ' ' || ch > '~')) {
-ffffffffc020540e:	05e00413          	li	s0,94
+ffffffffc02054fa:	05e00413          	li	s0,94
             for (; (ch = *p ++) != '\0' && (precision < 0 || -- precision >= 0); width --) {
-ffffffffc0205412:	000c4563          	bltz	s8,ffffffffc020541c <vprintfmt+0x212>
-ffffffffc0205416:	3c7d                	addiw	s8,s8,-1
-ffffffffc0205418:	036c0263          	beq	s8,s6,ffffffffc020543c <vprintfmt+0x232>
+ffffffffc02054fe:	000c4563          	bltz	s8,ffffffffc0205508 <vprintfmt+0x212>
+ffffffffc0205502:	3c7d                	addiw	s8,s8,-1
+ffffffffc0205504:	036c0263          	beq	s8,s6,ffffffffc0205528 <vprintfmt+0x232>
                     putch('?', putdat);
-ffffffffc020541c:	85a6                	mv	a1,s1
+ffffffffc0205508:	85a6                	mv	a1,s1
                 if (altflag && (ch < ' ' || ch > '~')) {
-ffffffffc020541e:	0e0c8e63          	beqz	s9,ffffffffc020551a <vprintfmt+0x310>
-ffffffffc0205422:	3781                	addiw	a5,a5,-32
-ffffffffc0205424:	0ef47b63          	bgeu	s0,a5,ffffffffc020551a <vprintfmt+0x310>
+ffffffffc020550a:	0e0c8e63          	beqz	s9,ffffffffc0205606 <vprintfmt+0x310>
+ffffffffc020550e:	3781                	addiw	a5,a5,-32
+ffffffffc0205510:	0ef47b63          	bgeu	s0,a5,ffffffffc0205606 <vprintfmt+0x310>
                     putch('?', putdat);
-ffffffffc0205428:	03f00513          	li	a0,63
-ffffffffc020542c:	9902                	jalr	s2
+ffffffffc0205514:	03f00513          	li	a0,63
+ffffffffc0205518:	9902                	jalr	s2
             for (; (ch = *p ++) != '\0' && (precision < 0 || -- precision >= 0); width --) {
-ffffffffc020542e:	000a4783          	lbu	a5,0(s4)
-ffffffffc0205432:	3dfd                	addiw	s11,s11,-1
-ffffffffc0205434:	0a05                	addi	s4,s4,1
-ffffffffc0205436:	0007851b          	sext.w	a0,a5
-ffffffffc020543a:	ffe1                	bnez	a5,ffffffffc0205412 <vprintfmt+0x208>
+ffffffffc020551a:	000a4783          	lbu	a5,0(s4)
+ffffffffc020551e:	3dfd                	addiw	s11,s11,-1
+ffffffffc0205520:	0a05                	addi	s4,s4,1
+ffffffffc0205522:	0007851b          	sext.w	a0,a5
+ffffffffc0205526:	ffe1                	bnez	a5,ffffffffc02054fe <vprintfmt+0x208>
             for (; width > 0; width --) {
-ffffffffc020543c:	01b05963          	blez	s11,ffffffffc020544e <vprintfmt+0x244>
-ffffffffc0205440:	3dfd                	addiw	s11,s11,-1
+ffffffffc0205528:	01b05963          	blez	s11,ffffffffc020553a <vprintfmt+0x244>
+ffffffffc020552c:	3dfd                	addiw	s11,s11,-1
                 putch(' ', putdat);
-ffffffffc0205442:	85a6                	mv	a1,s1
-ffffffffc0205444:	02000513          	li	a0,32
-ffffffffc0205448:	9902                	jalr	s2
+ffffffffc020552e:	85a6                	mv	a1,s1
+ffffffffc0205530:	02000513          	li	a0,32
+ffffffffc0205534:	9902                	jalr	s2
             for (; width > 0; width --) {
-ffffffffc020544a:	fe0d9be3          	bnez	s11,ffffffffc0205440 <vprintfmt+0x236>
+ffffffffc0205536:	fe0d9be3          	bnez	s11,ffffffffc020552c <vprintfmt+0x236>
             if ((p = va_arg(ap, char *)) == NULL) {
-ffffffffc020544e:	6a02                	ld	s4,0(sp)
-ffffffffc0205450:	bbd5                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc020553a:	6a02                	ld	s4,0(sp)
+ffffffffc020553c:	bbd5                	j	ffffffffc0205330 <vprintfmt+0x3a>
     if (lflag >= 2) {
-ffffffffc0205452:	4705                	li	a4,1
+ffffffffc020553e:	4705                	li	a4,1
             precision = va_arg(ap, int);
-ffffffffc0205454:	008a0c93          	addi	s9,s4,8
+ffffffffc0205540:	008a0c93          	addi	s9,s4,8
     if (lflag >= 2) {
-ffffffffc0205458:	01174463          	blt	a4,a7,ffffffffc0205460 <vprintfmt+0x256>
+ffffffffc0205544:	01174463          	blt	a4,a7,ffffffffc020554c <vprintfmt+0x256>
     else if (lflag) {
-ffffffffc020545c:	08088d63          	beqz	a7,ffffffffc02054f6 <vprintfmt+0x2ec>
+ffffffffc0205548:	08088d63          	beqz	a7,ffffffffc02055e2 <vprintfmt+0x2ec>
         return va_arg(*ap, long);
-ffffffffc0205460:	000a3403          	ld	s0,0(s4)
+ffffffffc020554c:	000a3403          	ld	s0,0(s4)
             if ((long long)num < 0) {
-ffffffffc0205464:	0a044d63          	bltz	s0,ffffffffc020551e <vprintfmt+0x314>
+ffffffffc0205550:	0a044d63          	bltz	s0,ffffffffc020560a <vprintfmt+0x314>
             num = getint(&ap, lflag);
-ffffffffc0205468:	8622                	mv	a2,s0
-ffffffffc020546a:	8a66                	mv	s4,s9
-ffffffffc020546c:	46a9                	li	a3,10
-ffffffffc020546e:	bdcd                	j	ffffffffc0205360 <vprintfmt+0x156>
+ffffffffc0205554:	8622                	mv	a2,s0
+ffffffffc0205556:	8a66                	mv	s4,s9
+ffffffffc0205558:	46a9                	li	a3,10
+ffffffffc020555a:	bdcd                	j	ffffffffc020544c <vprintfmt+0x156>
             err = va_arg(ap, int);
-ffffffffc0205470:	000a2783          	lw	a5,0(s4)
+ffffffffc020555c:	000a2783          	lw	a5,0(s4)
             if (err > MAXERROR || (p = error_string[err]) == NULL) {
-ffffffffc0205474:	4761                	li	a4,24
+ffffffffc0205560:	4761                	li	a4,24
             err = va_arg(ap, int);
-ffffffffc0205476:	0a21                	addi	s4,s4,8
+ffffffffc0205562:	0a21                	addi	s4,s4,8
             if (err < 0) {
-ffffffffc0205478:	41f7d69b          	sraiw	a3,a5,0x1f
-ffffffffc020547c:	8fb5                	xor	a5,a5,a3
-ffffffffc020547e:	40d786bb          	subw	a3,a5,a3
+ffffffffc0205564:	41f7d69b          	sraiw	a3,a5,0x1f
+ffffffffc0205568:	8fb5                	xor	a5,a5,a3
+ffffffffc020556a:	40d786bb          	subw	a3,a5,a3
             if (err > MAXERROR || (p = error_string[err]) == NULL) {
-ffffffffc0205482:	02d74163          	blt	a4,a3,ffffffffc02054a4 <vprintfmt+0x29a>
-ffffffffc0205486:	00369793          	slli	a5,a3,0x3
-ffffffffc020548a:	97de                	add	a5,a5,s7
-ffffffffc020548c:	639c                	ld	a5,0(a5)
-ffffffffc020548e:	cb99                	beqz	a5,ffffffffc02054a4 <vprintfmt+0x29a>
+ffffffffc020556e:	02d74163          	blt	a4,a3,ffffffffc0205590 <vprintfmt+0x29a>
+ffffffffc0205572:	00369793          	slli	a5,a3,0x3
+ffffffffc0205576:	97de                	add	a5,a5,s7
+ffffffffc0205578:	639c                	ld	a5,0(a5)
+ffffffffc020557a:	cb99                	beqz	a5,ffffffffc0205590 <vprintfmt+0x29a>
                 printfmt(putch, putdat, "%s", p);
-ffffffffc0205490:	86be                	mv	a3,a5
-ffffffffc0205492:	00000617          	auipc	a2,0x0
-ffffffffc0205496:	1ee60613          	addi	a2,a2,494 # ffffffffc0205680 <etext+0x28>
-ffffffffc020549a:	85a6                	mv	a1,s1
-ffffffffc020549c:	854a                	mv	a0,s2
-ffffffffc020549e:	0ce000ef          	jal	ra,ffffffffc020556c <printfmt>
-ffffffffc02054a2:	b34d                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc020557c:	86be                	mv	a3,a5
+ffffffffc020557e:	00000617          	auipc	a2,0x0
+ffffffffc0205582:	1f260613          	addi	a2,a2,498 # ffffffffc0205770 <etext+0x2c>
+ffffffffc0205586:	85a6                	mv	a1,s1
+ffffffffc0205588:	854a                	mv	a0,s2
+ffffffffc020558a:	0ce000ef          	jal	ra,ffffffffc0205658 <printfmt>
+ffffffffc020558e:	b34d                	j	ffffffffc0205330 <vprintfmt+0x3a>
                 printfmt(putch, putdat, "error %d", err);
-ffffffffc02054a4:	00002617          	auipc	a2,0x2
-ffffffffc02054a8:	d5c60613          	addi	a2,a2,-676 # ffffffffc0207200 <syscalls+0x120>
-ffffffffc02054ac:	85a6                	mv	a1,s1
-ffffffffc02054ae:	854a                	mv	a0,s2
-ffffffffc02054b0:	0bc000ef          	jal	ra,ffffffffc020556c <printfmt>
-ffffffffc02054b4:	bb41                	j	ffffffffc0205244 <vprintfmt+0x3a>
+ffffffffc0205590:	00002617          	auipc	a2,0x2
+ffffffffc0205594:	d6060613          	addi	a2,a2,-672 # ffffffffc02072f0 <syscalls+0x120>
+ffffffffc0205598:	85a6                	mv	a1,s1
+ffffffffc020559a:	854a                	mv	a0,s2
+ffffffffc020559c:	0bc000ef          	jal	ra,ffffffffc0205658 <printfmt>
+ffffffffc02055a0:	bb41                	j	ffffffffc0205330 <vprintfmt+0x3a>
                 p = "(null)";
-ffffffffc02054b6:	00002417          	auipc	s0,0x2
-ffffffffc02054ba:	d4240413          	addi	s0,s0,-702 # ffffffffc02071f8 <syscalls+0x118>
+ffffffffc02055a2:	00002417          	auipc	s0,0x2
+ffffffffc02055a6:	d4640413          	addi	s0,s0,-698 # ffffffffc02072e8 <syscalls+0x118>
                 for (width -= strnlen(p, precision); width > 0; width --) {
-ffffffffc02054be:	85e2                	mv	a1,s8
-ffffffffc02054c0:	8522                	mv	a0,s0
-ffffffffc02054c2:	e43e                	sd	a5,8(sp)
-ffffffffc02054c4:	0e2000ef          	jal	ra,ffffffffc02055a6 <strnlen>
-ffffffffc02054c8:	40ad8dbb          	subw	s11,s11,a0
-ffffffffc02054cc:	01b05b63          	blez	s11,ffffffffc02054e2 <vprintfmt+0x2d8>
+ffffffffc02055aa:	85e2                	mv	a1,s8
+ffffffffc02055ac:	8522                	mv	a0,s0
+ffffffffc02055ae:	e43e                	sd	a5,8(sp)
+ffffffffc02055b0:	0e2000ef          	jal	ra,ffffffffc0205692 <strnlen>
+ffffffffc02055b4:	40ad8dbb          	subw	s11,s11,a0
+ffffffffc02055b8:	01b05b63          	blez	s11,ffffffffc02055ce <vprintfmt+0x2d8>
                     putch(padc, putdat);
-ffffffffc02054d0:	67a2                	ld	a5,8(sp)
-ffffffffc02054d2:	00078a1b          	sext.w	s4,a5
+ffffffffc02055bc:	67a2                	ld	a5,8(sp)
+ffffffffc02055be:	00078a1b          	sext.w	s4,a5
                 for (width -= strnlen(p, precision); width > 0; width --) {
-ffffffffc02054d6:	3dfd                	addiw	s11,s11,-1
+ffffffffc02055c2:	3dfd                	addiw	s11,s11,-1
                     putch(padc, putdat);
-ffffffffc02054d8:	85a6                	mv	a1,s1
-ffffffffc02054da:	8552                	mv	a0,s4
-ffffffffc02054dc:	9902                	jalr	s2
+ffffffffc02055c4:	85a6                	mv	a1,s1
+ffffffffc02055c6:	8552                	mv	a0,s4
+ffffffffc02055c8:	9902                	jalr	s2
                 for (width -= strnlen(p, precision); width > 0; width --) {
-ffffffffc02054de:	fe0d9ce3          	bnez	s11,ffffffffc02054d6 <vprintfmt+0x2cc>
+ffffffffc02055ca:	fe0d9ce3          	bnez	s11,ffffffffc02055c2 <vprintfmt+0x2cc>
             for (; (ch = *p ++) != '\0' && (precision < 0 || -- precision >= 0); width --) {
-ffffffffc02054e2:	00044783          	lbu	a5,0(s0)
-ffffffffc02054e6:	00140a13          	addi	s4,s0,1
-ffffffffc02054ea:	0007851b          	sext.w	a0,a5
-ffffffffc02054ee:	d3a5                	beqz	a5,ffffffffc020544e <vprintfmt+0x244>
+ffffffffc02055ce:	00044783          	lbu	a5,0(s0)
+ffffffffc02055d2:	00140a13          	addi	s4,s0,1
+ffffffffc02055d6:	0007851b          	sext.w	a0,a5
+ffffffffc02055da:	d3a5                	beqz	a5,ffffffffc020553a <vprintfmt+0x244>
                 if (altflag && (ch < ' ' || ch > '~')) {
-ffffffffc02054f0:	05e00413          	li	s0,94
-ffffffffc02054f4:	bf39                	j	ffffffffc0205412 <vprintfmt+0x208>
+ffffffffc02055dc:	05e00413          	li	s0,94
+ffffffffc02055e0:	bf39                	j	ffffffffc02054fe <vprintfmt+0x208>
         return va_arg(*ap, int);
-ffffffffc02054f6:	000a2403          	lw	s0,0(s4)
-ffffffffc02054fa:	b7ad                	j	ffffffffc0205464 <vprintfmt+0x25a>
+ffffffffc02055e2:	000a2403          	lw	s0,0(s4)
+ffffffffc02055e6:	b7ad                	j	ffffffffc0205550 <vprintfmt+0x25a>
         return va_arg(*ap, unsigned int);
-ffffffffc02054fc:	000a6603          	lwu	a2,0(s4)
-ffffffffc0205500:	46a1                	li	a3,8
-ffffffffc0205502:	8a2e                	mv	s4,a1
-ffffffffc0205504:	bdb1                	j	ffffffffc0205360 <vprintfmt+0x156>
-ffffffffc0205506:	000a6603          	lwu	a2,0(s4)
-ffffffffc020550a:	46a9                	li	a3,10
-ffffffffc020550c:	8a2e                	mv	s4,a1
-ffffffffc020550e:	bd89                	j	ffffffffc0205360 <vprintfmt+0x156>
-ffffffffc0205510:	000a6603          	lwu	a2,0(s4)
-ffffffffc0205514:	46c1                	li	a3,16
-ffffffffc0205516:	8a2e                	mv	s4,a1
-ffffffffc0205518:	b5a1                	j	ffffffffc0205360 <vprintfmt+0x156>
+ffffffffc02055e8:	000a6603          	lwu	a2,0(s4)
+ffffffffc02055ec:	46a1                	li	a3,8
+ffffffffc02055ee:	8a2e                	mv	s4,a1
+ffffffffc02055f0:	bdb1                	j	ffffffffc020544c <vprintfmt+0x156>
+ffffffffc02055f2:	000a6603          	lwu	a2,0(s4)
+ffffffffc02055f6:	46a9                	li	a3,10
+ffffffffc02055f8:	8a2e                	mv	s4,a1
+ffffffffc02055fa:	bd89                	j	ffffffffc020544c <vprintfmt+0x156>
+ffffffffc02055fc:	000a6603          	lwu	a2,0(s4)
+ffffffffc0205600:	46c1                	li	a3,16
+ffffffffc0205602:	8a2e                	mv	s4,a1
+ffffffffc0205604:	b5a1                	j	ffffffffc020544c <vprintfmt+0x156>
                     putch(ch, putdat);
-ffffffffc020551a:	9902                	jalr	s2
-ffffffffc020551c:	bf09                	j	ffffffffc020542e <vprintfmt+0x224>
+ffffffffc0205606:	9902                	jalr	s2
+ffffffffc0205608:	bf09                	j	ffffffffc020551a <vprintfmt+0x224>
                 putch('-', putdat);
-ffffffffc020551e:	85a6                	mv	a1,s1
-ffffffffc0205520:	02d00513          	li	a0,45
-ffffffffc0205524:	e03e                	sd	a5,0(sp)
-ffffffffc0205526:	9902                	jalr	s2
+ffffffffc020560a:	85a6                	mv	a1,s1
+ffffffffc020560c:	02d00513          	li	a0,45
+ffffffffc0205610:	e03e                	sd	a5,0(sp)
+ffffffffc0205612:	9902                	jalr	s2
                 num = -(long long)num;
-ffffffffc0205528:	6782                	ld	a5,0(sp)
-ffffffffc020552a:	8a66                	mv	s4,s9
-ffffffffc020552c:	40800633          	neg	a2,s0
-ffffffffc0205530:	46a9                	li	a3,10
-ffffffffc0205532:	b53d                	j	ffffffffc0205360 <vprintfmt+0x156>
+ffffffffc0205614:	6782                	ld	a5,0(sp)
+ffffffffc0205616:	8a66                	mv	s4,s9
+ffffffffc0205618:	40800633          	neg	a2,s0
+ffffffffc020561c:	46a9                	li	a3,10
+ffffffffc020561e:	b53d                	j	ffffffffc020544c <vprintfmt+0x156>
             if (width > 0 && padc != '-') {
-ffffffffc0205534:	03b05163          	blez	s11,ffffffffc0205556 <vprintfmt+0x34c>
-ffffffffc0205538:	02d00693          	li	a3,45
-ffffffffc020553c:	f6d79de3          	bne	a5,a3,ffffffffc02054b6 <vprintfmt+0x2ac>
+ffffffffc0205620:	03b05163          	blez	s11,ffffffffc0205642 <vprintfmt+0x34c>
+ffffffffc0205624:	02d00693          	li	a3,45
+ffffffffc0205628:	f6d79de3          	bne	a5,a3,ffffffffc02055a2 <vprintfmt+0x2ac>
                 p = "(null)";
-ffffffffc0205540:	00002417          	auipc	s0,0x2
-ffffffffc0205544:	cb840413          	addi	s0,s0,-840 # ffffffffc02071f8 <syscalls+0x118>
+ffffffffc020562c:	00002417          	auipc	s0,0x2
+ffffffffc0205630:	cbc40413          	addi	s0,s0,-836 # ffffffffc02072e8 <syscalls+0x118>
             for (; (ch = *p ++) != '\0' && (precision < 0 || -- precision >= 0); width --) {
-ffffffffc0205548:	02800793          	li	a5,40
-ffffffffc020554c:	02800513          	li	a0,40
-ffffffffc0205550:	00140a13          	addi	s4,s0,1
-ffffffffc0205554:	bd6d                	j	ffffffffc020540e <vprintfmt+0x204>
-ffffffffc0205556:	00002a17          	auipc	s4,0x2
-ffffffffc020555a:	ca3a0a13          	addi	s4,s4,-861 # ffffffffc02071f9 <syscalls+0x119>
-ffffffffc020555e:	02800513          	li	a0,40
-ffffffffc0205562:	02800793          	li	a5,40
+ffffffffc0205634:	02800793          	li	a5,40
+ffffffffc0205638:	02800513          	li	a0,40
+ffffffffc020563c:	00140a13          	addi	s4,s0,1
+ffffffffc0205640:	bd6d                	j	ffffffffc02054fa <vprintfmt+0x204>
+ffffffffc0205642:	00002a17          	auipc	s4,0x2
+ffffffffc0205646:	ca7a0a13          	addi	s4,s4,-857 # ffffffffc02072e9 <syscalls+0x119>
+ffffffffc020564a:	02800513          	li	a0,40
+ffffffffc020564e:	02800793          	li	a5,40
                 if (altflag && (ch < ' ' || ch > '~')) {
-ffffffffc0205566:	05e00413          	li	s0,94
-ffffffffc020556a:	b565                	j	ffffffffc0205412 <vprintfmt+0x208>
+ffffffffc0205652:	05e00413          	li	s0,94
+ffffffffc0205656:	b565                	j	ffffffffc02054fe <vprintfmt+0x208>
 
-ffffffffc020556c <printfmt>:
+ffffffffc0205658 <printfmt>:
 printfmt(void (*putch)(int, void*), void *putdat, const char *fmt, ...) {
-ffffffffc020556c:	715d                	addi	sp,sp,-80
+ffffffffc0205658:	715d                	addi	sp,sp,-80
     va_start(ap, fmt);
-ffffffffc020556e:	02810313          	addi	t1,sp,40
+ffffffffc020565a:	02810313          	addi	t1,sp,40
 printfmt(void (*putch)(int, void*), void *putdat, const char *fmt, ...) {
-ffffffffc0205572:	f436                	sd	a3,40(sp)
+ffffffffc020565e:	f436                	sd	a3,40(sp)
     vprintfmt(putch, putdat, fmt, ap);
-ffffffffc0205574:	869a                	mv	a3,t1
+ffffffffc0205660:	869a                	mv	a3,t1
 printfmt(void (*putch)(int, void*), void *putdat, const char *fmt, ...) {
-ffffffffc0205576:	ec06                	sd	ra,24(sp)
-ffffffffc0205578:	f83a                	sd	a4,48(sp)
-ffffffffc020557a:	fc3e                	sd	a5,56(sp)
-ffffffffc020557c:	e0c2                	sd	a6,64(sp)
-ffffffffc020557e:	e4c6                	sd	a7,72(sp)
+ffffffffc0205662:	ec06                	sd	ra,24(sp)
+ffffffffc0205664:	f83a                	sd	a4,48(sp)
+ffffffffc0205666:	fc3e                	sd	a5,56(sp)
+ffffffffc0205668:	e0c2                	sd	a6,64(sp)
+ffffffffc020566a:	e4c6                	sd	a7,72(sp)
     va_start(ap, fmt);
-ffffffffc0205580:	e41a                	sd	t1,8(sp)
+ffffffffc020566c:	e41a                	sd	t1,8(sp)
     vprintfmt(putch, putdat, fmt, ap);
-ffffffffc0205582:	c89ff0ef          	jal	ra,ffffffffc020520a <vprintfmt>
+ffffffffc020566e:	c89ff0ef          	jal	ra,ffffffffc02052f6 <vprintfmt>
 }
-ffffffffc0205586:	60e2                	ld	ra,24(sp)
-ffffffffc0205588:	6161                	addi	sp,sp,80
-ffffffffc020558a:	8082                	ret
+ffffffffc0205672:	60e2                	ld	ra,24(sp)
+ffffffffc0205674:	6161                	addi	sp,sp,80
+ffffffffc0205676:	8082                	ret
 
-ffffffffc020558c <strlen>:
+ffffffffc0205678 <strlen>:
  * The strlen() function returns the length of string @s.
  * */
 size_t
 strlen(const char *s) {
     size_t cnt = 0;
     while (*s ++ != '\0') {
-ffffffffc020558c:	00054783          	lbu	a5,0(a0)
+ffffffffc0205678:	00054783          	lbu	a5,0(a0)
 strlen(const char *s) {
-ffffffffc0205590:	872a                	mv	a4,a0
+ffffffffc020567c:	872a                	mv	a4,a0
     size_t cnt = 0;
-ffffffffc0205592:	4501                	li	a0,0
+ffffffffc020567e:	4501                	li	a0,0
     while (*s ++ != '\0') {
-ffffffffc0205594:	cb81                	beqz	a5,ffffffffc02055a4 <strlen+0x18>
+ffffffffc0205680:	cb81                	beqz	a5,ffffffffc0205690 <strlen+0x18>
         cnt ++;
-ffffffffc0205596:	0505                	addi	a0,a0,1
+ffffffffc0205682:	0505                	addi	a0,a0,1
     while (*s ++ != '\0') {
-ffffffffc0205598:	00a707b3          	add	a5,a4,a0
-ffffffffc020559c:	0007c783          	lbu	a5,0(a5)
-ffffffffc02055a0:	fbfd                	bnez	a5,ffffffffc0205596 <strlen+0xa>
-ffffffffc02055a2:	8082                	ret
+ffffffffc0205684:	00a707b3          	add	a5,a4,a0
+ffffffffc0205688:	0007c783          	lbu	a5,0(a5)
+ffffffffc020568c:	fbfd                	bnez	a5,ffffffffc0205682 <strlen+0xa>
+ffffffffc020568e:	8082                	ret
     }
     return cnt;
 }
-ffffffffc02055a4:	8082                	ret
+ffffffffc0205690:	8082                	ret
 
-ffffffffc02055a6 <strnlen>:
+ffffffffc0205692 <strnlen>:
  * @len if there is no '\0' character among the first @len characters
  * pointed by @s.
  * */
 size_t
 strnlen(const char *s, size_t len) {
     size_t cnt = 0;
-ffffffffc02055a6:	4781                	li	a5,0
+ffffffffc0205692:	4781                	li	a5,0
     while (cnt < len && *s ++ != '\0') {
-ffffffffc02055a8:	e589                	bnez	a1,ffffffffc02055b2 <strnlen+0xc>
-ffffffffc02055aa:	a811                	j	ffffffffc02055be <strnlen+0x18>
+ffffffffc0205694:	e589                	bnez	a1,ffffffffc020569e <strnlen+0xc>
+ffffffffc0205696:	a811                	j	ffffffffc02056aa <strnlen+0x18>
         cnt ++;
-ffffffffc02055ac:	0785                	addi	a5,a5,1
+ffffffffc0205698:	0785                	addi	a5,a5,1
     while (cnt < len && *s ++ != '\0') {
-ffffffffc02055ae:	00f58863          	beq	a1,a5,ffffffffc02055be <strnlen+0x18>
-ffffffffc02055b2:	00f50733          	add	a4,a0,a5
-ffffffffc02055b6:	00074703          	lbu	a4,0(a4)
-ffffffffc02055ba:	fb6d                	bnez	a4,ffffffffc02055ac <strnlen+0x6>
-ffffffffc02055bc:	85be                	mv	a1,a5
+ffffffffc020569a:	00f58863          	beq	a1,a5,ffffffffc02056aa <strnlen+0x18>
+ffffffffc020569e:	00f50733          	add	a4,a0,a5
+ffffffffc02056a2:	00074703          	lbu	a4,0(a4)
+ffffffffc02056a6:	fb6d                	bnez	a4,ffffffffc0205698 <strnlen+0x6>
+ffffffffc02056a8:	85be                	mv	a1,a5
     }
     return cnt;
 }
-ffffffffc02055be:	852e                	mv	a0,a1
-ffffffffc02055c0:	8082                	ret
+ffffffffc02056aa:	852e                	mv	a0,a1
+ffffffffc02056ac:	8082                	ret
 
-ffffffffc02055c2 <strcpy>:
+ffffffffc02056ae <strcpy>:
 char *
 strcpy(char *dst, const char *src) {
 #ifdef __HAVE_ARCH_STRCPY
     return __strcpy(dst, src);
 #else
     char *p = dst;
-ffffffffc02055c2:	87aa                	mv	a5,a0
+ffffffffc02056ae:	87aa                	mv	a5,a0
     while ((*p ++ = *src ++) != '\0')
-ffffffffc02055c4:	0005c703          	lbu	a4,0(a1)
-ffffffffc02055c8:	0785                	addi	a5,a5,1
-ffffffffc02055ca:	0585                	addi	a1,a1,1
-ffffffffc02055cc:	fee78fa3          	sb	a4,-1(a5)
-ffffffffc02055d0:	fb75                	bnez	a4,ffffffffc02055c4 <strcpy+0x2>
+ffffffffc02056b0:	0005c703          	lbu	a4,0(a1)
+ffffffffc02056b4:	0785                	addi	a5,a5,1
+ffffffffc02056b6:	0585                	addi	a1,a1,1
+ffffffffc02056b8:	fee78fa3          	sb	a4,-1(a5)
+ffffffffc02056bc:	fb75                	bnez	a4,ffffffffc02056b0 <strcpy+0x2>
         /* nothing */;
     return dst;
 #endif /* __HAVE_ARCH_STRCPY */
 }
-ffffffffc02055d2:	8082                	ret
+ffffffffc02056be:	8082                	ret
 
-ffffffffc02055d4 <strcmp>:
+ffffffffc02056c0 <strcmp>:
 int
 strcmp(const char *s1, const char *s2) {
 #ifdef __HAVE_ARCH_STRCMP
     return __strcmp(s1, s2);
 #else
     while (*s1 != '\0' && *s1 == *s2) {
-ffffffffc02055d4:	00054783          	lbu	a5,0(a0)
+ffffffffc02056c0:	00054783          	lbu	a5,0(a0)
         s1 ++, s2 ++;
     }
     return (int)((unsigned char)*s1 - (unsigned char)*s2);
-ffffffffc02055d8:	0005c703          	lbu	a4,0(a1)
+ffffffffc02056c4:	0005c703          	lbu	a4,0(a1)
     while (*s1 != '\0' && *s1 == *s2) {
-ffffffffc02055dc:	cb89                	beqz	a5,ffffffffc02055ee <strcmp+0x1a>
+ffffffffc02056c8:	cb89                	beqz	a5,ffffffffc02056da <strcmp+0x1a>
         s1 ++, s2 ++;
-ffffffffc02055de:	0505                	addi	a0,a0,1
-ffffffffc02055e0:	0585                	addi	a1,a1,1
+ffffffffc02056ca:	0505                	addi	a0,a0,1
+ffffffffc02056cc:	0585                	addi	a1,a1,1
     while (*s1 != '\0' && *s1 == *s2) {
-ffffffffc02055e2:	fee789e3          	beq	a5,a4,ffffffffc02055d4 <strcmp>
+ffffffffc02056ce:	fee789e3          	beq	a5,a4,ffffffffc02056c0 <strcmp>
     return (int)((unsigned char)*s1 - (unsigned char)*s2);
-ffffffffc02055e6:	0007851b          	sext.w	a0,a5
+ffffffffc02056d2:	0007851b          	sext.w	a0,a5
 #endif /* __HAVE_ARCH_STRCMP */
 }
-ffffffffc02055ea:	9d19                	subw	a0,a0,a4
-ffffffffc02055ec:	8082                	ret
-ffffffffc02055ee:	4501                	li	a0,0
-ffffffffc02055f0:	bfed                	j	ffffffffc02055ea <strcmp+0x16>
+ffffffffc02056d6:	9d19                	subw	a0,a0,a4
+ffffffffc02056d8:	8082                	ret
+ffffffffc02056da:	4501                	li	a0,0
+ffffffffc02056dc:	bfed                	j	ffffffffc02056d6 <strcmp+0x16>
 
-ffffffffc02055f2 <strncmp>:
+ffffffffc02056de <strncmp>:
  * the characters differ, until a terminating null-character is reached, or
  * until @n characters match in both strings, whichever happens first.
  * */
 int
 strncmp(const char *s1, const char *s2, size_t n) {
     while (n > 0 && *s1 != '\0' && *s1 == *s2) {
-ffffffffc02055f2:	c20d                	beqz	a2,ffffffffc0205614 <strncmp+0x22>
-ffffffffc02055f4:	962e                	add	a2,a2,a1
-ffffffffc02055f6:	a031                	j	ffffffffc0205602 <strncmp+0x10>
+ffffffffc02056de:	c20d                	beqz	a2,ffffffffc0205700 <strncmp+0x22>
+ffffffffc02056e0:	962e                	add	a2,a2,a1
+ffffffffc02056e2:	a031                	j	ffffffffc02056ee <strncmp+0x10>
         n --, s1 ++, s2 ++;
-ffffffffc02055f8:	0505                	addi	a0,a0,1
+ffffffffc02056e4:	0505                	addi	a0,a0,1
     while (n > 0 && *s1 != '\0' && *s1 == *s2) {
-ffffffffc02055fa:	00e79a63          	bne	a5,a4,ffffffffc020560e <strncmp+0x1c>
-ffffffffc02055fe:	00b60b63          	beq	a2,a1,ffffffffc0205614 <strncmp+0x22>
-ffffffffc0205602:	00054783          	lbu	a5,0(a0)
+ffffffffc02056e6:	00e79a63          	bne	a5,a4,ffffffffc02056fa <strncmp+0x1c>
+ffffffffc02056ea:	00b60b63          	beq	a2,a1,ffffffffc0205700 <strncmp+0x22>
+ffffffffc02056ee:	00054783          	lbu	a5,0(a0)
         n --, s1 ++, s2 ++;
-ffffffffc0205606:	0585                	addi	a1,a1,1
+ffffffffc02056f2:	0585                	addi	a1,a1,1
     while (n > 0 && *s1 != '\0' && *s1 == *s2) {
-ffffffffc0205608:	fff5c703          	lbu	a4,-1(a1)
-ffffffffc020560c:	f7f5                	bnez	a5,ffffffffc02055f8 <strncmp+0x6>
+ffffffffc02056f4:	fff5c703          	lbu	a4,-1(a1)
+ffffffffc02056f8:	f7f5                	bnez	a5,ffffffffc02056e4 <strncmp+0x6>
     }
     return (n == 0) ? 0 : (int)((unsigned char)*s1 - (unsigned char)*s2);
-ffffffffc020560e:	40e7853b          	subw	a0,a5,a4
+ffffffffc02056fa:	40e7853b          	subw	a0,a5,a4
 }
-ffffffffc0205612:	8082                	ret
+ffffffffc02056fe:	8082                	ret
     return (n == 0) ? 0 : (int)((unsigned char)*s1 - (unsigned char)*s2);
-ffffffffc0205614:	4501                	li	a0,0
-ffffffffc0205616:	8082                	ret
+ffffffffc0205700:	4501                	li	a0,0
+ffffffffc0205702:	8082                	ret
 
-ffffffffc0205618 <strchr>:
+ffffffffc0205704 <strchr>:
  * The strchr() function returns a pointer to the first occurrence of
  * character in @s. If the value is not found, the function returns 'NULL'.
  * */
 char *
 strchr(const char *s, char c) {
     while (*s != '\0') {
-ffffffffc0205618:	00054783          	lbu	a5,0(a0)
-ffffffffc020561c:	c799                	beqz	a5,ffffffffc020562a <strchr+0x12>
+ffffffffc0205704:	00054783          	lbu	a5,0(a0)
+ffffffffc0205708:	c799                	beqz	a5,ffffffffc0205716 <strchr+0x12>
         if (*s == c) {
-ffffffffc020561e:	00f58763          	beq	a1,a5,ffffffffc020562c <strchr+0x14>
+ffffffffc020570a:	00f58763          	beq	a1,a5,ffffffffc0205718 <strchr+0x14>
     while (*s != '\0') {
-ffffffffc0205622:	00154783          	lbu	a5,1(a0)
+ffffffffc020570e:	00154783          	lbu	a5,1(a0)
             return (char *)s;
         }
         s ++;
-ffffffffc0205626:	0505                	addi	a0,a0,1
+ffffffffc0205712:	0505                	addi	a0,a0,1
     while (*s != '\0') {
-ffffffffc0205628:	fbfd                	bnez	a5,ffffffffc020561e <strchr+0x6>
+ffffffffc0205714:	fbfd                	bnez	a5,ffffffffc020570a <strchr+0x6>
     }
     return NULL;
-ffffffffc020562a:	4501                	li	a0,0
+ffffffffc0205716:	4501                	li	a0,0
 }
-ffffffffc020562c:	8082                	ret
+ffffffffc0205718:	8082                	ret
 
-ffffffffc020562e <memset>:
+ffffffffc020571a <memset>:
 memset(void *s, char c, size_t n) {
 #ifdef __HAVE_ARCH_MEMSET
     return __memset(s, c, n);
 #else
     char *p = s;
     while (n -- > 0) {
-ffffffffc020562e:	ca01                	beqz	a2,ffffffffc020563e <memset+0x10>
-ffffffffc0205630:	962a                	add	a2,a2,a0
+ffffffffc020571a:	ca01                	beqz	a2,ffffffffc020572a <memset+0x10>
+ffffffffc020571c:	962a                	add	a2,a2,a0
     char *p = s;
-ffffffffc0205632:	87aa                	mv	a5,a0
+ffffffffc020571e:	87aa                	mv	a5,a0
         *p ++ = c;
-ffffffffc0205634:	0785                	addi	a5,a5,1
-ffffffffc0205636:	feb78fa3          	sb	a1,-1(a5)
+ffffffffc0205720:	0785                	addi	a5,a5,1
+ffffffffc0205722:	feb78fa3          	sb	a1,-1(a5)
     while (n -- > 0) {
-ffffffffc020563a:	fec79de3          	bne	a5,a2,ffffffffc0205634 <memset+0x6>
+ffffffffc0205726:	fec79de3          	bne	a5,a2,ffffffffc0205720 <memset+0x6>
     }
     return s;
 #endif /* __HAVE_ARCH_MEMSET */
 }
-ffffffffc020563e:	8082                	ret
+ffffffffc020572a:	8082                	ret
 
-ffffffffc0205640 <memcpy>:
+ffffffffc020572c <memcpy>:
 #ifdef __HAVE_ARCH_MEMCPY
     return __memcpy(dst, src, n);
 #else
     const char *s = src;
     char *d = dst;
     while (n -- > 0) {
-ffffffffc0205640:	ca19                	beqz	a2,ffffffffc0205656 <memcpy+0x16>
-ffffffffc0205642:	962e                	add	a2,a2,a1
+ffffffffc020572c:	ca19                	beqz	a2,ffffffffc0205742 <memcpy+0x16>
+ffffffffc020572e:	962e                	add	a2,a2,a1
     char *d = dst;
-ffffffffc0205644:	87aa                	mv	a5,a0
+ffffffffc0205730:	87aa                	mv	a5,a0
         *d ++ = *s ++;
-ffffffffc0205646:	0005c703          	lbu	a4,0(a1)
-ffffffffc020564a:	0585                	addi	a1,a1,1
-ffffffffc020564c:	0785                	addi	a5,a5,1
-ffffffffc020564e:	fee78fa3          	sb	a4,-1(a5)
+ffffffffc0205732:	0005c703          	lbu	a4,0(a1)
+ffffffffc0205736:	0585                	addi	a1,a1,1
+ffffffffc0205738:	0785                	addi	a5,a5,1
+ffffffffc020573a:	fee78fa3          	sb	a4,-1(a5)
     while (n -- > 0) {
-ffffffffc0205652:	fec59ae3          	bne	a1,a2,ffffffffc0205646 <memcpy+0x6>
+ffffffffc020573e:	fec59ae3          	bne	a1,a2,ffffffffc0205732 <memcpy+0x6>
     }
     return dst;
 #endif /* __HAVE_ARCH_MEMCPY */
 }
-ffffffffc0205656:	8082                	ret
+ffffffffc0205742:	8082                	ret

@@ -15,7 +15,7 @@
 | 成员 | 负责的练习/模块 |
 |------|----------------|
 | 2413410-韩芳逸 | 功能模块一：用户态系统调用功能 |
-| 2413993-徐锐 | |
+| 2413993-徐锐 | 功能模块四，challenge,分支任务 |
 | 2413340-戴璐 | 功能模块二、功能模块三  |
 
 实验报告如何分工？
@@ -632,9 +632,340 @@ int copy_range(pde_t *to, pde_t *from, uintptr_t start, uintptr_t end, bool shar
 
 ### 功能模块：其余系统调用功能
 
-**负责人：** [待补充]
+**负责人：** 2413993-徐锐
 
-[由负责功能模块四的同学补充]
+#### 模块功能描述
+
+**需要实现/修改的函数：**
+
+```c
+int do_exit(int error_code) (kern/process/proc.c)  
+int do_yield(void) (kern/process/proc.c)  
+int do_kill(int pid) (kern/process/proc.c)
+```
+
+**功能说明：**
+
+- `do_exit`：结束当前进程，清理资源并标记为僵尸，等待父进程回收。
+- `do_yield`：主动让出 CPU，交由调度器安排运行。
+- `do_kill`：请求指定进程退出，必要时唤醒它进入退出流程。
+
+#### 最终提示词
+
+````markdown
+### [PROMPT]
+
+**任务**：修改 Lab5 工程 `code/lab5/lab5_new` 中的 `kern/process/proc.c`，完成进程退出、主动让出 CPU 和终止指定进程这组相互关联的进程控制功能。
+
+**操作要求**：必须修改项目中的实际文件。仅处理 `do_exit()`、`do_yield()`、`do_kill()` 及完成这些功能所必需的代码；保留已有函数签名和其他模块的实现，不要顺带重构无关代码。先对照工程现有定义和 Lab5 要求确认接口与状态语义，不要凭函数名猜测。
+
+**输出要求**：直接修改文件，并简要说明每个函数实现的行为、关键状态变化和失败情况。列出建议检查的运行行为；只有实际执行过的编译或测试才能报告为通过。
+
+### [RELY]
+
+- `kern/process/proc.h`：`proc_struct` 包含 `state`、`pid`、`need_resched`、`parent`、`mm`、`flags`、`exit_code`、`wait_state`、`cptr`、`yptr`、`optr` 等字段。进程状态包括 `PROC_RUNNABLE`、`PROC_SLEEPING`、`PROC_ZOMBIE`；`PF_EXITING` 表示进程收到退出请求，`WT_CHILD` 和 `WT_INTERRUPTED` 表示等待状态。
+- `kern/process/proc.c`：`current`、`idleproc`、`initproc` 分别表示当前进程、空闲进程和 init 进程；`find_proc(pid)` 按 PID 查找进程。`do_wait()` 等待子进程成为僵尸并回收它；子进程退出时需要与该等待和回收流程配合。
+- 可用接口：`schedule()` 请求调度切换，`wakeup_proc(proc)` 唤醒睡眠进程；`mm_count_dec()`、`exit_mmap()`、`put_pgdir()`、`mm_destroy()` 用于按现有地址空间引用计数语义回收用户内存；`local_intr_save()` / `local_intr_restore()` 用于保护进程关系和状态更新。
+- `do_kill(pid)` 设置目标进程的退出标志；等待可中断的目标进程需要按现有等待机制唤醒，之后由目标进程自己的退出路径完成清理。
+
+### [GUARANTEE]
+
+必须实现或修改以下接口，保持签名和返回类型不变：
+
+```c
+int do_exit(int error_code);
+int do_yield(void);
+int do_kill(int pid);
+```
+
+- 退出流程与 `do_wait()`、父子进程关系和调度器保持一致；不得让 `idleproc` 或 `initproc` 通过正常路径退出。
+- `do_yield()` 成功时请求重新调度并返回成功。
+- `do_kill()` 找到目标时设置退出意图；目标正在可中断等待时将其唤醒。不存在的 PID 返回 `-E_INVAL`，已处于退出流程的目标按现有接口语义返回相应错误。
+- 不新增公开接口，不改变进程结构体布局，不实现本模块之外的系统调用或 Challenge 功能。
+
+### [SPECIFICATION]
+
+#### do_exit
+
+**Pre-Condition**：当前正在运行的进程有效，`error_code` 是该进程的退出码；当前进程不是 `idleproc` 或 `initproc`。
+
+**Post-Condition**：当前进程不再继续执行；其用户地址空间按引用计数规则释放或解除关联，进程状态变为 `PROC_ZOMBIE`，退出码被保存，父进程能够通过等待流程回收它，调度器获得控制权。
+
+**Case 1（当前进程有用户地址空间）**：退出时按现有页表和 `mm` 引用计数约定解除当前进程的地址空间；仅在最后一个引用释放时销毁该地址空间。进程转为僵尸态后，通知正在等待子进程的父进程。
+
+**Case 2（当前进程没有用户地址空间）**：不尝试释放不存在的用户 `mm`，仍正确记录退出状态和退出码，并完成父子关系处理及调度切换。
+
+**Case 3（当前进程有子进程）**：将未回收的子进程交由 `initproc` 管理；若过继的子进程已经是僵尸态，保证等待它们的 `initproc` 能被唤醒。
+
+**Requirements**：进程状态、父子关系及唤醒操作必须与 `do_wait()` 的逻辑一致；切换页表或释放用户地址空间时遵守现有地址空间管理约定。此函数正常情况下不会返回。
+
+#### do_yield
+
+**Pre-Condition**：`current` 指向当前有效进程。
+
+**Post-Condition**：当前进程被标记为需要重新调度；函数返回 0，后续调度由现有调度路径完成。
+
+#### do_kill
+
+**Pre-Condition**：`pid` 是待查找的进程标识；进程表及查找接口已初始化。
+
+**Post-Condition**：成功时目标进程带有退出标志，并在需要时从可中断等待中唤醒；目标进程随后沿自己的退出路径清理资源。失败时返回错误，不修改其他进程状态。
+
+**Case 1（PID 不存在）**：返回 `-E_INVAL`，不修改任何进程状态。
+
+**Case 2（目标尚未进入退出流程）**：设置退出标志；如果目标正在可中断等待，则唤醒目标。退出资源由目标进程自己的退出路径处理。
+
+**Case 3（目标已带退出标志）**：按工程已有错误码约定返回，不重复执行状态转换。
+
+**Requirements**：对目标状态和等待状态的检查、更新及唤醒应遵守现有进程管理约定，避免与 `do_wait()` 或调度器观察到不一致的状态。
+````
+
+#### 实现迭代过程
+
+共进行了[0]次迭代。
+
+##### 最终结果
+
+- :white_check_mark:`​make grade`仍然成功，说明没有引入新的错误
+- 此处无法说明功能模块4新增加功能的正确性，原来的框架中没有专项检查。
+
+---
+
+### Challenge：
+
+**负责人：** 2413993-徐锐
+
+1. 实现 Copy on Write（COW）机制
+
+   具体实现看到[COW报告](./COW报告.md)。
+
+2. 用户程序加载问题
+
+    用户程序在**编译链接内核时**就被打包进内核镜像；内核启动加载到内存后，程序二进制也已随之在内存中。等第一个用户进程启动时，内核再通过 `kernel_execve`、`load_icode` 把它的代码和数据装入用户地址空间，并设置用户态入口。
+
+   常见操作系统通常在执行 `exec` 时，通过文件系统从磁盘读取可执行文件；本实验没有实现这套文件系统加载流程，因此把用户程序预先链接进内核，以简化实验，让重点放在进程创建、地址空间和用户态切换上。
+
+---
+
+### 分支任务：双重 GDB 调试系统调用及返回
+
+**负责人：** 2413993-徐锐
+
+#### 实验方法
+
+以 `lab5_new` 的 `exit` 程序为对象，跟踪第一次 `SYS_putc` 调用。终端 A 运行带符号的 QEMU 4.1.1，终端 B 使用 RISC-V GDB 调试 ucore，终端 C 使用宿主 GDB 附加 QEMU，记录指令翻译、异常进入和返回用户态的过程。
+
+终端 A 的编译与启动命令如下。
+
+```bash
+make -C /home/surius/OS/2026fall/lab5/lab5_new -j2 build-exit
+
+/home/surius/OS/2026fall/lab5/.qemu-debug/qemu-system-riscv64 \
+  -L /home/surius/OS/2026fall/qemu-4.1.1/pc-bios \
+  -machine virt -nographic -bios default \
+  -device loader,file=/home/surius/OS/2026fall/lab5/lab5_new/bin/ucore.img,addr=0x80200000 \
+  -S -gdb tcp:127.0.0.1:12347
+```
+
+终端 B 连接内核，并加载用户程序符号。
+
+```bash
+cd /home/surius/OS/2026fall/lab5/lab5_new
+riscv64-unknown-elf-gdb -nx bin/kernel -ex 'target remote 127.0.0.1:12347'
+```
+
+```text
+(gdb) add-symbol-file /home/surius/OS/2026fall/lab5/lab5_new/obj/__user_exit.out
+(y or n) y
+Reading symbols from /home/surius/OS/2026fall/lab5/lab5_new/obj/__user_exit.out...
+(gdb) break user/libs/syscall.c:18
+Breakpoint 1 at 0x8000f8: file user/libs/syscall.c, line 19.
+```
+
+终端 C 附加到 QEMU，本次进程号为 29847。
+
+```bash
+pgrep -af 'qemu-system-riscv64.*12347'
+sudo gdb -nx -p 29847
+```
+
+在宿主 GDB 中设置翻译断点，两个 GDB 继续执行。
+
+```gdb
+set pagination off
+tbreak trans_ecall if ctx->base.pc_next == 0x800104
+tbreak trans_sret if ctx->base.pc_next == 0xffffffffc0200f02
+continue
+```
+
+首次进入用户态时命中 `trans_sret()`，其翻译地址为 `0xffffffffc0200f02`。
+
+```text
+Thread 3 "qemu-system-ris" hit Temporary breakpoint 2, trans_sret (...)
+46      tcg_gen_movi_tl(cpu_pc, ctx->base.pc_next);
+(gdb) list
+43  static bool trans_sret(DisasContext *ctx, arg_sret *a)
+44  {
+45  #ifndef CONFIG_USER_ONLY
+46      tcg_gen_movi_tl(cpu_pc, ctx->base.pc_next);
+48      if (has_ext(ctx, RVS)) {
+49          gen_helper_sret(cpu_pc, cpu_env, cpu_pc);
+50          exit_tb(ctx); /* no chaining */
+(gdb) p/x ctx->base.pc_next
+$1 = 0xffffffffc0200f02
+(gdb) continue
+Continuing.
+```
+
+#### ecall：从用户态进入内核
+
+用户库断点位于参数加载指令处，单步六条指令后到达 `ecall`。
+
+```text
+Breakpoint 1, syscall (num=num@entry=30) at user/libs/syscall.c:19
+(gdb) si 6
+0x0000000000800104  19      asm volatile (
+(gdb) x/i $pc
+=> 0x800104 <syscall+44>: ecall
+(gdb) info registers a0 a1
+a0             0x1e    30
+a1             0x49    73
+```
+
+此时 `a0=30` 对应 `SYS_putc`，`a1=0x49` 对应字符 `I`。宿主 GDB 设置异常处理断点后，客体 GDB 单步执行 `ecall`。
+
+```gdb
+tbreak cpu_helper.c:566 if env->scause == 8 && env->sepc == 0x800104
+continue
+```
+
+翻译阶段命中 `trans_ecall()`。
+
+```text
+Thread 3 "qemu-system-ris" hit Temporary breakpoint 1, trans_ecall (...)
+24      generate_exception(ctx, RISCV_EXCP_U_ECALL);
+(gdb) list
+21  static bool trans_ecall(DisasContext *ctx, arg_ecall *a)
+22  {
+23      /* always generates U-level ECALL, fixed in do_interrupt handler */
+24      generate_exception(ctx, RISCV_EXCP_U_ECALL);
+25      exit_tb(ctx); /* no chaining */
+26      ctx->base.is_jmp = DISAS_NORETURN;
+27      return true;
+(gdb) p/x ctx->base.pc_next
+$2 = 0x800104
+(gdb) continue
+```
+
+执行阶段命中 `riscv_cpu_do_interrupt()`。
+
+```text
+Thread 3 "qemu-system-ris" hit Temporary breakpoint 3, riscv_cpu_do_interrupt (...)
+566         riscv_cpu_set_mode(env, PRV_S);
+(gdb) p/x env->scause
+$3 = 0x8
+(gdb) p/x env->sepc
+$4 = 0x800104
+(gdb) p/x env->pc
+$5 = 0xffffffffc0200e3c
+(gdb) p env->priv
+$6 = 0
+(gdb) next
+(gdb) p env->priv
+$7 = 1
+(gdb) continue
+```
+
+`scause=8` 表示 U 态环境调用，`sepc` 保存 `ecall` 地址，PC 转向 `stvec` 指定的入口，特权级由 U 态的 0 变为 S 态的 1。终端 B 的单步随后停在 `__alltraps`，内核保存现场，经 `exception_handler()`、`syscall()`、`sys_putc()` 完成字符输出，并将保存的 `epc` 增加 4。
+
+#### sret：从内核返回用户态
+
+客体 GDB 在系统调用返回路径的 `sret` 处暂停。
+
+```text
+(gdb) delete 1
+(gdb) hbreak *0xffffffffc0200f02
+Hardware assisted breakpoint 2 at 0xffffffffc0200f02
+(gdb) continue
+Breakpoint 2, __trapret () at kern/trap/trapentry.S:137
+137     sret
+(gdb) x/i $pc
+=> 0xffffffffc0200f02 <__trapret+86>: sret
+```
+
+宿主 GDB 以 `sepc=0x800108` 为条件定位本次系统调用的返回，客体 GDB 单步执行 `sret`。
+
+```gdb
+tbreak helper_sret if env->sepc == 0x800108
+continue
+```
+
+单步期间出现时钟中断，执行流进入 `intr_enable()`。对用户地址设置普通临时断点失败后，改用硬件断点，捕获返回用户态的时刻。
+
+```text
+(gdb) si
+intr_enable () at kern/driver/intr.c:5
+(gdb) tbreak *0x800108
+Cannot access memory at address 0x800108
+(gdb) continue
+Breakpoint 2, __trapret () at kern/trap/trapentry.S:137
+(gdb) delete 2
+(gdb) hbreak *0x800108
+Hardware assisted breakpoint 3 at 0x800108
+(gdb) continue
+```
+
+`helper_sret()` 中 `SPP=0`，执行模式切换后 `priv` 从 1 变为 0。
+
+```text
+Thread 3 "qemu-system-ris" hit Temporary breakpoint 4, helper_sret (...)
+76      if (!(env->priv >= PRV_S)) {
+(gdb) p/x env->sepc
+$8 = 0x800108
+(gdb) p env->priv
+$9 = 1
+(gdb) p/x ((env->mstatus >> 8) & 1)
+$10 = 0x0
+(gdb) until op_helper.c:99
+99      env->mstatus = mstatus;
+(gdb) p env->priv
+$11 = 0
+(gdb) continue
+```
+
+客体 GDB 命中 `0x800108`，寄存器记录如下。
+
+```text
+Breakpoint 3, 0x0000000000800108 in syscall (...) at user/libs/syscall.c:19
+(gdb) x/i $pc
+=> 0x800108 <syscall+48>: sd a0,28(sp)
+(gdb) info registers pc a0
+pc             0x800108    0x800108 <syscall+48>
+a0             0x0         0
+```
+
+返回 PC 等于 `ecall` 地址加 4，`a0=0` 表示字符输出成功。程序继续运行后输出如下。
+
+```text
+waitpid 3 ok.
+exit pass.
+all user-mode processes have quit.
+init check memory pass.
+```
+
+![双重 GDB 调试运行截图](images/lab5-dual-gdb.png)
+
+图：断点自动复核运行的真实终端截图。宿主断点记录 TCG 翻译和 U→S→U 切换，客体断点确认返回地址为 `0x800108`，返回值为 0。
+
+#### TCG 原理与实验体会
+
+TCG 将客体 RISC-V 指令翻译为中间操作，再生成宿主机器码并缓存为翻译块。翻译函数在生成代码时运行，异常处理和 helper 在执行生成的代码时运行。
+
+本次 `trans_ecall()` 调用 `generate_exception()` 生成异常路径。运行时 `riscv_cpu_do_interrupt()` 根据特权级和异常委托设置 `scause`、`sepc`、状态位及异常入口。对于 `sret`，`trans_sret()` 生成 `helper_sret()` 调用，后者根据 SPP 恢复模式、更新状态寄存器，并返回 `sepc`。首次进入用户态与系统调用返回都经过 `sret`，因此返回路径用 `sepc=0x800108` 定位本次调用。
+
+此前地址翻译的双重 GDB 实验也依赖 TCG。访存指令由 TCG 生成访存代码，运行时先查软件 TLB，未命中再进入 MMU 页表遍历。两次实验都可通过宿主 GDB 观察 QEMU 用软件实现客体硬件行为。
+
+AI 协作主要用于定位 QEMU 翻译函数和异常处理函数、排查调试符号及构建配置问题。单步中遇到的时钟中断说明，`sret` 也承担中断返回，需要结合 `sepc` 与 SPP 判断返回上下文。通过对照客体指令和宿主源码，观察到了特权级、异常寄存器和控制流之间的对应关系。
 
 ---
 
