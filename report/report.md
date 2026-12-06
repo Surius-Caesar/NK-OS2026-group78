@@ -463,10 +463,25 @@ int do_wait(int pid, int *code_store);
 
 ---
 
+##### 第二次迭代：补齐用户态 exec 调用链
+
+**遇到的问题：** `lab5_new` 的内核 `syscalls[SYS_exec]` 已指向 `sys_exec()`，但 `user/libs/syscall.[ch]` 缺少用户态 `sys_exec()`，`user/libs/ulib.[ch]` 也没有公开 `exec()`。用户程序因此无法通过现有用户库发起 exec。进一步检查发现，原 `do_execve()` 先销毁旧用户地址空间，再把 `binary` 交给 `load_icode()`；若 `binary` 来自用户内存，销毁后该指针失效。原用户态通用 `syscall()` 还会无条件用 `va_arg` 读取五个参数，即使调用者实际传入不足五个，存在未定义行为。
+
+**用于修正的提示词：**
+
+> 检查 `code/lab5/lab5_new` 的用户态与内核态 exec 调用约定。仅修改该工程及本报告：在 `user/libs/syscall.[ch]` 增加 `sys_exec(name, len, binary, size)`，按 `SYS_exec`、`a0` 为调用号、`a1`～`a4` 为参数的现有 ABI 发起 `ecall`；在 `user/libs/ulib.[ch]` 增加 `exec(name, binary, size)`，计算程序名长度并调用 `sys_exec`。确保通用系统调用封装只读取实际提供的参数，不使用缺失的可变参数。检查 `do_execve()` 的地址空间生命周期：用户态传入的 ELF 在释放旧 `mm` 前应校验并复制到内核缓冲区，装载成功或失败时正确释放缓冲区；首次由内核线程调用 `kernel_execve()` 的路径仍可使用内核镜像中的二进制。保留现有调用号和 `sys_exec → do_execve → load_icode` 语义。完成后检查构建与改动差异，不把尚未运行的测试写成通过。
+
+**修正：** 已添加用户态 `sys_exec()` 和上层 `exec()`，通用 `syscall()` 改为固定五个参数并由各封装显式补零；`do_execve()` 在旧用户地址空间有效时先校验、复制用户 ELF，装载结束后释放内核缓冲区。首次启动使用内核镜像中 ELF 的路径不需要这次复制。
+
+**验证：** WSL 中运行 `make -j2` 编译通过；QEMU 运行原 `exit` 程序仍输出 `exit pass.`。另临时构造用户态 `exec` 探针，把已编译的 `hello` ELF 嵌入其只读数据区，调用 `exec("hello", binary, size)`。QEMU 依次输出 `exec probe before`、`Hello world!!.`、`hello pass.`，且 PID 仍为 2，证明用户态系统调用进入内核并由当前进程执行新映像。探针源码仅用于验证，未保留在工程中。
+
+---
+
 ##### 最终结果
 
 - :white_check_mark: 首个用户程序在 QEMU 中启动、执行 `fork/wait` 并输出 `exit pass.`；修复后观察窗口内未再出现 `initproc exit` panic。
 - :white_check_mark: 使用 WSL Ubuntu 的 RISC-V 工具链完成编译。仓库现有 `kern/mm/kmalloc.c` 有指针类型诊断，完整重编译时仅在命令行加入 `-Wno-error=int-conversion` 将其降为警告，未修改该文件。
+- :white_check_mark: 补齐用户态 `exec` 封装及用户 ELF 的内核暂存后，QEMU 验证用户态 `exec` 成功替换当前进程程序映像，PID 保持不变。
 
 **关键改进点总结：**
 

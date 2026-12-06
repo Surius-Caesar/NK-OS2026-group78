@@ -790,6 +790,27 @@ int do_execve(const char *name, size_t len, unsigned char *binary, size_t size)
     memset(local_name, 0, sizeof(local_name));
     memcpy(local_name, name, len);
 
+    // 用户态 ELF 位于即将被销毁的旧地址空间，先复制到内核缓冲区。
+    unsigned char *local_binary = NULL;
+    if (mm != NULL)
+    {
+        if (binary == NULL || size == 0 ||
+            !user_mem_check(mm, (uintptr_t)binary, size, 0))
+        {
+            return -E_INVAL;
+        }
+        if ((local_binary = kmalloc(size)) == NULL)
+        {
+            return -E_NO_MEM;
+        }
+        if (!copy_from_user(mm, local_binary, binary, size, 0))
+        {
+            kfree(local_binary);
+            return -E_INVAL;
+        }
+        binary = local_binary;
+    }
+
     if (mm != NULL)
     {
         // 释放旧的用户地址空间，先切回内核页表。
@@ -810,10 +831,18 @@ int do_execve(const char *name, size_t len, unsigned char *binary, size_t size)
     {
         goto execve_exit;
     }
+    if (local_binary != NULL)
+    {
+        kfree(local_binary);
+    }
     set_proc_name(current, local_name);
     return 0;
 
 execve_exit:
+    if (local_binary != NULL)
+    {
+        kfree(local_binary);
+    }
     do_exit(ret);
     panic("already exit: %e.\n", ret);
 }

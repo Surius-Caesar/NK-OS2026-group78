@@ -2,6 +2,8 @@
 #include <syscall.h>
 #include <stdio.h>
 #include <ulib.h>
+#include <string.h>
+#include <error.h>
 
 void
 exit(int error_code) {
@@ -23,6 +25,14 @@ wait(void) {
 int
 waitpid(int pid, int *store) {
     return sys_wait(pid, store);
+}
+
+int
+exec(const char *name, const unsigned char *binary, size_t size) {
+    if (name == NULL) {
+        return -E_INVAL;
+    }
+    return sys_exec(name, strlen(name), binary, size);
 }
 
 void
