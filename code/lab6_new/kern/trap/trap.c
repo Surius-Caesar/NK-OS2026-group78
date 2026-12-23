@@ -22,10 +22,6 @@
 static void print_ticks()
 {
     cprintf("%d ticks\n", TICK_NUM);
-#ifdef DEBUG_GRADE
-    cprintf("End of Test.\n");
-    panic("EOT: kernel seems ok.");
-#endif
 }
 
 /* idt_init - initialize IDT to each of the entry points in kern/trap/vectors.S */
@@ -105,10 +101,12 @@ void interrupt_handler(struct trapframe *tf)
     case IRQ_S_TIMER:
         clock_set_next_event();
         ticks++;
+#ifndef BENCH_SCENE
         if (ticks % TICK_NUM == 0)
         {
             print_ticks();
         }
+#endif
         if (current != NULL)
         {
             sched_class_proc_tick(current);

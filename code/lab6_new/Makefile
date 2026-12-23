@@ -33,6 +33,21 @@ HOSTCFLAGS	:= -Wall -O2
 GDB		:= $(GCCPREFIX)gdb
 
 CC		:= $(GCCPREFIX)gcc
+SCHED ?= stride
+policy_rr = default
+policy_stride = stride
+policy_fifo = fifo
+policy_sjf = sjf
+policy_srtf = srtf
+policy_hrrn = hrrn
+ifeq ($(policy_$(SCHED)),)
+$(error Unknown SCHED=$(SCHED))
+endif
+KCFLAGS += -DACTIVE_CLASS=$(policy_$(SCHED))_sched_class
+ifdef SCENE
+KCFLAGS += -DBENCH_SCENE=$(SCENE)
+endif
+
 CFLAGS  := -mcmodel=medany -O2 -std=gnu99 -Wno-unused
 CFLAGS	+= -fno-builtin -Wall -nostdinc $(DEFS)
 CFLAGS	+= -fno-stack-protector -ffunction-sections -fdata-sections
@@ -109,6 +124,9 @@ USRCDIR		+= user
 
 ULIBDIR		+= user/libs
 
+ifdef LONG_BURST
+UCFLAGS += -DLONG_BURST=$(LONG_BURST)
+endif
 UCFLAGS		+= $(addprefix -I,$(UINCLUDE))
 USER_BINS	:=
 
@@ -159,6 +177,10 @@ KSRCDIR		+= kern/init \
 KCFLAGS		+= $(addprefix -I,$(KINCLUDE))
 
 $(call add_files_cc,$(call listf_cc,$(KSRCDIR)),kernel,$(KCFLAGS))
+
+# Recompile the only units that consume policy or measurement flags.
+.PHONY: force-scheduler
+obj/user/schedbench.o obj/kern/schedule/sched.o obj/kern/schedule/bench.o obj/kern/syscall/syscall.o obj/kern/trap/trap.o: force-scheduler
 
 KOBJS	= $(call read_packet,kernel libs)
 
@@ -248,6 +270,10 @@ run-%: build-%
 run-nox-%: build-%
 	$(V)$(QEMU) -serial mon:stdio $(QEMUOPTS) -nographic
 
+# A shared filesystem may not advance the timestamp on touch.
+ifneq ($(filter -DTEST=%,$(DEFS)),)
+obj/kern/process/proc.o: force-scheduler
+endif
 build-%: touch
 	$(V)$(MAKE) $(MAKEOPTS) "DEFS+=-DTEST=$* -DTESTSTART=$(RUN_PREFIX)$*_out_start -DTESTSIZE=$(RUN_PREFIX)$*_out_size"
 

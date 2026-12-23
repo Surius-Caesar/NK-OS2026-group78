@@ -1,0 +1,2 @@
+enum bench_op { SCENARIO, BEGIN, REGISTER, PARK, NAP, REPORT };
+#define WINDOW 30

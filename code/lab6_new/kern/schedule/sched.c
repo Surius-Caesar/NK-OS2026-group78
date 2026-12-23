@@ -5,6 +5,8 @@
 #include <stdio.h>
 #include <assert.h>
 #include <default_sched.h>
+#include <clock.h>
+#include "bench.h"
 
 // the list of timer
 static list_entry_t timer_list;
@@ -18,7 +20,12 @@ sched_class_enqueue(struct proc_struct *proc)
 {
     if (proc != idleproc)
     {
+        proc->ready_since = ticks;
         sched_class->enqueue(rq, proc);
+        if (sched_class == &srtf_sched_class && proc != current &&
+            current != NULL && current != idleproc && current->state == PROC_RUNNABLE &&
+            proc->remaining < current->remaining)
+            current->need_resched = 1;
     }
 }
 
@@ -38,12 +45,17 @@ void sched_class_proc_tick(struct proc_struct *proc)
 {
     if (proc != idleproc)
     {
+        if (proc->remaining > 1)
+            proc->remaining--;
         sched_class->proc_tick(rq, proc);
     }
     else
     {
         proc->need_resched = 1;
     }
+#ifdef BENCH_SCENE
+    bench_tick(proc);
+#endif
 }
 
 static struct run_queue __rq;
@@ -52,7 +64,7 @@ void sched_init(void)
 {
     list_init(&timer_list);
 
-    sched_class = &default_sched_class;
+    sched_class = &ACTIVE_CLASS;
 
     rq = &__rq;
     rq->max_time_slice = MAX_TIME_SLICE;
@@ -69,6 +81,8 @@ void wakeup_proc(struct proc_struct *proc)
     {
         if (proc->state != PROC_RUNNABLE)
         {
+            if (proc->state == PROC_SLEEPING)
+                proc->remaining = proc->service;
             proc->state = PROC_RUNNABLE;
             proc->wait_state = 0;
             if (proc != current)
@@ -102,6 +116,9 @@ void schedule(void)
         } else {
             next = idleproc;
         }
+#ifdef BENCH_SCENE
+        bench_dispatch(prev, next);
+#endif
         next->runs++;
         if (next != prev) {
             proc_run(next);

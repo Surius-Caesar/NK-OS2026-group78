@@ -1,0 +1,1 @@
+Namespace(policy='all', scene=6, long_burst=12, repeat=3, out=PosixPath('results/contrast'))

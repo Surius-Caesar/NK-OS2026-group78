@@ -1,0 +1,19 @@
+rr 1 ok
+rr 2 ok
+rr 3 ok
+stride 1 ok
+stride 2 ok
+stride 3 ok
+fifo 1 ok
+fifo 2 ok
+fifo 3 ok
+sjf 1 ok
+sjf 2 ok
+sjf 3 ok
+srtf 1 ok
+srtf 2 ok
+srtf 3 ok
+hrrn 1 ok
+hrrn 2 ok
+hrrn 3 ok
+18 valid, 0 failed

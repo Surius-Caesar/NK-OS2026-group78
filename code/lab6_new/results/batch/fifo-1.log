@@ -1,0 +1,183 @@
+
+OpenSBI v0.4 (Jul  2 2019 11:53:53)
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name          : QEMU Virt Machine
+Platform HART Features : RV64ACDFIMSU
+Platform Max HARTs     : 8
+Current Hart           : 0
+Firmware Base          : 0x80000000
+Firmware Size          : 112 KB
+Runtime SBI Version    : 0.1
+
+PMP0: 0x0000000080000000-0x000000008001ffff (A)
+PMP1: 0x0000000000000000-0xffffffffffffffff (A,R,W,X)
+(THU.CST) os is loading ...
+
+Special kernel symbols:
+  entry  0xc020004a (virtual)
+  etext  0xc02060e4 (virtual)
+  edata  0xc02d18e0 (virtual)
+  end    0xc02d7800 (virtual)
+Kernel executable memory footprint: 862KB
+DTB Init
+HartID: 0
+DTB Address: 0x82200000
+Physical Memory from DTB:
+  Base: 0x0000000080000000
+  Size: 0x0000000008000000 (128 MB)
+  End:  0x0000000087ffffff
+DTB init completed
+memory management: default_pmm_manager
+physical memory map:
+  memory: 0x0000000008000000, [0x0000000080000000, 0x0000000087ffffff].
+check_alloc_page() succeeded!
+check_pgdir() succeeded!
+check_boot_pgdir() succeeded!
+use SLOB allocator
+kmalloc_init() succeeded!
+check_vma_struct() succeeded!
+check_vmm() succeeded.
+sched class: fifo_scheduler
+proc_init() succeeded!
+++ setup timer interrupts
+kernel_execve: pid = 2, name = "schedbench".
+CASE 1 3
+E 0 A 0
+E 0 A 1
+E 0 A 2
+E 0 R 0
+E 24 F 0
+E 24 R 1
+E 28 F 1
+E 28 R 2
+E 38 F 2
+E 38 R -1
+J 0 24 24
+J 1 4 4
+J 2 10 2
+END 1
+CASE 2 2
+E 0 A 0
+E 0 R 0
+E 7 A 1
+E 32 F 0
+E 32 R 1
+E 36 F 1
+E 36 R -1
+J 0 32 30
+J 1 4 0
+END 2
+CASE 3 3
+E 0 A 0
+E 0 A 1
+E 0 A 2
+E 0 R 0
+E 42 F 0
+E 42 R 1
+E 84 F 1
+E 84 R 2
+E 126 F 2
+E 126 R -1
+J 0 42 30
+J 1 42 0
+J 2 42 0
+END 3
+CASE 4 3
+E 0 A 0
+E 0 A 1
+E 0 A 2
+E 0 R 0
+E 42 F 0
+E 42 R 1
+E 84 F 1
+E 84 R 2
+E 126 F 2
+E 126 R -1
+J 0 42 30
+J 1 42 0
+J 2 42 0
+END 4
+CASE 5 2
+E 0 A 0
+E 0 A 1
+E 0 R 0
+E 2 B 0
+E 2 R 1
+E 6 W 0
+E 47 F 1
+E 47 R 0
+E 49 B 0
+E 49 R -1
+E 53 W 0
+E 53 R 0
+E 55 B 0
+E 55 R -1
+E 59 W 0
+E 59 R 0
+E 61 B 0
+E 61 R -1
+E 65 W 0
+E 65 R 0
+E 67 F 0
+E 67 R -1
+J 0 10 2
+J 1 45 28
+END 5
+CASE 6 11
+E 0 A 0
+E 0 A 1
+E 0 R 0
+E 2 A 2
+E 4 F 0
+E 4 R 1
+E 5 A 3
+E 8 A 4
+E 11 A 5
+E 14 A 6
+E 17 A 7
+E 20 A 8
+E 20 F 1
+E 20 R 2
+E 23 A 9
+E 24 F 2
+E 24 R 3
+E 26 A 10
+E 28 F 3
+E 28 R 4
+E 32 F 4
+E 32 R 5
+E 36 F 5
+E 36 R 6
+E 41 F 6
+E 41 R 7
+E 45 F 7
+E 45 R 8
+E 49 F 8
+E 49 R 9
+E 53 F 9
+E 53 R 10
+E 57 F 10
+E 57 R -1
+J 0 4 4
+J 1 16 16
+J 2 4 4
+J 3 4 4
+J 4 4 2
+J 5 4 0
+J 6 5 0
+J 7 4 0
+J 8 4 0
+J 9 4 0
+J 10 4 0
+END 6
+BENCH DONE
+all user-mode processes have quit.
+init check memory pass.

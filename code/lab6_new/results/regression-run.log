@@ -1,0 +1,9 @@
+make: Warning: File 'bin/ucore.img' has modification time 0.013 s in the future
++ cc kern/trap/trap.c
++ cc kern/schedule/bench.c
++ cc kern/schedule/sched.c
++ cc kern/syscall/syscall.c
++ cc user/schedbench.c
++ ld bin/kernel
+riscv64-unknown-elf-objcopy bin/kernel --strip-all -O binary bin/ucore.img
+qemu-system-riscv64: terminating on signal 15 from pid 86601 (timeout)

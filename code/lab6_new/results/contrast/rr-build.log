@@ -1,0 +1,9 @@
+make: Warning: File 'Makefile' has modification time 0.035 s in the future
++ cc kern/trap/trap.c
++ cc kern/process/proc.c
++ cc kern/schedule/bench.c
++ cc kern/schedule/sched.c
++ cc kern/syscall/syscall.c
++ cc user/schedbench.c
++ ld bin/kernel
+make: warning:  Clock skew detected.  Your build may be incomplete.

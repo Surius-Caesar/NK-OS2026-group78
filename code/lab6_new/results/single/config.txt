@@ -1,0 +1,1 @@
+Namespace(policy='srtf', scene=2, long_burst=16, repeat=1, out=PosixPath('results/single'))

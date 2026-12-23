@@ -1,0 +1,11 @@
+make[1]: Warning: File 'obj/user/libs/stdio.d' has modification time 0.27 s in the future
++ cc kern/trap/trap.c
++ cc kern/schedule/bench.c
++ cc kern/schedule/sched.c
++ cc kern/syscall/syscall.c
++ cc user/libs/stdio.c
++ cc user/libs/syscall.c
++ cc user/libs/ulib.c
++ cc user/schedbench.c
++ ld bin/kernel
+make[1]: warning:  Clock skew detected.  Your build may be incomplete.

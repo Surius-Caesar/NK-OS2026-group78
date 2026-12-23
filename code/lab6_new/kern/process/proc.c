@@ -119,6 +119,8 @@ alloc_proc(void)
         list_init(&proc->run_link);
         proc->time_slice = 0;
         skew_heap_init(&proc->lab6_run_pool);
+        proc->ready_since = 0;
+        proc->service = proc->remaining = 10;
         proc->lab6_stride = 0;
         proc->lab6_priority = 1;
     }
@@ -988,6 +990,10 @@ init_main(void *arg)
     cprintf("all user-mode processes have quit.\n");
     // 输出初始化阶段的内存检查结果。
     cprintf("init check memory pass.\n");
+#ifdef DEBUG_GRADE
+    cprintf("End of Test.\n");
+    panic("EOT: kernel seems ok.");
+#endif
     // initproc 需持续运行，以便接管并回收后续出现的孤儿进程。
     for (;;)
     {

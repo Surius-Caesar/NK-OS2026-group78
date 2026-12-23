@@ -1,0 +1,2 @@
+scene,policy,valid,elapsed_mean,elapsed_min,elapsed_max,response_mean,response_min,response_max,turnaround_mean,turnaround_min,turnaround_max,wait_mean,wait_min,wait_max,jobs_per_s_mean,jobs_per_s_min,jobs_per_s_max,switches_mean,switches_min,switches_max,wake_avg_mean,wake_avg_min,wake_avg_max,wake_max_mean,wake_max_min,wake_max_max,pct0_mean,pct0_min,pct0_max,pct1_mean,pct1_min,pct1_max,pct2_mean,pct2_min,pct2_max,long_wait_mean,long_wait_min,long_wait_max
+2,srtf,1,36,36,36,0,0,0,20,20,20,2,2,2,5.5556,5.5556,5.5556,4,4,4,,,,,,,,,,,,,,,,,,

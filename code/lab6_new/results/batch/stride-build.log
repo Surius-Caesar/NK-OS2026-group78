@@ -1,0 +1,5 @@
++ cc kern/trap/trap.c
++ cc kern/schedule/bench.c
++ cc kern/schedule/sched.c
++ cc kern/syscall/syscall.c
++ ld bin/kernel

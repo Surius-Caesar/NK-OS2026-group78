@@ -6,6 +6,7 @@
 #include <pmm.h>
 #include <assert.h>
 #include <clock.h>
+#include <bench.h>
 #include <error.h>
 
 static int sys_exit(uint64_t arg[]);
@@ -87,6 +88,9 @@ static int sys_lab6_set_priority(uint64_t arg[]){
     return 0;
 }
 static int (*syscalls[])(uint64_t arg[]) = {
+#ifdef BENCH_SCENE
+    [SYS_bench] = bench_call,
+#endif
     [SYS_exit]              sys_exit,
     [SYS_fork]              sys_fork,
     [SYS_wait]              sys_wait,

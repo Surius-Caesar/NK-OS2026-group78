@@ -86,3 +86,8 @@ sys_lab6_set_priority(uint64_t priority)
 {
     syscall(SYS_lab6_set_priority, priority);
 }
+
+int sys_bench(uint64_t op, uint64_t id, uint64_t service, uint64_t delay, uint64_t weight)
+{
+    return syscall(SYS_bench, op, id, service, delay, weight);
+}

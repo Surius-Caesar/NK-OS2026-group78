@@ -1,0 +1,3 @@
+policy,trial,scene,job,wait,preemptions,switches_in,arrival,arrival_order,first,finish,cpu,window_cpu,response,turnaround,wake_delays
+srtf,1,2,0,4,1,2,0,1,0,36,32,26,0,36,
+srtf,1,2,1,0,0,1,7,2,7,11,4,4,0,4,
