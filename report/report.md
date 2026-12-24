@@ -16,7 +16,7 @@
 |------|----------------|
 | 2413993-徐锐 | 功能模块3，challenge1 |
 | 2413340-戴璐 | 功能模块1 实验报告 |
-| 2413410-韩芳逸 | |
+| 2413410-韩芳逸 | 功能模块二：Round Robin 调度算法（代码、提示词与报告） |
 
 
 ---
@@ -225,23 +225,26 @@ void interrupt_handler(struct trapframe *tf);
 
 ### 功能模块二：Round Robin 调度算法（设计提示词借助 ai 完成）
 
-**负责人：**
+**负责人：** 2413410-韩芳逸
 
 #### 模块功能描述
 
 **需要实现/修改的函数：**
 
 ```c
-// 列出本模块涉及的所有函数签名
+static void RR_init(struct run_queue *rq);
+static void RR_enqueue(struct run_queue *rq, struct proc_struct *proc);
+static void RR_dequeue(struct run_queue *rq, struct proc_struct *proc);
+static struct proc_struct *RR_pick_next(struct run_queue *rq);
+static void RR_proc_tick(struct run_queue *rq, struct proc_struct *proc);
+struct sched_class default_sched_class;   // 绑定 name 与上述五个函数指针
 ```
 
 **功能说明：**
 
-- **该模块在整个系统中的作用**：
-
-- **需要处理的主要场景**：
-
-- **与其他模块的交互关系**：
+- **该模块在整个系统中的作用**：在 `kern/schedule/sched.c` 提供的通用调度框架之下实现时间片轮转策略。框架只负责“何时切换、切换谁”的流程，本模块负责“可运行进程如何排队、按什么顺序被选中、时间片如何消耗”。
+- **需要处理的主要场景**：运行队列初始化；进程变为可运行时尾插入队；进程被选中后出队；从队首选择下一进程；时钟中断到来时递减当前进程时间片并在耗尽时标记重新调度。还需要处理空队列、重复入队、时间片无效或已耗尽等边界情况。
+- **与其他模块的交互关系**：`alloc_proc()` 为新进程准备 `rq/run_link/time_slice` 初值；`wakeup_proc()` 和 `schedule()` 通过 `sched_class` 调用本模块的 `enqueue/dequeue/pick_next`；`interrupt_handler()` 通过 `sched_class_proc_tick()` 调用 `proc_tick`；`proc_run()` 完成真正的上下文切换，本模块不直接切换进程。
 
 #### 最终提示词
 
@@ -249,28 +252,183 @@ void interrupt_handler(struct trapframe *tf);
 
 ````markdown
 ### [PROMPT]
+**任务**：在 `kern/schedule/default_sched.c` 中实现完整的 Round-Robin（时间片轮转）调度模块，并定义 `default_sched_class`，把初始化、入队、出队、选择下一进程和处理时钟节拍五个操作接入 `kern/schedule/sched.c` 的通用调度框架。只需修改 `kern/schedule/default_sched.c`，不要改动调度框架、进程切换代码和 Stride 模块。
+**操作要求**：你必须在项目中修改实际文件，而不是只输出代码片段；在 `//lab6 function2 YOUR CODE` 标记处生成实现并保留该标记；不得修改 `sched.c`、`sched.h`、`proc.c` 中已完成的框架逻辑；不得实现 Stride 相关代码；不使用动态内存，不引入新的全局可变状态。
+**输出要求**：直接进行文件操作，充分使用下面 [RELY]、[GUARANTEE]、[SPECIFICATION] 提供的信息；完成后在 RISC-V 工具链下编译并报告真实结果，不得把未运行的测试写成通过。
 
 ### [RELY]
+- `kern/schedule/sched.h`：`struct sched_class` 含 `name`、`init`、`enqueue`、`dequeue`、`pick_next`、`proc_tick` 六个成员；`struct run_queue { list_entry_t run_list; unsigned int proc_num; int max_time_slice; skew_heap_entry_t *lab6_run_pool; }`；`MAX_TIME_SLICE` 的值为 5。
+- `kern/process/proc.h`：`struct proc_struct` 中与本模块有关的字段为 `struct run_queue *rq`、`list_entry_t run_link`、`int time_slice`、`volatile bool need_resched`；可用 `le2proc(le, run_link)` 从链表节点取回进程。
+- `libs/list.h`：`list_init()`、`list_add_before(listelm, elm)`（把 `elm` 插到 `listelm` 之前）、`list_del_init()`、`list_next()`、`list_empty()`；`list_empty(list)` 通过 `list->next == list` 判断。
+- `libs/defs.h`、`kern/debug/assert.h`：可用 `NULL` 和 `assert()`。
+- `kern/schedule/sched.c` 的调用约定：`sched_init()` 先把 `rq->max_time_slice` 设为 `MAX_TIME_SLICE`，再调用 `init`；`schedule()` 在当前进程仍为 `PROC_RUNNABLE` 时先 `enqueue`，随后调用 `pick_next`，返回值非空则调用 `dequeue`，为空则回退到 `idleproc`；`sched_class_proc_tick()` 不会把 `idleproc` 交给 `proc_tick`。
+- 进程首次入队前，`alloc_proc()` 已保证 `run_link` 经 `list_init()` 初始化、`rq == NULL`、`time_slice == 0`。
 
 ### [GUARANTEE]
+必须实现或修改的接口：
+```c
+static void RR_init(struct run_queue *rq);
+static void RR_enqueue(struct run_queue *rq, struct proc_struct *proc);
+static void RR_dequeue(struct run_queue *rq, struct proc_struct *proc);
+static struct proc_struct *RR_pick_next(struct run_queue *rq);
+static void RR_proc_tick(struct run_queue *rq, struct proc_struct *proc);
+```
+还必须定义本模块的调度类：
+```c
+struct sched_class default_sched_class;
+```
+其 `name` 必须为 `"RR_scheduler"`，五个函数指针分别指向上述函数，供框架统一调用。
+允许新增 `static` 辅助函数，但不得改变上述接口签名，不得引入新的全局可变状态。
 
 ### [SPECIFICATION]
+## RR_init
+**Pre-Condition**：`rq` 指向一个待初始化的运行队列；调用可能来自 `sched_init()`，也可能由测试在任意初值下直接调用。
+**Post-Condition**：`rq->run_list` 为空链表，`rq->proc_num == 0`，`rq->max_time_slice == MAX_TIME_SLICE`。
+**Case 1（任意初值）**：无论 `rq` 原有内容如何，都建立空队列、把进程数清零，并把最大时间片设置为 `MAX_TIME_SLICE`，使调度类即使脱离 `sched_init()` 也能独立工作。
+**Requirements**：只初始化本调度类使用的字段；不要为 `lab6_run_pool` 等 Stride 字段分配或初始化额外资源。
 
+## RR_enqueue
+**Pre-Condition**：`proc` 是尚未加入任何运行队列的可运行进程（`run_link` 为空、`rq == NULL`）。
+**Post-Condition**：`proc` 挂在 `rq->run_list` 的队尾，`proc->rq == rq`，`proc->time_slice` 落在 `(0, rq->max_time_slice]` 内，`rq->proc_num` 比调用前大一。
+**Case 1（时间片有效）**：`proc->time_slice` 在 `(0, max_time_slice]` 内时保持不变，只完成入队。
+**Case 2（时间片无效）**：`time_slice == 0` 或大于 `max_time_slice` 时，重置为 `max_time_slice`。
+**Case 3（重复入队）**：`run_link` 非空或 `proc->rq` 非空属于违反前置条件，应通过断言暴露问题，而不是静默破坏链表。
+**Requirements**：必须尾插，以体现“先来先服务”；入队过程中 `run_link`、`rq`、`proc_num` 三者必须保持一致。
+
+## RR_dequeue
+**Pre-Condition**：`proc` 确实挂在 `rq` 上（`run_link` 非空且 `proc->rq == rq`）。
+**Post-Condition**：`proc->run_link` 从链表移除并重新初始化为空，`proc->rq == NULL`，`rq->proc_num` 比调用前小一。
+**Case 1（正常出队）**：按上述后置条件完成移除。
+**Case 2（不在队列中）**：违反前置条件时用断言暴露；不得把 `proc_num` 减成负数。
+**Requirements**：使用 `list_del_init()` 保证被移除节点可以再次安全入队；不得影响队列中的其他进程。
+
+## RR_pick_next
+**Pre-Condition**：`rq` 已初始化。
+**Post-Condition**：不修改运行队列；返回队首进程或 `NULL`。
+**Case 1（非空队列）**：返回 `run_list` 第一个元素对应的进程（通过 `le2proc` 转换）。
+**Case 2（空队列）**：返回 `NULL`，由框架回退到 `idleproc`。
+**Requirements**：本函数只选择、不删除；出队由 `schedule()` 调用 `dequeue` 完成，避免同一进程被重复维护或重复出队。
+
+## RR_proc_tick
+**Pre-Condition**：`proc` 是当前正在运行的进程，且框架已保证它不是 `idleproc`。
+**Post-Condition**：若原 `time_slice > 0`，则减一；当 `time_slice` 变为 0 时把 `need_resched` 置 1。
+**Case 1（时间片未耗尽）**：只递减时间片，不设置 `need_resched`。
+**Case 2（时间片耗尽）**：时间片减到 0 时设置 `need_resched = 1`，使 Trap 返回路径调用 `schedule()`。
+**Case 3（时间片已经为 0）**：不得递减为负数，保持 0 并确保 `need_resched` 被置位。
+**Requirements**：不得在时钟接口中直接切换进程或操作链表；只更新时间片和重新调度标记。
 ````
 
 #### 实现迭代过程
 
-本模块的实现经历了 [] 次迭代，过程如下：
+本模块的实现经历了 2 次代码调整，并额外修复了一处前序实验遗留问题，过程如下：
 
 ##### 第一次迭代
 
-**遇到的问题：**
+**遇到的问题：** 初版 RR 模块按标准实现编写，`RR_init()` 只初始化了 `run_list` 和 `proc_num`。编译通过，但评测用例 `tools/test_lab6.c` 在 `memset` 清空 `run_queue` 后直接调用 `init`，随后断言 `test_rq.max_time_slice == MAX_TIME_SLICE` 失败（`kern/test/test_lab6.c:32`）。
 
-**问题解决策略：**
+**问题解决策略：** 在 `RR_init()` 中显式设置 `rq->max_time_slice = MAX_TIME_SLICE`。该赋值与 `sched_init()` 中原有的赋值一致，不会改变框架行为，但让调度类在独立初始化时也满足接口约定。
 
-**最终结果：**
+**最终结果：** `[Test RR Scheduler] PASS`，RR 的五项接口和 `default_sched_class` 均通过断言检查。
 
-**关键改进点总结（如有）：**
+**关键改进点总结（如有）：** 调度类的 `init` 应当把本类依赖的运行队列字段一次性置为确定状态，而不应假设调用方已经设置好 `max_time_slice`。
+
+##### 运行验证阶段：修复前序实验遗留的现场恢复代码
+
+**遇到的问题：** 编译和 RR 单元测试都通过后，在 QEMU 中运行却立即出现 `kernel panic at kern/process/proc.c: panic("initproc exit.")`，用户程序完全没有输出。
+
+**问题解决策略：** 追踪 `do_exit` 的返回地址，确认是 `trap()` 在从 Trap 返回时误判为用户态并调用了 `do_exit(-E_KILLED)`。进一步检查发现 `kern/trap/trapentry.S` 中的 `RESTORE_ALL` 宏是空的——这是 Lab 3/4/5 应补回的前序代码，不是 RR 算法本身的问题。参照 Lab 5 的 `trapentry.S` 恢复 `RESTORE_ALL`：先恢复 `sstatus`、`sepc`，返回用户态时把内核栈顶写入 `sscratch`，再按槽位恢复全部通用寄存器，最后恢复 `sp`。
+
+**最终结果：** `exit` 与 `priority` 用户程序均能正常执行；RR 调度器下 `priority` 的五个子进程获得基本相等的 CPU 时间。
+
+**关键改进点总结（如有）：** 调度算法生效的前提是 Trap 返回路径完整。遇到“算法测试通过但系统起不来”时，应优先排查前序实验的现场保存/恢复代码，而不是怀疑调度逻辑。
+
+#### 与 Lab 5 的实现对比：`schedule()`
+
+**Lab 5 的 `schedule()`**：直接在 `proc_list` 进程总链表上扫描，从当前进程的下一个节点开始找第一个 `PROC_RUNNABLE` 的进程；找不到就运行 `idleproc`。它不维护单独的运行队列，不重新把当前进程入队，也没有时间片概念，因此本质上是“可运行进程的 FIFO 轮转”。
+
+**Lab 6 的 `schedule()`**：清除当前进程的 `need_resched`；若当前进程仍为 `PROC_RUNNABLE`，先调用 `sched_class_enqueue(prev)` 将其交还给调度类；然后 `sched_class_pick_next()` 选择下一进程，`sched_class_dequeue(next)` 将其取出；为空则回退到 `idleproc`，最后 `proc_run(next)`。具体如何排队、如何选择完全由当前 `sched_class` 决定。
+
+**为什么需要这一改动**：Lab 6 要在同一套进程切换流程上支持 RR 和 Stride 两种策略。如果把“扫描进程链表选下一个”写死在 `schedule()` 中，就无法表达 RR 的时间片轮转，也无法表达 Stride 按 `stride` 最小选择进程。把入队、出队、选择、时钟节拍抽象为 `struct sched_class` 的函数指针，框架就只负责切换流程，策略由算法模块实现，新增调度算法时不必改动 `schedule()`。
+
+**不修改可能产生的问题**：`schedule()` 会继续直接扫描 `proc_list`，`run_queue`、`time_slice`、`need_resched` 和 `sched_class` 全部形同虚设；RR 无法按时间片抢占，Stride 无法按优先级分配 CPU；`sched_init()` 选择一个调度类也没有意义，Lab 6 的评测会失败。
+
+#### RR 调度模块的实现与边界处理
+
+- **`RR_init`**：用 `list_init(&rq->run_list)` 建立空的双向循环链表，`proc_num = 0`，并把 `max_time_slice` 设为 `MAX_TIME_SLICE`。
+- **`RR_enqueue`**：先用断言确认进程未在队列中（`list_empty(&proc->run_link)` 且 `proc->rq == NULL`），再用 `list_add_before(&rq->run_list, &proc->run_link)` 把进程插到头结点之前，也就是链表尾部，实现“新到进程排在队尾、先到进程先被服务”。若 `time_slice == 0` 或大于 `max_time_slice`，重置为 `max_time_slice`；最后设置 `proc->rq = rq` 并让 `proc_num++`。
+- **`RR_dequeue`**：断言进程确实挂在当前队列上，调用 `list_del_init()` 移除节点并将其重新初始化为空，设置 `proc->rq = NULL`，`proc_num--`。使用 `list_del_init` 而不是 `list_del`，保证同一进程再次入队时 `run_link` 是干净的。
+- **`RR_pick_next`**：取 `list_next(&rq->run_list)`。若它不等于头结点，说明队列非空，用 `le2proc(le, run_link)` 得到队首进程；否则返回 `NULL`。本函数只选择不删除，出队交给 `schedule()`，避免队列状态被两处同时修改。
+- **`RR_proc_tick`**：时间片大于 0 时递减；时间片为 0 时设置 `need_resched = 1`。如果时间片已经是 0，则不会减成负数，同时仍会标记重新调度。
+
+**边界情况处理**：
+- **空队列**：`pick_next` 返回 `NULL`，`schedule()` 回退到 `idleproc`，不会解引用空节点。
+- **重复入队**：入队前的断言要求 `run_link` 为空且 `rq == NULL`，可及时发现同一进程被重复挂链。
+- **重复出队/不在队列**：`dequeue` 断言 `run_link` 非空且 `rq == rq`，避免 `proc_num` 被减成负数或误删其他节点。
+- **时间片无效**：新进程 `time_slice` 为 0 或超过上限时，在入队时统一重置为 `max_time_slice`。
+- **时间片耗尽**：`proc_tick` 置位 `need_resched`，由 Trap 返回路径触发 `schedule()`，本函数不直接切换。
+- **空闲进程**：框架层的 `sched_class_enqueue()` 和 `sched_class_proc_tick()` 会跳过 `idleproc`，因此 RR 模块无需单独处理空闲进程，也不会把 idle 放进运行队列。
+- **队列状态一致性**：`run_link`、`proc->rq`、`rq->proc_num` 在入队和出队时成对更新，任何一处遗漏都会破坏后续调度。
+
+#### 测试结果与调度现象
+
+合并两个调度模块后，`make grade` 中的 RR 和 Stride 检查均通过，总分为 60/60，完整输出见第五章。
+
+当前工程默认启用 Stride。复现下图的 RR 调度结果时，两条命令均指定 `SCHED=rr`，确保构建和启动阶段使用同一调度类。
+
+```bash
+make SCHED=rr build-priority
+make SCHED=rr qemu
+```
+
+![RR 调度器下 priority 程序的运行结果](./images/lab6_rr_priority_qemu.png)
+
+**QEMU 中观察到的调度现象**：
+- 启动时打印 `sched class: RR_scheduler`，说明 `sched_init()` 正确选择了 RR 调度类。
+- 父进程设置了优先级 6，五个子进程分别设置优先级 1～5，但 RR 不读取优先级，五个子进程的累计执行次数都在 68.0 万～70.8 万之间，差异主要来自启动和退出时序，而不是优先级。
+- 最后的 `sched result: 1 1 1 1 1` 表明各子进程获得的 CPU 时间基本相等，符合“时间片轮转、等优先级等份额”的预期；这也从反面说明 RR 不会按优先级分配 CPU。
+- 进程能够反复交替运行，说明时钟中断 → `sched_class_proc_tick` → `need_resched` → `schedule()` → `pick_next/dequeue` 的完整链路工作正常。
+
+#### Round Robin 的优缺点与时间片影响
+
+**优点**：
+- 实现简单，只需维护一个 FIFO 运行队列，调度开销低。
+- 对同等优先级的进程提供公平的 CPU 时间分配，任何可运行进程都不会被无限期忽略，具有无饥饿性。
+- 响应时间有上界：最坏等待时间约为“队列中进程数 × 时间片”，适合分时交互系统。
+- 与具体进程行为无关，不需要预知运行时间，通用性好。
+
+**缺点**：
+- 完全不区分优先级，无法让高优先级或实时进程获得更多 CPU，本实验的 `priority` 结果正是如此。
+- 对 I/O 密集型和 CPU 密集型进程一视同仁，I/O 密集型进程常因等待 I/O 让出 CPU，却仍要和 CPU 密集型进程平分时间片，交互响应不理想。
+- 时间片过小会导致频繁上下文切换，增加调度、TLB 与 Cache 失效的开销；时间片过大则退化为 FIFO，交互响应变差。
+- 不区分进程剩余工作量，平均周转时间不一定最优。
+
+**时间片大小的影响**：
+- **时间片越小**：进程切换越频繁，公平性和响应性更好，但上下文切换与 Cache/TLB 抖动带来的额外开销上升，有效吞吐量下降；极端情况下 CPU 大部分时间花在切换上。
+- **时间片越大**：切换开销占比下降，吞吐量上升；但等待时间变长，交互进程响应变慢，调度行为趋近于先来先服务（FIFO）。
+- 因此时间片需要在“响应性”和“切换开销”之间折中。ucore 用 `MAX_TIME_SLICE = 5` 个时钟节拍作为默认值，每个进程最多连续运行 5 个 tick，之后重新排队。
+
+#### 拓展思考
+
+**1. 如果要让 AI 生成支持优先级的 RR 调度器，提示词应如何修改？**
+
+需要在 `[RELY]` 中补充 `proc->lab6_priority` 的语义（例如 0 视为 1，数值越大优先级越高），并在 `[SPECIFICATION]` 中明确：
+- `enqueue` 不再简单尾插，而是按优先级把进程插入合适位置，或为每个优先级维护一个子队列（多级队列）；
+- `pick_next` 优先选择最高优先级队列的队首，同优先级内部仍然按 RR 轮转；
+- `proc_tick` 仍只负责时间片递减与 `need_resched`；
+- 增加“低优先级进程长期得不到 CPU 时如何老化/提升优先级”的防饥饿要求；
+- 增加优先级边界（0、超大值）以及同优先级 FIFO 顺序的验收条件。
+
+这样提示词描述的是“按优先级分配 CPU、同优先级公平轮转”的行为规格，而不是直接规定某种数据结构。
+
+**2. 当前实现是否支持多核调度？**
+
+不支持。当前实现隐含单核假设：
+- 全局只有一个 `static struct run_queue __rq` 和一个 `current`，所有 CPU 会竞争同一运行队列；
+- `enqueue/dequeue` 没有加锁，`run_link`、`rq`、`proc_num` 的更新在并发下会产生竞态；
+- 没有 per-CPU 的运行队列、per-CPU 的 idle 进程和 CPU 亲和性，也没有负载均衡；
+- 进程状态 `PROC_RUNNABLE` 的修改与入队/出队之间没有跨核同步与内存屏障。
+
+若要支持多核，提示词需要增加：每 CPU 独立的 `run_queue` 与 `current`、运行队列自旋锁（如 `rq_lock`）、进程状态迁移的原子性要求、per-CPU idle 进程、CPU 间负载均衡接口（`load_balance`/`get_proc`），以及避免同一进程同时出现在两个 CPU 运行队列上的约束。`sched.h` 中预留的 SMP 注释也说明了这一扩展方向。
 
 ---
 
